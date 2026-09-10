@@ -35,8 +35,6 @@ const pricing = ({ stopLoading, startLoading }) => {
                         message: response ? response.data.body.message : '',
                     });
 
-                    Cookies.set('token', response.data.body.data.accessToken);
-                    Cookies.set('adminData', JSON.stringify(response.data.body.data.filteredData));
                 } else {
                     toast({
                         type: 'error',

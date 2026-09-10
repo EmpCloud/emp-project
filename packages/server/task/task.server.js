@@ -22,10 +22,23 @@ import Routes from './resources/routes/public.routes.js';
 import Logger from './resources/logs/logger.log.js';
 import SockJsClient from './utils/notification.client.js';
 import {auth, swaggerAuthLogger} from './resources/views/swaggerAuth.js';
+import cors from 'cors';
 
 const mongoConnect = new MongoConnect();
 const app = express();
 const server = Server.Server(app);
+
+const allowedOrigins = (process.env.CLIENT_ORIGINS || 'http://localhost:3000')
+    .split(',')
+    .map(origin => origin.trim())
+    .filter(Boolean);
+app.use(cors({
+    origin(origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+        return callback(new Error('Origin is not allowed by CORS'));
+    },
+    credentials: true,
+}));
 
 app.use(Helmet(), Compression());
 app.use(bodyParser.urlencoded({ extended: true }));

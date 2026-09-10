@@ -8,9 +8,9 @@ import { FloatingPasswordTextfield } from "../../../../formcomponent/FloatingPas
 import FloatingTextfield from "../../../../formcomponent/FloatingTextfield";
 import { displayErrorMessage } from "../../../../helper/function";
 import { loginMember } from "../api/post";
+import { logout } from '@WORKFORCE_MODULES/admin/api/post';
 import { emailSchema, requiredSchema } from "../../../../helper/schema";
 import { CgAsterisk } from "react-icons/cg";
-import { jwtDecode } from 'jwt-decode';
 // import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
@@ -35,7 +35,7 @@ export const memberLogin = ({ startLoading, stopLoading }) => {
           ...formState.values,
           orgId: Cookies.get("orgId") || "",
           userMail: Cookies.get("userMail") || "",
-          password: Cookies.get("userPassword") || "",
+          password: "",
         },
       }));
     }
@@ -104,14 +104,8 @@ export const memberLogin = ({ startLoading, stopLoading }) => {
       .then(function (result) {
         stopLoading();
         if (result.data.statusCode == 200) {
-          const exp = jwtDecode(result.data.body.data.accessToken).exp;
-          const expiresAt = exp ? new Date(exp * 1000) : undefined;
-          Cookies.set("verifyToken", result.data.body.data.userData.forgotPasswordToken);
-          Cookies.set("token", result.data.body.data.accessToken,{ expires: expiresAt });
           Cookies.set("orgId", formState.values.orgId);
           Cookies.set("userMail", formState.values.userMail);
-          Cookies.set("userPassword", formState.values.password);
-          Cookies.set("userData",JSON.stringify(result.data.body.data.userData));
           Cookies.set("id", result.data.body.data.userData._id);
           Cookies.set("isAdmin", result.data.body.data.userData.isAdmin);
           Cookies.set('profilePic',result.data.body.data.userData.profilePic)
@@ -120,7 +114,8 @@ export const memberLogin = ({ startLoading, stopLoading }) => {
           handleProfileData();
           router.push("/w-m/member/view");
 
-          setTimeout(() => {
+          setTimeout(async () => {
+            await logout().catch(() => undefined);
             Cookies.remove('token');
             Cookies.remove("id");
             Cookies.remove("userData");
@@ -146,7 +141,6 @@ export const memberLogin = ({ startLoading, stopLoading }) => {
     if (rememberMe) {
       Cookies.set("orgId", formState.values.orgId);
       Cookies.set("userMail", formState.values.userMail);
-      Cookies.set("userPassword", formState.values.password);
       Cookies.set("userRememberMe", true);
     } else {
       Cookies.remove("userMail");

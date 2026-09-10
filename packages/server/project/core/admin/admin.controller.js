@@ -44,6 +44,10 @@ class AdminController {
 
         return await AdminService.fetchAdmin(req, res, next);
     }
+
+    async logout(req, res, next) {
+        return await AdminService.logout(req, res, next);
+    }
     async isEmpUser(req, res, next) {
         /* #swagger.tags = ['Admin']
                            #swagger.description = 'This routes is used for Redirecting from EMP Monitor to Work force management'  */

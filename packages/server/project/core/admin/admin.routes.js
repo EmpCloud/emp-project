@@ -6,6 +6,7 @@ import verifyToken from '../../middleware/verifyToken.js';
 
 router.post('/add', adminController.addAdmin);
 router.post('/fetch', adminController.fetchAdmin);
+router.post('/logout', adminController.logout);
 router.post('/isEmp-user',adminController.isEmpUser);
 // router.post('/fetch', createAccountLimiter, adminController.fetchAdmin);
 router.post('/verify-admin', adminController.verifyAdmin);

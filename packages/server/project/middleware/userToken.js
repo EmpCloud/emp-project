@@ -2,10 +2,11 @@ import Response from '../response/response.js';
 import config from 'config';
 import jwt from 'jsonwebtoken';
 import { UserAccess } from './routeChecker.js';
+import { getAccessToken } from '../utils/authCookie.js';
 
 async function userToken(req, res, next) {
     try {
-        const token = JSON.stringify(req.header('x-access-token'));
+        const token = JSON.stringify(getAccessToken(req));
         if (!token) return res.status(401).send(Response.tokenFailResp('Access token is required .....'));
 
         jwt.verify(JSON.parse(token), config.get('token_secret'), async (error, userData) => {

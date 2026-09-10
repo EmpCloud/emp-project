@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "node ./resources/views/swagger.config.js && nodemon project.server.js"
+    "dev": "node ./resources/views/swagger.config.js && nodemon project.server.js",
+    "seed:local": "node scripts/seed-local.js"
   },
   "author": "Jagadeesha Ravibabu",
   "license": "ISC",

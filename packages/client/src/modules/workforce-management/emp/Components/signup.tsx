@@ -22,7 +22,6 @@ import { CiUser } from 'react-icons/ci';
 import { generateDicebearUrl } from '@HELPER/avtar';
 import Cookies from 'js-cookie';
 import { adminConfig } from '@WORKFORCE_MODULES/cofiguration/api/post';
-import { jwtDecode } from 'jwt-decode';
 const companyInitialState = {
     isValid: false,
     values: {
@@ -276,10 +275,6 @@ export const index = ({data}) => {
         adminConfig(allConfig)
             .then(response => {
                 if (response.data.statusCode == 200) {
-                    const exp = jwtDecode(response.data.body.data.accessToken).exp;
-                    const expiresAt = exp ? new Date(exp * 1000) : undefined;
-                    Cookies.remove('token');
-                    Cookies.set('token', response.data.body.data.accessToken,{ expires: expiresAt });
                     Router.push('/w-m/dashboard');
                 }
             })
@@ -316,8 +311,6 @@ export const index = ({data}) => {
                         //     message: response ? response.data.body.message : null,
                         // });
                 
-                     Cookies.set('token', response?.data?.body?.data?.accessToken);
-                    Cookies.set('adminData', JSON.stringify(response?.data?.body?.data?.resultData));
                     Cookies.set('id', response?.data?.body?.data?.resultData?._id);
                     Cookies.set('isAdmin', response?.data?.body?.data?.resultData?.isAdmin);
                     Cookies.set('isEmpAdmin', response?.data?.body?.data.resultData?.isEmpMonitorUser);

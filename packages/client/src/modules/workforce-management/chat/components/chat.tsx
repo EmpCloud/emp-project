@@ -7,6 +7,7 @@ import AudioRecording from './audioRecording';
 import io from 'socket.io-client';
 import { fetchChatApi, fetchChatUserApi } from '../api/get';
 import toast from '@COMPONENTS/Toster/index';
+import { fetchProfile } from '@WORKFORCE_MODULES/admin/api/get';
 const ENDPOINT = 'https://empsockets.globusdemos.com';
 
 const index = () => {
@@ -59,7 +60,9 @@ const index = () => {
         handleFetchUser();
     }, [userDetails, receiveId]);
     useEffect(() => {
-        setUserDetails(Cookies.get('isAdmin') === 'true' ? JSON.parse(Cookies.get('adminData')) : JSON.parse(Cookies.get('userData')));
+        fetchProfile().then(response => {
+            if (response.data?.body?.status === 'success') setUserDetails(response.data.body.data);
+        });
     }, []);
     if (userDetails) {
         return (

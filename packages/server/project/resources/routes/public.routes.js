@@ -14,7 +14,6 @@ import groups from '../../core/groups/group.routes.js';
 import tableConfig from '../../core/defaultScreenConfig/defaultScreenConfig.routes.js';
 import verifyToken from '../../middleware/verifyToken.js';
 import chatChannel from '../../core/chatChannel/chatChannel.routes.js';
-import cors from 'cors';
 import { cronJobActivity } from '../../cronJobs/cronSchedule.js';
 import restoreFailedData from '../../cronJobs/restore.cronjobs.js';
 import messages from '../../core/messages/messages.routes.js';
@@ -34,8 +33,6 @@ import sprint from '../../core/sprint/sprint.routes.js';
 // checkPermissionActivity.start();
 class Routes {
     constructor(app) {
-        this.configureCors(app);
-        app.options('*', cors());
         // Bug fix: cronJobActivity and restoreFailedData are CronJob objects, not route paths.
         // Passing them to app.options() crashes Express. Cron jobs start automatically on import.
         // app.options(cronJobActivity);
@@ -71,17 +68,5 @@ class Routes {
         app.use('/v1/sprint', sprint);
     }
 
-    configureCors(app) {
-        app.use((req, res, next) => {
-            res.setHeader('Access-Control-Allow-Origin', 'https://empusers.globusdemos.com');
-            res.setHeader('Access-Control-Allow-Origin', 'localhost');
-            res.setHeader('Access-Control-Allow-Origin', '*');
-            res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-            res.setHeader('Access-Control-Allow-Headers', '*');
-            res.setHeader('Access-Control-Allow-Methods', 'POST, PUT, DELETE, GET');
-            res.setHeader('Cache-Control', 'no-cache');
-            next();
-        });
-    }
 }
 export default Routes;

@@ -22,13 +22,24 @@ import Logger from './resources/logs/logger.log.js';
 import SockJsClient from './utils/notification.client.js';
 import { cronJobActivity } from './cronJobs/cronSchedule.js'; 
 import {auth, swaggerAuthLogger} from './resources/views/swaggerAuth.js';
+import { secureAuthResponses } from './utils/authCookie.js';
 
 
 const mongoConnect = new MongoConnect();
 const app = express();
 const server = Server.Server(app);
 
-app.use(cors({ origin: '*' }));
+const allowedOrigins = (process.env.CLIENT_ORIGINS || 'http://localhost:3000')
+    .split(',')
+    .map(origin => origin.trim())
+    .filter(Boolean);
+app.use(cors({
+    origin(origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+        return callback(new Error('Origin is not allowed by CORS'));
+    },
+    credentials: true,
+}));
 
 app.use(Helmet(), Compression());
 app.use(bodyParser.urlencoded({ extended: true }));
@@ -37,6 +48,7 @@ app.use(express.json({ limit: '100mb' }));
 app.use(express.static('./resources/logs/responselogs'));
 app.use(express.static('./public'));
 app.use(cookieParser());
+app.use(secureAuthResponses);
 app.use(express.json());
 app.use(bodyParser.json({ limit: '50mb' }));
 

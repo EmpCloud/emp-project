@@ -1,0 +1,31 @@
+{
+  "task": {
+    "port": 9001,
+    "host_url": "http://localhost:9001"
+  },
+  "mongo": {
+    "host": "mongodb",
+    "db_name": "emp_project",
+    "username": "",
+    "password": ""
+  },
+  "mongo_atlas_enabled": false,
+  "mongo_atlas_url": "",
+  "redis": {
+    "url": "redis://redis:6379"
+  },
+  "token_secret": "",
+  "user_token_secret": "",
+  "notification_server_url": "http://host.docker.internal:9005/notification",
+  "swagger_host_url": "localhost:9001",
+  "SWAGGER_AUTH": {},
+  "productName": "EMP Project",
+  "skip": 0,
+  "limit": 100,
+  "sendgrid": {
+    "key": "",
+    "email": "noreply@example.com",
+    "name": "EMP Project",
+    "TaskAssignmentSubject": "Task assignment"
+  }
+}

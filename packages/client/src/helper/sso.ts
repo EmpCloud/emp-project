@@ -1,6 +1,5 @@
 import axios from 'axios';
 import Cookies from 'js-cookie';
-import { jwtDecode } from 'jwt-decode';
 
 /**
  * Returns true if the current URL has ?sso_token= (synchronous check).
@@ -15,7 +14,7 @@ export function hasSsoToken(): boolean {
 /**
  * Checks for ?sso_token= in the URL query string.
  * If found, exchanges it for a local JWT via POST /v1/auth/sso,
- * stores the token in cookies, and redirects to the dashboard.
+ * receives an HttpOnly auth cookie and redirects to the dashboard.
  *
  * Returns true if SSO token was found and processed successfully,
  * returns false if no SSO token was present or exchange failed.
@@ -48,11 +47,6 @@ export async function handleSsoToken(): Promise<boolean> {
 
         if (response.data.statusCode === 200) {
             const data = response.data.body.data;
-            const exp = jwtDecode(data.accessToken).exp;
-            const expiresAt = exp ? new Date(exp * 1000) : undefined;
-
-            Cookies.set('token', data.accessToken, { expires: expiresAt });
-            Cookies.set('adminData', JSON.stringify(data.userData));
             Cookies.set('id', data.userData._id);
             Cookies.set('isAdmin', data.userData.isAdmin ?? 'true');
             Cookies.set('isEmpAdmin', data.userData.isEmpMonitorUser ?? 'true');

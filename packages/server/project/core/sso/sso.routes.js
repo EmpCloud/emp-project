@@ -9,6 +9,7 @@ import adminSchema from '../admin/admin.model.js';
 import { getOrCreateProjectAdminForOrg } from './tenantProvision.js';
 import planModel, { plans } from '../plan/plan.model.js';
 import Password from '../../utils/passwordEncoderDecoder.js';
+import { setAuthCookie } from '../../utils/authCookie.js';
 
 const router = Router();
 
@@ -296,6 +297,7 @@ router.post('/sso', async (req, res) => {
 
         // Sign local JWT using the Project module's own secret
         const accessToken = jwt.sign({ userData: userPayload }, config.get('token_secret'), { expiresIn: '24h' });
+        setAuthCookie(res, accessToken);
 
         // Update last login
         await adminSchema.findOneAndUpdate({ _id: adminData._id }, { $set: { lastLogin: Date.now() } });
@@ -305,7 +307,6 @@ router.post('/sso', async (req, res) => {
         // #1204 — Return stripped data with user-specific permission, never the raw MongoDB document
         res.send(Response.projectSuccessResp('SSO login successful.', {
             userData: userPayload,
-            accessToken,
         }));
     } catch (err) {
         Logger.error(`SSO login error: ${err.message}`);

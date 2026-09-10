@@ -7,7 +7,6 @@ import toast from '../../../../components/Toster/index';
 import { displayAdminConfig } from '@HELPER/function';
 import { fetchAdminConfig } from '../api/get';
 import { editAdminConfig } from '../api/put';
-import { jwtDecode } from 'jwt-decode';
 export const index = () => {
     const router = useRouter();
 
@@ -71,10 +70,6 @@ export const index = () => {
             adminConfig(selectCofiguration)
                 .then(response => {
                     if (response.data.statusCode == 200) {
-                        const exp = jwtDecode(response.data.body.data.accessToken).exp;
-                        const expiresAt = exp ? new Date(exp * 1000) : undefined;
-                        
-                        Cookies.set('token', response.data.body.data.accessToken,{ expires: expiresAt });
                         router.push('/w-m/select-dashboard');
                     } else {
                         setTimeout(() => {

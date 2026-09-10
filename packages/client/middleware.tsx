@@ -12,7 +12,6 @@ export function middleware(request: NextRequest) {
   if (isAdmin) return NextResponse.redirect(new URL('/w-m/admin/sign-in', request.url));
   else return NextResponse.redirect(new URL('/w-m/member/login', request.url));
 }
-  response.headers.set('x-debug-token', token || 'none');
   return response;
 }
 

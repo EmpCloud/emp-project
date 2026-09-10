@@ -7,3 +7,9 @@ dist
 .env.production
 *.pem
 *.key
+
+# Local Docker runtime data
+.docker-data/
+
+# Keep the Docker environment template in version control
+!.env.docker.example

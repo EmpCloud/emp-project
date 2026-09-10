@@ -5,9 +5,10 @@ import jwt from 'jsonwebtoken';
 import { checkCollection } from '../utils/common.utils.js';
 import redisClient from '../resources/database/redis.connect.js';
 import { ObjectId } from 'mongodb';
+import { getAccessToken } from '../utils/authCookie.js';
 async function verifyToken(req, res, next) {
     try {
-        const token = JSON.stringify(req.header('x-access-token'));
+        const token = JSON.stringify(getAccessToken(req));
         if (!token) return res.status(401).send(Response.tokenFailResp('Access token is required.'));
 
         jwt.verify(JSON.parse(token), config.get('token_secret'), async (error, userData) => {

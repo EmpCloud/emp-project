@@ -20,6 +20,8 @@ let socket;
 const ENDPOINT = 'https://empsockets.globusdemos.com';
 import { useSharedStateContext } from './../helper/function';
 import BackToCloud from '../components/BackToCloud';
+import { fetchProfile } from '@WORKFORCE_MODULES/admin/api/get';
+import { logout } from '@WORKFORCE_MODULES/admin/api/post';
 
 let toolbar_data;
 const handleSelectStatus = (event, v) => {
@@ -122,7 +124,8 @@ const Header = () => {
                 cssClass: 'text-[#F5997B]',
                 value: 5,
                 icon: <HiOutlineLogout className='mr-2 text-[#F5997B]' />,
-                onClick: () => {
+                onClick: async () => {
+                    await logout().catch(() => undefined);
                     if(Cookies.get("isAdmin") === "true"){
                         Router.push('/w-m/admin/sign-in');
                         Cookies.remove('token');
@@ -141,11 +144,7 @@ const Header = () => {
                 },
             },
         ];
-        let userData = null;
-const adminData = Cookies.get('adminData');
-const userDataCookie = Cookies.get('userData');
-        if(Cookies.get('isAdmin') === 'true' && adminData) {
-            userData = JSON.parse(Cookies.get('adminData'))
+        if(Cookies.get('isAdmin') === 'true') {
             if (Cookies.get('isAdmin') === 'true' && Cookies.get('isEmpAdmin') === 'true') {
                 toolbar_data.splice(1, 0, {
                     text: 'Switch to EMP',
@@ -156,9 +155,11 @@ const userDataCookie = Cookies.get('userData');
                     },
                 });
             }
-        }else if(userDataCookie){ userData = JSON.parse(userDataCookie)}
-        // User Name Initials
-        setInitials((userData?.firstName?.charAt(0) + userData?.lastName?.charAt(0)));
+        }
+        fetchProfile().then(response => {
+            const userData = response.data?.body?.data;
+            setInitials(userData?.firstName?.charAt(0) + userData?.lastName?.charAt(0));
+        }).catch(() => setInitials(''));
         // setInitials((userData?.firstName?.charAt(0) + userData?.lastName?.charAt(0))?.toUpperCase());
     }, []);
 

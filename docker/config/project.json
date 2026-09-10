@@ -1,0 +1,86 @@
+{
+  "project": {
+    "port": 9000,
+    "host_url": "http://localhost:9000"
+  },
+  "mongo": {
+    "host": "mongodb",
+    "db_name": "emp_project",
+    "username": "",
+    "password": ""
+  },
+  "mongo_atlas_enabled": false,
+  "mongo_atlas_url": "",
+  "redis": {
+    "url": "redis://redis:6379"
+  },
+  "token_secret": "",
+  "user_token_secret": "",
+  "encryptionKey": "",
+  "notification_server_url": "http://host.docker.internal:9005/notification",
+  "swagger_host_url": "localhost:9000",
+  "SWAGGER_AUTH": {},
+  "skip": 0,
+  "limit": 100,
+  "defaultLanguage": "en",
+  "productName": "EMP Project",
+  "EMPLOGO": "",
+  "bucketName": "local-emp-project",
+  "file": {
+    "max_image_size": 4,
+    "max_doc_size": 10,
+    "max_media_size": 50,
+    "upload_count": 10
+  },
+  "window_timecycle": 60000,
+  "maxRequests": 1000,
+  "delayTime": 0,
+  "passwordEmailSentCount": 5,
+  "verificationEmailSentCount": 5,
+  "secretKey": "",
+  "navigateKey": "",
+  "emp_secret_key": "",
+  "_key": "",
+  "A_Member_Routes": "http://host.docker.internal:8080",
+  "add_emp_admin_link": "http://host.docker.internal:8080/admin",
+  "fetch_emp_users_link": "http://host.docker.internal:8080/users",
+  "update_emp_users_status": "http://host.docker.internal:8080/users/status",
+  "siteLogin": "http://localhost:3000/w-m/admin/sign-in",
+  "admin_mail_verify_link": "http://localhost:3000/w-m/admin/admin-email-verification?token",
+  "admin_forgot_password_link": "http://localhost:3000/w-m/admin/reset-password?token",
+  "user_mail_verify_link": "http://localhost:3000/w-m/member/member-email-verification?activationLink",
+  "user_mail_forgotPassword_verify_link": "http://localhost:3000/w-m/member/reset-password?verifyToken",
+  "user_sign_in_link": "http://localhost:3000/w-m/member/login",
+  "admin_verification_mail_subject": "Verify your EMP Project account",
+  "admin_forgot_password_subject": "Reset your EMP Project password",
+  "admin_welcome_mail_subject": "Welcome to EMP Project",
+  "sendgrid": {
+    "key": "",
+    "email": "noreply@example.com",
+    "name": "EMP Project",
+    "generateTokenSub": "Verify your account",
+    "resetPwdSub": "Reset your password",
+    "WelcomeSubject": "Welcome to EMP Project",
+    "InvitationRejectedSubject": "Invitation declined",
+    "ProjectAssignmentSubject": "Project assignment",
+    "autoMailReportSubject": "Automated report",
+    "autoReportGenerateSubject": "Automated report"
+  },
+  "facebook_api": {
+    "app_id": "",
+    "secret_key": "",
+    "redirect_url": "http://localhost:3000/w-m/social-auth/facebook-call",
+    "login_scopes": "email,public_profile"
+  },
+  "google_api": {
+    "client_id": "",
+    "client_secrets": "",
+    "redirect_url": "http://localhost:3000/w-m/social-auth/google-call",
+    "login_scopes": "openid email profile"
+  },
+  "twitter_api": {
+    "api_key": "",
+    "secret_key": "",
+    "redirect_url": "http://localhost:3000/w-m/social-auth/twitter-call"
+  }
+}

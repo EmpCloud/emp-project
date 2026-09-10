@@ -39,6 +39,26 @@ import NotificationService from '../notifications/notifications.service.js';
 import PlanDowngradeService from '../plan/plan.downgradeCheck.js'
 
 import AdminEmpDataFetch from './admin.EmpDataFetch.js'
+import { clearAuthCookie, setAuthCookie } from '../../utils/authCookie.js';
+
+function sanitizeAdmin(admin) {
+    const data = typeof admin?.toJSON === 'function' ? admin.toJSON() : { ...admin };
+    const sensitiveFields = [
+        'password',
+        'forgotPasswordToken',
+        'forgotTokenExpire',
+        'emailValidateToken',
+        'emailTokenExpire',
+        'passwordEmailSentCount',
+        'verificationEmailSentCount',
+        'dashboardConfigData',
+        'dashboardConfigCreatedAt',
+        'dashboardConfigUpdatedAt',
+    ];
+    sensitiveFields.forEach(field => delete data[field]);
+    return data;
+}
+
 class AdminService {
     async addAdmin(req, res) {
         try {
@@ -201,16 +221,12 @@ class AdminService {
                         $push: update
                     }
                     , { returnDocument: 'after' });
-                let { forgotPasswordToken, forgotTokenExpire, password, dashboardConfigData, emailValidateToken, emailTokenExpire, passwordEmailSentCount, verificationEmailSentCount, dashboardConfigCreatedAt, dashboardConfigUpdatedAt, ...filtereData } =
-                    data.toJSON();
-                filteredData = data;
-                accessToken = jwt.sign({ userData: filtereData }, config.get('token_secret'), { expiresIn: '24h' });
+                filteredData = sanitizeAdmin(data);
+                accessToken = jwt.sign({ userData: filteredData }, config.get('token_secret'), { expiresIn: '24h' });
             }
             else {
-                let { forgotPasswordToken, forgotTokenExpire, password, dashboardConfigData, emailValidateToken, emailTokenExpire, passwordEmailSentCount, verificationEmailSentCount, dashboardConfigCreatedAt, dashboardConfigUpdatedAt, ...filtereData } =
-                    isUserExist.toJSON();
-                filteredData = isUserExist;
-                accessToken = jwt.sign({ userData: filtereData }, config.get('token_secret'), { expiresIn: '24h' });
+                filteredData = sanitizeAdmin(isUserExist);
+                accessToken = jwt.sign({ userData: filteredData }, config.get('token_secret'), { expiresIn: '24h' });
             }
             await adminSchema.findOneAndUpdate({ email: userEmail }, { $set: { lastLogin: Date.now() } }, { returnDocument: 'after' });
             //storing the activity
@@ -222,11 +238,17 @@ class AdminService {
             const message = `Your Plan is expiring whitin five days,please upgrade plan.`
             await NotificationService.adminNotification(message, filteredData._id, _id, { collection: 'plan', id: filteredData._d.toString() });
            }
-            res.send(Response.projectSuccessResp(`success`, { userData: filteredData, accessToken }));
+            setAuthCookie(res, accessToken);
+            res.send(Response.projectSuccessResp(`success`, { userData: filteredData }));
         } catch (err) {
             logger.log(`Error in catch ${err}`);
             res.send(Response.projectFailResp('Error in fetch admin details.', err.message));
         }
+    }
+
+    async logout(req, res) {
+        clearAuthCookie(res);
+        res.send(Response.projectSuccessResp('Logged out successfully.'));
     }
 
     async verifyAdmin(req, res) {

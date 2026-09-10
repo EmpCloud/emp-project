@@ -6,10 +6,11 @@ import planModel from '../core/plan/plan.model.js';
 import { ObjectId } from 'mongodb';
 import redisClient from '../resources/database/redis.connect.js';
 import permissionModel from '../core/permissions/permission.model.js';
+import { getAccessToken } from '../utils/authCookie.js';
 
 async function verifyToken(req, res, next) {
     try {
-        const token = JSON.stringify(req.header('x-access-token'));
+        const token = JSON.stringify(getAccessToken(req));
         if (!token) return res.status(401).send(Response.tokenFailResp('Access token is required .....'));
         jwt.verify(JSON.parse(token), config.get('token_secret'), async (error, userData) => {
             if (error == 'JsonWebTokenError: invalid signature') {

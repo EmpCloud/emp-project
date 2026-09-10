@@ -3,13 +3,12 @@ import Router, { useRouter } from 'next/router';
 import validate from 'validate.js';
 import Cookies from 'js-cookie';
 import toast from '@COMPONENTS/Toster/index';
-import { loginAdmin } from '../api/post';
+import { loginAdmin, logout } from '../api/post';
 import { FloatingPasswordTextfield } from '../../../../formcomponent/FloatingPasswordTextfield';
 import FloatingTextfield from '../../../../formcomponent/FloatingTextfield';
 import { displayErrorMessage } from '@HELPER/function';
 import { emailSchema, requiredSchema } from '@HELPER/schema';
 import getFingerprint from '@HELPER/getFingerprint';
-import { jwtDecode } from 'jwt-decode';
 import { fetchProfile } from '../api/get';
 // import {
 //   getAndRedirectGoogle,
@@ -40,13 +39,13 @@ export const Index = ({ startLoading, stopLoading }) => {
                 values: {
                     ...formState.values,
                     email: Cookies.get('email') || '',
-                    password: Cookies.get('password') || '',
+                    password: '',
                 },
             }));
         }
 
         // setRememberMe(Cookies.get("rememberMe") || "");
-        if (Cookies.get('token') != null) Router.push('/w-m/dashboard');
+        Cookies.remove('password');
     }, []);
     const initialState = {
         isValid: false,
@@ -102,10 +101,6 @@ export const Index = ({ startLoading, stopLoading }) => {
         startLoading();
         loginAdmin(formState.values, getFingerprint()).then(response => {
             if (response.data.statusCode == 200) {
-                const exp = jwtDecode(response.data.body.data.accessToken).exp;
-                const expiresAt = exp ? new Date(exp * 1000) : undefined;
-                Cookies.set('token', response.data.body.data.accessToken, { expires: expiresAt });
-                Cookies.set('adminData', JSON.stringify(response.data.body.data.userData));
                 Cookies.set('id', response.data?.body?.data?.userData._id);
                 Cookies.set('isAdmin', response.data.body.data.userData.isAdmin);
                 Cookies.set('isEmpAdmin', response.data.body.data.userData.isEmpMonitorUser);
@@ -122,9 +117,8 @@ export const Index = ({ startLoading, stopLoading }) => {
                 }
 
                 // Router.push('/w-m/dashboard');
-                setTimeout(() => {
-                    Cookies.remove('token');
-                    Cookies.remove('adminData');
+                setTimeout(async () => {
+                    await logout().catch(() => undefined);
                     Cookies.remove('id');
                     Cookies.remove('isAdmin');
                     Cookies.remove('isEmpAdmin');
@@ -139,7 +133,6 @@ export const Index = ({ startLoading, stopLoading }) => {
             }
             if (rememberMe) {
                 Cookies.set('email', formState.values.email);
-                Cookies.set('password', formState.values.password);
                 Cookies.set('rememberMe', true);
             } else {
                 Cookies.remove('email');
@@ -165,8 +158,6 @@ export const Index = ({ startLoading, stopLoading }) => {
         adminConfig(allConfig)
             .then(response => {
                 if (response.data.statusCode == 200) {
-                    Cookies.remove('token');
-                    Cookies.set('token', response.data.body.data.accessToken);
                     Router.push('/w-m/dashboard');
                 }
             })

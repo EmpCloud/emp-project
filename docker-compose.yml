@@ -1,0 +1,143 @@
+name: emp-project
+
+services:
+  mongodb:
+    image: mongo:6-jammy
+    volumes:
+      - ./.docker-data/mongodb:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - ./.docker-data/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  project-api:
+    build:
+      context: ./packages/server/project
+      dockerfile: ../../../docker/Dockerfile.dev
+    init: true
+    ports:
+      - "9000:9000"
+    environment:
+      NODE_ENV: development
+      ENV: localDev
+      node_env: localDev
+      JWT_ACCESS_TOKEN_SECRET: ${JWT_ACCESS_TOKEN_SECRET:?Set JWT_ACCESS_TOKEN_SECRET in your Docker environment file}
+      CRYPTO_PASSWORD: ${CRYPTO_PASSWORD:?Set CRYPTO_PASSWORD in your Docker environment file}
+      NODE_CONFIG: >-
+        {"token_secret":"${JWT_ADMIN_SECRET:?Set JWT_ADMIN_SECRET in your Docker environment file}","user_token_secret":"${JWT_USER_SECRET:?Set JWT_USER_SECRET in your Docker environment file}","encryptionKey":"${CRYPTO_PASSWORD:?Set CRYPTO_PASSWORD in your Docker environment file}","SWAGGER_AUTH":{"${SWAGGER_USERNAME:?Set SWAGGER_USERNAME in your Docker environment file}":"${SWAGGER_PASSWORD:?Set SWAGGER_PASSWORD in your Docker environment file}"}}
+      EMPCLOUD_DB_HOST: ${EMPCLOUD_DB_HOST:-host.docker.internal}
+      EMPCLOUD_DB_PORT: ${EMPCLOUD_DB_PORT:-3306}
+      EMPCLOUD_DB_USER: ${EMPCLOUD_DB_USER:-empcloud}
+      EMPCLOUD_DB_PASSWORD: ${EMPCLOUD_DB_PASSWORD:-}
+      EMPCLOUD_DB_NAME: ${EMPCLOUD_DB_NAME:-empcloud}
+      EMPCLOUD_API_URL: ${EMPCLOUD_API_URL:-}
+      EMPCLOUD_API_KEY: ${EMPCLOUD_API_KEY:-}
+      MODULE_SYNC_API_KEY: ${MODULE_SYNC_API_KEY:-}
+      CLIENT_ORIGINS: ${CLIENT_ORIGINS:-http://localhost:3000}
+      AUTH_COOKIE_DOMAIN: ${AUTH_COOKIE_DOMAIN:-}
+      AUTH_COOKIE_SAME_SITE: ${AUTH_COOKIE_SAME_SITE:-lax}
+      LOCAL_SEED_USERNAME: ${LOCAL_SEED_USERNAME:-}
+      LOCAL_SEED_EMAIL: ${LOCAL_SEED_EMAIL:-}
+      LOCAL_SEED_PASSWORD: ${LOCAL_SEED_PASSWORD:-}
+      LOCAL_SEED_ORG_ID: ${LOCAL_SEED_ORG_ID:-}
+    volumes:
+      - ./packages/server/project:/app
+      - project_node_modules:/app/node_modules
+      - ./docker/config/project.json:/app/config/default.json:ro
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:9000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
+
+  task-api:
+    build:
+      context: ./packages/server/task
+      dockerfile: ../../../docker/Dockerfile.dev
+    init: true
+    command: sh -c "node ./resources/views/swagger.config.js && node --watch task.server.js"
+    ports:
+      - "9001:9001"
+    environment:
+      NODE_ENV: development
+      ENV: localDev
+      node_env: localDev
+      JWT_ACCESS_TOKEN_SECRET: ${JWT_ACCESS_TOKEN_SECRET:?Set JWT_ACCESS_TOKEN_SECRET in your Docker environment file}
+      CRYPTO_PASSWORD: ${CRYPTO_PASSWORD:?Set CRYPTO_PASSWORD in your Docker environment file}
+      CLIENT_ORIGINS: ${CLIENT_ORIGINS:-http://localhost:3000}
+      NODE_CONFIG: >-
+        {"token_secret":"${JWT_ADMIN_SECRET:?Set JWT_ADMIN_SECRET in your Docker environment file}","user_token_secret":"${JWT_USER_SECRET:?Set JWT_USER_SECRET in your Docker environment file}","SWAGGER_AUTH":{"${SWAGGER_USERNAME:?Set SWAGGER_USERNAME in your Docker environment file}":"${SWAGGER_PASSWORD:?Set SWAGGER_PASSWORD in your Docker environment file}"}}
+    volumes:
+      - ./packages/server/task:/app
+      - task_node_modules:/app/node_modules
+      - ./docker/config/task.json:/app/config/default.json:ro
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:9001/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
+
+  client:
+    build:
+      context: ./packages/client
+      dockerfile: ../../docker/Dockerfile.dev
+    init: true
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_TELEMETRY_DISABLED: "1"
+      WATCHPACK_POLLING: "true"
+      IN_PRODUCTION: "false"
+      LOCAL_URL: http://localhost:3000
+      PRODUCTION_URL: http://localhost:3000
+      PROJECT_API: http://localhost:9000/v1
+      TASK_API: http://localhost:9001/v1
+      USER_API: http://localhost:9000/v1
+      HOSTING_URL: http://localhost:3000/
+      SOCKET_URL: http://localhost:9005
+      TOTAL_USERS: "100"
+      SHARE_LINK: http://localhost:3000/w-m/tasks/review/?id=
+    volumes:
+      - ./packages/client:/app
+      - client_node_modules:/app/node_modules
+      - client_next:/app/.next
+    depends_on:
+      project-api:
+        condition: service_healthy
+      task-api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  project_node_modules:
+  task_node_modules:
+  client_node_modules:
+  client_next:

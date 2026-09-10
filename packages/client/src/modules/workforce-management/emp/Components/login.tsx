@@ -11,7 +11,6 @@ import SinUP from './signup';
 import Loader from '../../../../../public/img/loding.json';
 import Lottie from 'react-lottie-player';
 import UserInfo from '@COMPONENTS/UserInfoModal/UserInfo';
-import { jwtDecode } from 'jwt-decode';
 
 const login = ({ startLoading, stopLoading }) => {
     const [showSignUp, setShowSignUp] = useState(false);
@@ -23,10 +22,6 @@ const login = ({ startLoading, stopLoading }) => {
         adminConfig(allConfig)
             .then(response => {
                 if (response.data.statusCode == 200) {
-                    const exp = jwtDecode(response.data.body.data.accessToken).exp;
-                    const expiresAt = exp ? new Date(exp * 1000) : undefined;
-                    Cookies.remove('token');
-                    Cookies.set('token', response.data.body.data.accessToken,{ expires: expiresAt });
                     Router.push('/w-m/dashboard');
                 }
             })
@@ -51,8 +46,6 @@ const login = ({ startLoading, stopLoading }) => {
                     //     message: response ? response.data.body.message : null,
                     // });
             
-                 Cookies.set('token', response?.data?.body?.data?.accessToken);
-                Cookies.set('adminData', JSON.stringify(response?.data?.body?.data?.userData));
                 Cookies.set('id', response?.data?.body?.data?.userData._id);
                 Cookies.set('isAdmin', response.data.body.data.userData.isAdmin);
                 Cookies.set('isEmpAdmin', response.data.body.data.userData.isEmpMonitorUser);

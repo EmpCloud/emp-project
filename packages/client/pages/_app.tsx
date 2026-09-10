@@ -16,6 +16,9 @@ import Auth from '../src/components/Auth';
 import { steps } from '../src/helper/tourSteps';
 import SharedStateProvider from '../src/helper/SharedStateProvider'
 import { handleSsoToken, hasSsoToken } from '../src/helper/sso'
+import axios from 'axios';
+
+axios.defaults.withCredentials = true;
 // import { ErrorBoundary } from 'react-error-boundary';
 function Loading({ conditon }) {
     return (
@@ -35,6 +38,10 @@ export default function App({ Component, pageProps }: AppProps) {
     //     if (Cookies.get("token") == null) Router.push("/w-m/admin/sign-in");
     // }, [loading]);
     useEffect(() => {
+        // Remove credentials left by older builds; current auth is HttpOnly.
+        ['token', 'adminData', 'userData', 'password', 'userPassword', 'verifyToken'].forEach(name => {
+            if (Cookies.get(name)) Cookies.remove(name);
+        });
         router.events.on('routeChangeStart', () => setLoading(true));
         router.events.on('routeChangeComplete', () => setLoading(false));
         router.events.on('routeChangeError', () => setLoading(false));

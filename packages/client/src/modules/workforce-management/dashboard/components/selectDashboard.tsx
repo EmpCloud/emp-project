@@ -1,18 +1,13 @@
 import React from 'react';
 import { createDashboardConfig } from '../api/post';
 import router from 'next/router';
-import Cookies from 'js-cookie';
 import toast from '../../../../components/Toster/index';
-import { jwtDecode } from 'jwt-decode';
 const selectDashboard = ({ startLoading, stopLoading }) => {
     const handleCreateDashboard = type => {
         startLoading();
         createDashboardConfig(type)
             .then(response => {
                 if (response.data.statusCode == 200) {
-                    const exp = jwtDecode(response.data.body.data.accessToken).exp;
-                    const expiresAt = exp ? new Date(exp * 1000) : undefined;
-                    Cookies.set('token', response.data.body.data.accessToken,{ expires: expiresAt });
                     router.push('/w-m/dashboard');
                 }
             })

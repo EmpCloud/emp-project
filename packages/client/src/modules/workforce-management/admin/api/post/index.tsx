@@ -12,7 +12,10 @@ export const adminEmailVerificationApi = async function (data) {
 // export const loginAdmin = async function (data,uni) {
 export const loginAdmin = async function (data,uni) {
     // return await axios.post(process.env.PROJECT_API + '/admin/signIn-signUp?uni='+uni, data);
-    return await axios.post(process.env.PROJECT_API + '/admin/fetch?uni='+uni, data);
+    return await axios.post(process.env.PROJECT_API + '/admin/fetch?uni='+uni, data, { withCredentials: true });
+};
+export const logout = async function () {
+    return await axios.post(process.env.PROJECT_API + '/admin/logout', {}, { withCredentials: true });
 };
 export const registerAdmin = async function (data) {
     return await axios.post(process.env.PROJECT_API + '/admin/add', data);
