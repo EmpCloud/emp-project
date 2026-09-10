@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import validate from "validate.js";
@@ -19,11 +18,11 @@ import { FiMail } from "react-icons/fi";
 import { fetchProfile } from '@WORKFORCE_MODULES/admin/api/get';
 import { useSharedStateContext } from "../../../../helper/function"
 
-export const memberLogin = ({ startLoading, stopLoading }) => {
+export const MemberLogin = ({ startLoading, stopLoading }: Record<string, any>) => {
   const { sharedState, updateSharedState ,profileData,setProfileData} = useSharedStateContext();
 
   const router = useRouter();
-  const [rememberMe, setRememberMe] = useState(
+  const [rememberMe, setRememberMe] = useState<any>(
     Cookies.get("userRememberMe") ? Cookies.get("userRememberMe") : false
   );
 
@@ -41,7 +40,7 @@ export const memberLogin = ({ startLoading, stopLoading }) => {
     }
     if (Cookies.get("isAdmin") === "true") router.push("/w-m/dashboard");
   }, []);
-  const [showIcon, setShowIcon] = useState(false);
+  const [showIcon, setShowIcon] = useState<any>(false);
   const initialState = {
     isValid: false,
     values: { userMail: null, password: null, orgId: null },
@@ -53,7 +52,7 @@ export const memberLogin = ({ startLoading, stopLoading }) => {
     password: requiredSchema,
     orgId: requiredSchema,
   };
-  const [formState, setFormState] = useState({ ...initialState });
+  const [formState, setFormState] = useState<any>({ ...initialState });
   useEffect(() => {
     const errors = validate(formState.values, schema);
     setFormState((prevFormState) => ({
@@ -419,19 +418,19 @@ export const memberLogin = ({ startLoading, stopLoading }) => {
                                 </div>
                                 <div className="info-text">
                                     <div className="waviy">
-                                        <span style={{ "--i": "1" }}>W</span>
-                                        <span style={{ "--i": "2" }}>e</span>
-                                        <span style={{ "--i": "3" }}>l</span>
-                                        <span style={{ "--i": "4" }}>c</span>
-                                        <span style={{ "--i": "5" }}>o</span>
-                                        <span style={{ "--i": "6" }}>m</span>
-                                        <span style={{ "--i": "7" }}>e</span>
-                                        <span className="color-yellow ml-2" style={{ "--i": "8" }}>t</span>
-                                        <span className="color-yellow mr-2" style={{ "--i": "9" }}>o</span>
-                                        <span style={{ "--i": "10" }}></span>
-                                        <span style={{ "--i": "11" }}>E</span>
-                                        <span style={{ "--i": "12" }}>M</span>
-                                        <span style={{ "--i": "13" }}>P</span>
+                                        <span style={{ "--i": "1" } as any}>W</span>
+                                        <span style={{ "--i": "2" } as any}>e</span>
+                                        <span style={{ "--i": "3" } as any}>l</span>
+                                        <span style={{ "--i": "4" } as any}>c</span>
+                                        <span style={{ "--i": "5" } as any}>o</span>
+                                        <span style={{ "--i": "6" } as any}>m</span>
+                                        <span style={{ "--i": "7" } as any}>e</span>
+                                        <span className="color-yellow ml-2" style={{ "--i": "8" } as any}>t</span>
+                                        <span className="color-yellow mr-2" style={{ "--i": "9" } as any}>o</span>
+                                        <span style={{ "--i": "10" } as any}></span>
+                                        <span style={{ "--i": "11" } as any}>E</span>
+                                        <span style={{ "--i": "12" } as any}>M</span>
+                                        <span style={{ "--i": "13" } as any}>P</span>
                                     </div>
                                     <h3 className=' font-black text-2xl px-4 text-white'>
                                         Elevate Your Workflow, Master Your Projects
@@ -480,4 +479,4 @@ export const memberLogin = ({ startLoading, stopLoading }) => {
     </>
   );
 };
-export default memberLogin;
+export default MemberLogin;

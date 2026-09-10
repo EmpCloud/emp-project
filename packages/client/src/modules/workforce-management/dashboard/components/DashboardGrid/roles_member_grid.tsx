@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
 import TinnySpinner from '@COMPONENTS/TinnySpinner';
 import { getAllRoles, getMembersByRole } from '@WORKFORCE_MODULES/members/api/get';
@@ -7,10 +6,10 @@ import React, { useEffect, useState } from 'react';
 import { ImCross } from 'react-icons/im';
 import router from 'next/router';
 
-const roles_member_grid = ({ clickConfig, handleRemoveGrid, data, key }) => {
-    const [roleList, setRoleList] = useState(null);
-    const [memberDetails, setMemberDetails] = useState(null);
-    const [selectedOption, setSelectedOption] = useState('');
+const RolesMemberGrid = ({ clickConfig, handleRemoveGrid, data, key }: Record<string, any>) => {
+    const [roleList, setRoleList] = useState<any>(null);
+    const [memberDetails, setMemberDetails] = useState<any>(null);
+    const [selectedOption, setSelectedOption] = useState<any>('');
 
     const membersTableList = [
         { name: 'Name', value: 'firstName', visible: true },
@@ -154,4 +153,4 @@ const roles_member_grid = ({ clickConfig, handleRemoveGrid, data, key }) => {
     );
 };
 
-export default roles_member_grid;
+export default RolesMemberGrid;

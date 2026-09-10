@@ -6,7 +6,7 @@ import { FloatingPasswordTextfield } from "@COMPONENTS/FloatingPasswordTextfield
 import { displayErrorMessage } from "@HELPER/function";
 import { passwordSchema, confirmPasswordSchema } from "@HELPER/schema";
 import toast from "@COMPONENTS/Toster/index";
-export const Index = ({ startLoading, stopLoading }) => {
+export const Index = ({ startLoading, stopLoading }: Record<string, any>) => {
   const router = useRouter();
   const { query } = useRouter();
   const initialState = {
@@ -19,7 +19,7 @@ export const Index = ({ startLoading, stopLoading }) => {
     password: passwordSchema,
     confirmPassword: confirmPasswordSchema,
   };
-  const [formState, setFormState] = useState({ ...initialState });
+  const [formState, setFormState] = useState<any>({ ...initialState });
   useEffect(() => {}, [query]);
   useEffect(() => {
     const errors = validate(formState.values, schema);
@@ -78,7 +78,7 @@ export const Index = ({ startLoading, stopLoading }) => {
     });
     stopLoading();
   };
-  const [visibility, setVisibility] = useState({
+  const [visibility, setVisibility] = useState<any>({
     password: false,
     confirmPassword: false,
   });

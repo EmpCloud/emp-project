@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
 import MemberModal from '@COMPONENTS/MemberModal';
 import { ToolTip } from '@COMPONENTS/ToolTip';
@@ -9,8 +8,8 @@ import { getAllSubTask } from '@WORKFORCE_MODULES/task/api/get';
 import React, { useEffect, useState } from 'react';
 import { ImCross } from 'react-icons/im';
 
-const subtask_category = ({ clickConfig, handleRemoveGrid, data, key }) => {
-    const [categoryList, setCategoryList] = useState(null);
+const SubtaskCategory = ({ clickConfig, handleRemoveGrid, data, key }: Record<string, any>) => {
+    const [categoryList, setCategoryList] = useState<any>(null);
 
     const handleGetAllCategory = () => {
         getAllCategory().then(response => {
@@ -24,9 +23,9 @@ const subtask_category = ({ clickConfig, handleRemoveGrid, data, key }) => {
         });
     };
 
-    const [subtaskByCategory, setSubtaskByCategory] = useState(null);
-    const [selectedOption, setSelectedOption] = useState('');
-    const [subtaskDetails, setSubtaskDetails] = useState(null);
+    const [subtaskByCategory, setSubtaskByCategory] = useState<any>(null);
+    const [selectedOption, setSelectedOption] = useState<any>('');
+    const [subtaskDetails, setSubtaskDetails] = useState<any>(null);
 
     useEffect(() => {
         getAllSubTask(`?limit=${process.env.TOTAL_USERS}`).then(response => {
@@ -161,7 +160,7 @@ const subtask_category = ({ clickConfig, handleRemoveGrid, data, key }) => {
                                                         {filterMembers(item.subTaskAssignedTo)?.length <= 1 ? (
                                                             filterMembers(item.subTaskAssignedTo).map(function (d1) {
                                                                 return (
-                                                                    <ToolTip className='relative w-[30px] h-[30px] shadow-md rounded-full' message={d1.firstName + ' ' + d1.lastName} userId={d1._id}>
+                                                                    <ToolTip key={d1._id} className='relative w-[30px] h-[30px] shadow-md rounded-full' message={d1.firstName + ' ' + d1.lastName} userId={d1._id}>
                                                                          <img onClick={()=>handleUserClick(d1?.isAdmin ,d1._id,d1.isSuspended)} style={{ cursor: 'pointer' }}
                                                                             src={d1.profilePic}
                                                                             className='bg-white absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full p-1 w-10 h-10 rounded-full'
@@ -205,4 +204,4 @@ const subtask_category = ({ clickConfig, handleRemoveGrid, data, key }) => {
     );
 };
 
-export default subtask_category;
+export default SubtaskCategory;

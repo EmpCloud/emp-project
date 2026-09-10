@@ -5,8 +5,8 @@ import { TiTickOutline } from 'react-icons/ti';
 import { RxCross2 } from 'react-icons/rx';
 import { capitalizeString } from '@HELPER/function';
 import { transformForDisplay } from '@HELPER/permissions';
-const index = ({ data }) => {
-    const [open, setOpen] = useState(false);
+const Index = ({ data }: Record<string, any>) => {
+    const [open, setOpen] = useState<any>(false);
     let updatedPermission = transformForDisplay(data.permissionConfig);
     
     
@@ -211,4 +211,4 @@ const index = ({ data }) => {
         </>
     );
 };
-export default index;
+export default Index;

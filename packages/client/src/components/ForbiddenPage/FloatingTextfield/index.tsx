@@ -14,7 +14,7 @@ const FloatingTextfield = ({
   min,
   autoComplete,
   onPaste
-}) => {
+}: Record<string, any>) => {
   return (
     <>
       <div
@@ -26,7 +26,6 @@ const FloatingTextfield = ({
       >
         <input
           disabled={disabled}
-          formate={formate}
           min={min}
           type={type}
           name={name}

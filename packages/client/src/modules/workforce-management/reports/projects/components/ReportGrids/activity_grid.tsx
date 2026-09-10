@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
 import ToolTip from '@COMPONENTS/ToolTip';
 import { formattedDateTime, handleUserClick } from '@HELPER/function';
@@ -12,20 +11,20 @@ import { USER_AVTAR_URL } from '@HELPER/avtar';
 import SearchInput from '@COMPONENTS/SearchInput';
 import toast from '../../../../../../components/Toster/index';
 
-const activity_grid = ({ clickConfig, handleRemoveGrid, data, key, Id }) => {
-    const [activity, setActivity] = useState([]);
-    const [activityCount, setActivityCount] = useState(0);
-    const [searchKeyword,setKeyword] = useState('');
-    const [type, setType] = useState(null);
-    const [filterData, setFilterData] = useState({});
-    const [projectId, setProjectId] = useState('');
-    const [tinyLoader,setTinyLoader] = useState(false);
-    const [sortTable, setSortTable] = useState({
+const ActivityGrid = ({ clickConfig, handleRemoveGrid, data, key, Id }: Record<string, any>) => {
+    const [activity, setActivity] = useState<any>([]);
+    const [activityCount, setActivityCount] = useState<any>(0);
+    const [searchKeyword,setKeyword] = useState<any>('');
+    const [type, setType] = useState<any>(null);
+    const [filterData, setFilterData] = useState<any>({});
+    const [projectId, setProjectId] = useState<any>('');
+    const [tinyLoader,setTinyLoader] = useState<any>(false);
+    const [sortTable, setSortTable] = useState<any>({
         skip: 10,
         limit: 10,
         pageNo: 1,
     });
-    const [selectedOption, setSelectedOption] = useState('');
+    const [selectedOption, setSelectedOption] = useState<any>('');
     const activityList = [
         // { text: "Project", value: "Project" },
         { text: 'Task', value: 'Task' },
@@ -99,7 +98,7 @@ const activity_grid = ({ clickConfig, handleRemoveGrid, data, key, Id }) => {
                 setActivity(response?.data?.body?.data?.fetchActivity);
                 setActivityCount(response?.data?.body?.data?.count)
             }
-            if (response.data.body.status === 'failed' && event.target.value !== '') {
+            if (response.data.body.status === 'failed' && (event.target as any).value !== '') {
                 setActivity([]);
                 setActivityCount(0)
             }
@@ -320,4 +319,4 @@ const activity_grid = ({ clickConfig, handleRemoveGrid, data, key, Id }) => {
     );
 };
 
-export default activity_grid;
+export default ActivityGrid;

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { FcDeleteDatabase } from 'react-icons/fc';
-import { Tooltip } from '@material-tailwind/react';
-const DeleteConformation = ({ open, close, message, onClick }) => {
+import { Tooltip } from '@COMPONENTS/MaterialTailwind';
+const DeleteConformation = ({ open, close, message, onClick }: Record<string, any>) => {
     return (
         <>
             {open && (

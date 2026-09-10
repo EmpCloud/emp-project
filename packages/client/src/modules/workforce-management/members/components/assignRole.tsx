@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from 'react';
 import { AiOutlineDelete } from '@react-icons/all-files/ai/AiOutlineDelete';
 import { BsThreeDotsVertical } from '@react-icons/all-files/bs/BsThreeDotsVertical';
@@ -15,12 +14,12 @@ import toast from '../../../../components/Toster/index';
 import { getAllUsers } from '../api/get';
 import { deleteUserById } from '../api/delete';
 const data = [{ text: 'Delete all', value: 2 }];
-const index = ({ stopLoading, startLoading }) => {
-    const [userDetails, setUserDetails] = useState(null);
-    const [openDeleteModel, setOpenDeleteModel] = useState(false);
-    const [deleteMessage, setDeleteMessage] = useState('');
-    const [deleteTaskId, setDeleteTaskId] = useState('');
-    const [users, setUsers] = useState([]);
+const Index = ({ stopLoading, startLoading }: Record<string, any>) => {
+    const [userDetails, setUserDetails] = useState<any>(null);
+    const [openDeleteModel, setOpenDeleteModel] = useState<any>(false);
+    const [deleteMessage, setDeleteMessage] = useState<any>('');
+    const [deleteTaskId, setDeleteTaskId] = useState<any>('');
+    const [users, setUsers] = useState<any>([]);
     const handleCloseDeleteModel = () => {
         setOpenDeleteModel(!openDeleteModel);
     };
@@ -174,4 +173,4 @@ const index = ({ stopLoading, startLoading }) => {
         </>
     );
 };
-export default index;
+export default Index;

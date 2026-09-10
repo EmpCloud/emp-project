@@ -1,8 +1,7 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { AiOutlinePlus } from "react-icons/ai";
 import { FcGoogle } from "react-icons/fc";
-const assignToTextField = ({ toggle, setToggle, data }) => {
-  const [showModal, setShowModal] = useState(false);
+const AssignToTextField = ({ toggle, setToggle, data }: Record<string, any>) => {
   return (
     <>
       <div onClick={() => setToggle(!toggle)} className="">
@@ -26,7 +25,6 @@ const assignToTextField = ({ toggle, setToggle, data }) => {
               <ul className="custom_select_option_list p-2  text-sm">
                 <li
                   className="py-2 pl-4 text-lightTextColor font-bold  transition-all hover:text-brandBlue duration-300 "
-                  onClick={() => setShowModal(true)}
                 >
                   <span className="flex items-center justify-center">
                     <span className="font-bold hover:text-brandBlue duration-300">
@@ -40,7 +38,7 @@ const assignToTextField = ({ toggle, setToggle, data }) => {
 {
 data.map(function(d){
   return (
-    <li className="py-2 pl-4 hover:bg-veryLightBlue transition-all duration-300 hover:text-brandBlue">
+    <li key={d.value ?? d.text} className="py-2 pl-4 hover:bg-veryLightBlue transition-all duration-300 hover:text-brandBlue">
  {d.text}
   </li>
   )
@@ -67,8 +65,7 @@ data.map(function(d){
           )}
         </div>
       </div>
-      <InviteMember {...{showModal, setShowModal}}/>
     </>
   )
 }
-export default assignToTextField
+export default AssignToTextField

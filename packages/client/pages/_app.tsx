@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import { ToastContainer } from 'react-toastify';
 import { TourProvider } from '@reactour/tour';
@@ -9,7 +9,6 @@ import HeaderRoute from '../src/components/HeaderRoute';
 import { noAuthRequired } from '../src/helper/noAuthRoute';
 import Layout from '../src/layout';
 import Cookies from 'js-cookie';
-import Router from "next/router";
 import 'react-toastify/dist/ReactToastify.css';
 /* eslint-disable @next/next/no-img-element */
 import Auth from '../src/components/Auth';
@@ -20,7 +19,7 @@ import axios from 'axios';
 
 axios.defaults.withCredentials = true;
 // import { ErrorBoundary } from 'react-error-boundary';
-function Loading({ conditon }) {
+function Loading({ conditon }: Record<string, any>) {
     return (
         conditon && (
             <div className='loader-wrapper'>
@@ -33,7 +32,7 @@ function Loading({ conditon }) {
 export default function App({ Component, pageProps }: AppProps) {
     const handle = useFullScreenHandle();
     const router = useRouter();
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState<any>(false);
     // useEffect(() => {
     //     if (Cookies.get("token") == null) Router.push("/w-m/admin/sign-in");
     // }, [loading]);
@@ -42,49 +41,33 @@ export default function App({ Component, pageProps }: AppProps) {
         ['token', 'adminData', 'userData', 'password', 'userPassword', 'verifyToken'].forEach(name => {
             if (Cookies.get(name)) Cookies.remove(name);
         });
-        router.events.on('routeChangeStart', () => setLoading(true));
-        router.events.on('routeChangeComplete', () => setLoading(false));
-        router.events.on('routeChangeError', () => setLoading(false));
+        const handleRouteStart = () => setLoading(true);
+        const handleRouteEnd = () => setLoading(false);
+        router.events.on('routeChangeStart', handleRouteStart);
+        router.events.on('routeChangeComplete', handleRouteEnd);
+        router.events.on('routeChangeError', handleRouteEnd);
         return () => {
-            router.events.off('routeChangeStart', () => setLoading(true));
-            router.events.off('routeChangeComplete', () => setLoading(false));
-            router.events.off('routeChangeError', () => setLoading(false));
+            router.events.off('routeChangeStart', handleRouteStart);
+            router.events.off('routeChangeComplete', handleRouteEnd);
+            router.events.off('routeChangeError', handleRouteEnd);
         };
     }, [router.events]);
-    useEffect(() => {
-        // document.querySelector('body').classList.add('bodyBg');
-    }, []);
     const startLoading = () => {
-        clearCache();
         setLoading(true);
     };
     const stopLoading = () => {
         setLoading(false);
     };
-    const clearCache = () => {
-        if ('caches' in window) {
-            caches.keys().then(cacheNames => {
-                cacheNames.forEach(cacheName => {
-                    window.caches.delete(cacheName);
-                });
-            }).catch(e=>{
-                console.log(e);
-            })
-        }
-    };
-    useEffect(() => {}, [loading, router.pathname]);
     // SSO gate: check for ?sso_token= on initial page load.
     // hasSsoToken() is synchronous so the very first render shows a spinner
     // while the async token exchange is in flight.
-    const [ssoProcessing, setSsoProcessing] = useState(false);
+    const [ssoProcessing, setSsoProcessing] = useState<any>(false);
+    const ssoStarted = useRef(false);
     // Hydration-safe: detect SSO token only on the client after mount
     useEffect(() => {
-        if (hasSsoToken()) {
-            setSsoProcessing(true);
-        }
-    }, []);
-    useEffect(() => {
-        if (!ssoProcessing) return; // no SSO token in URL, nothing to do
+        if (!hasSsoToken() || ssoStarted.current) return;
+        ssoStarted.current = true;
+        setSsoProcessing(true);
         handleSsoToken().then((handled) => {
             if (!handled) {
                 // SSO exchange failed or token was invalid — let the app render normally
@@ -92,7 +75,7 @@ export default function App({ Component, pageProps }: AppProps) {
             }
             // If handled === true the page is already navigating to /w-m/dashboard
         });
-    }, [ssoProcessing]);
+    }, []);
     useEffect(() => {
         const initialValue = (document.body.style as any).zoom;
         // Change zoom level on mount
@@ -102,8 +85,6 @@ export default function App({ Component, pageProps }: AppProps) {
             (document.body.style as any).zoom = initialValue;
         };
     }, []);
-    const [isTourOpen, setIsToureOpen] = useState(false);
-
     // Show loading spinner while SSO token is being exchanged
     if (ssoProcessing) {
         return <Loading conditon={true} />;
@@ -113,7 +94,7 @@ export default function App({ Component, pageProps }: AppProps) {
         <>
             {/* <ErrorBoundary> */}
             <SharedStateProvider>
-            <TourProvider maskClassName='mask' isOpen={isTourOpen} className='reactour' steps={steps(router.pathname) as any}>
+            <TourProvider maskClassName='mask' className='reactour' steps={steps(router.pathname) as any}>
                 <Auth>
                     <FullScreen handle={handle}>
                         <HeaderRoute path={router.pathname} />
@@ -125,7 +106,7 @@ export default function App({ Component, pageProps }: AppProps) {
                                 <Component {...{ pageProps, startLoading, stopLoading }} />
                             </Layout>
                         )}
-                        <ToastContainer position='top-right' autoClose={3000} hideProgressBar={false} newestOnTop={false} draggable={false} pauseOnVisibilityChange closeOnClick pauseOnHover />
+                        <ToastContainer position='top-right' autoClose={3000} hideProgressBar={false} newestOnTop={false} draggable={false} closeOnClick pauseOnHover />
                     </FullScreen>
                 </Auth>
             </TourProvider>

@@ -55,7 +55,7 @@ export const productivityColor= '#66CDDA';
 export const unProductivityColor= '#F5997B';
 export const netralColor= '#e0e0d1';
 export const barPercentage= 0.2;
-export default function VerticalBarCharts({ data }) {
+export default function VerticalBarCharts({ data }: Record<string, any>) {
  const labels = ['PHP Development','Software Testing','Web Designing', 'Android', 'Digital Marketing', 'Node.js', 'Data Science', 'Data Science'];
  /* @ts-ignore  */
  return <Bar height={70} options={options} 

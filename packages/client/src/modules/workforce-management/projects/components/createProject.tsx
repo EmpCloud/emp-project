@@ -20,16 +20,16 @@ import { fetchProfile } from '@WORKFORCE_MODULES/admin/api/get';
 import NoAccessCard from '@COMPONENTS/NoAccessCard';
 import dynamic from 'next/dynamic';
 import Cookies from 'js-cookie';
-function CreateProject({ startLoading, stopLoading }) {
+function CreateProject({ startLoading, stopLoading }: Record<string, any>) {
     const router = useRouter();
-    const [userObject, setUserObject] = useState([]);
-    const [groupList, setGroupList] = useState([]);
+    const [userObject, setUserObject] = useState<any>([]);
+    const [groupList, setGroupList] = useState<any>([]);
     // const [showModal, setShowModal] = useState(false);
-    const [roleList, setRoleList] = useState(null);
-    const [selectedRole, setSelectedRole] = useState('member');
-    const [clientDetails,setClientDetails] = useState(null)
-    const [clientDetailsNames,setClientDetailsNames] = useState(null)
-    const [permission, setPermission] = useState(null);
+    const [roleList, setRoleList] = useState<any>(null);
+    const [selectedRole, setSelectedRole] = useState<any>('member');
+    const [clientDetails,setClientDetails] = useState<any>(null)
+    const [clientDetailsNames,setClientDetailsNames] = useState<any>(null)
+    const [permission, setPermission] = useState<any>(null);
 
     const initialState = {
         isValid: false,
@@ -84,7 +84,7 @@ function CreateProject({ startLoading, stopLoading }) {
         plannedBudget: budgetSchema,
         actualBudget: budgetSchema,
     };
-    const [formState, setFormState] = useState({ ...initialState });
+    const [formState, setFormState] = useState<any>({ ...initialState });
     const handleGetAllUsers = (condition = '') => {
         getAllUsers(condition).then(response => {
             if (response.data.body.status === 'success') {
@@ -396,7 +396,7 @@ function CreateProject({ startLoading, stopLoading }) {
     // }));
   }
 
-  const [showDynamicInput, setShowDynamicInput] = useState(false);
+  const [showDynamicInput, setShowDynamicInput] = useState<any>(false);
 
   const handleTextAreaClick = () => {
     setShowDynamicInput(!showDynamicInput);

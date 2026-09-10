@@ -7,7 +7,7 @@ const GLobalCharts = dynamic(
     { ssr: false, loading: () => <div className="flex justify-center items-center h-64"><p>Loading timeline...</p></div> }
 );
 
-const index = ({ startLoading, stopLoading }) => {
+const index = ({ startLoading, stopLoading }: Record<string, any>) => {
     return (
         <>
             <GLobalCharts {...{ startLoading, stopLoading }} />

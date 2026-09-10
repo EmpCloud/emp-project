@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from 'react';
 import SelectDropDown from './SelectDropDown';
 import ProjectAndTaskDashboard from './projectAndTaskDashboard';
@@ -19,13 +18,13 @@ import { FaTasks } from 'react-icons/fa';
 import { fetchProfile } from '@WORKFORCE_MODULES/admin/api/get';
 import UserInfo from '@COMPONENTS/UserInfoModal/UserInfo.jsx';
 
-export const index = ({ startLoading, stopLoading }) => {
-    const [selectDashboardType, setSelectDashboardType] = useState("1");
-    const [clickConfig, setClickConfig] = useState(false);
-    const [dashboardConfigDetails, setDashboardConfigDetails] = useState([]);
-    const [dashboardConfigDropdown, setDashboardConfigDropdown] = useState([]);
-    const [adminDetails, setAdminDetails] = useState([]);
-    const [sidebar, setSidebar] = useState(false);
+export const Index = ({ startLoading, stopLoading }: Record<string, any>) => {
+    const [selectDashboardType, setSelectDashboardType] = useState<any>("1");
+    const [clickConfig, setClickConfig] = useState<any>(false);
+    const [dashboardConfigDetails, setDashboardConfigDetails] = useState<any>([]);
+    const [dashboardConfigDropdown, setDashboardConfigDropdown] = useState<any>([]);
+    const [adminDetails, setAdminDetails] = useState<any>([]);
+    const [sidebar, setSidebar] = useState<any>(false);
     const handleChange = event => {
         setDashboardConfigDetails(dashboardConfigDetails.map(item => (item.name === event.name ? { ...item, value: item.value === 1 ? 0 : 1 } : item)));
         let data = (dashboardConfigDetails.map(item => (item.name === event.name ? { ...item, value: item.value === 1 ? 0 : 1 } : item)));
@@ -395,4 +394,4 @@ export const index = ({ startLoading, stopLoading }) => {
         </>
     );
 };
-export default index;
+export default Index;

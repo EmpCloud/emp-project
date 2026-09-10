@@ -24,13 +24,11 @@ export const options = {
             },
         },
     },
-    responsive: true,
 };
 
-function LineCharts({ data }) {
-    /* @ts-ignore  */
+function LineCharts({ data }: Record<string, any>) {
     return (
-            <Line data={data} option={options} />
+            <Line data={data} options={options} />
         )
 }
 

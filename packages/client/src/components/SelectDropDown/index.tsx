@@ -1,9 +1,9 @@
 import { Fragment, useEffect, useState } from 'react'
 import { Listbox, Transition } from '@headlessui/react'
 import { HiCheck, HiChevronDown, } from 'react-icons/hi'
-export default function index({data, width, icon, roundedSelect}) {
-  const [selected, setSelected] = useState(data[0])
-  const [roundedSelectBox, setRoundedSelectBox] = useState(false)
+export default function Index({data, width, icon, roundedSelect}: Record<string, any>) {
+  const [selected, setSelected] = useState<any>(data[0])
+  const [roundedSelectBox, setRoundedSelectBox] = useState<any>(false)
   useEffect(() => {
     setRoundedSelectBox(roundedSelect)
   }, [roundedSelect])
@@ -18,7 +18,7 @@ export default function index({data, width, icon, roundedSelect}) {
               <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
                 <HiChevronDown
                   className="h-5 w-5 text-gray-400"
-                  aria-hidden="true"
+                  aria-hidden={true}
                 />
               </span>
             </Listbox.Button>
@@ -50,7 +50,7 @@ export default function index({data, width, icon, roundedSelect}) {
                         </span>
                         {selected ? (
                           <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-darkGrey">
-                            <HiCheck className="h-5 w-5" aria-hidden="true" />
+                            <HiCheck className="h-5 w-5" aria-hidden={true} />
                           </span>
                         ) : null}
                       </>
@@ -64,6 +64,6 @@ export default function index({data, width, icon, roundedSelect}) {
       </div>
   )
 }
-index.defaultProps = {
+Index.defaultProps = {
   roundedSelect: "",
 };

@@ -9,7 +9,7 @@ import { format } from 'date-fns';
 am4core.useTheme(am4themes_animated);
 
 
-const ProjectRangeChart = ({projectSelected}) => {
+const ProjectRangeChart = ({projectSelected}: Record<string, any>) => {
     
   const progress = projectSelected?.item?.progress
   const startDate = projectSelected?.item?.createdAt
@@ -18,7 +18,7 @@ const ProjectRangeChart = ({projectSelected}) => {
   const formattedEndDate = endDate ? format(new Date(endDate), 'yyyy-LLL-dd') : null;
   const todayDate = format(new Date(), 'yyyy-LLL-dd');
   
-    const [projectTime, setProjectTime] = useState(null);
+    const [projectTime, setProjectTime] = useState<any>(null);
     
     useEffect(() => {
         const projectId = projectSelected?.item?._id;
@@ -109,7 +109,7 @@ const ProjectRangeChart = ({projectSelected}) => {
     triangleBullet.tooltipText = `[font-size:12px text-align:center]Project Progress On: [/]${todayDateFormatted}\n[font-size:12px text-align:center]Current Progress: [/]${progress}%`;
 
 
-    chart.appear(1000, 100);
+    (chart.appear as any)(1000, 100);
 
     return () => {
       chart.dispose();

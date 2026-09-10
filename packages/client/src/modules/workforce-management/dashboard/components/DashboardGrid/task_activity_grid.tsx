@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
 import ToolTip from '@COMPONENTS/ToolTip';
 import { formatedDate } from '@HELPER/function';
@@ -6,9 +5,9 @@ import { getTaskActivity } from '@WORKFORCE_MODULES/task/api/get';
 import React, { useEffect, useState } from 'react';
 import { ImCross } from 'react-icons/im';
 
-const task_activity_grid = ({ clickConfig, handleRemoveGrid, data, key, taskList }) => {
-    const [taskActivity, setTaskActivity] = useState(null);
-    const [selectedOption, setSelectedOption] = useState('');
+const TaskActivityGrid = ({ clickConfig, handleRemoveGrid, data, key, taskList }: Record<string, any>) => {
+    const [taskActivity, setTaskActivity] = useState<any>(null);
+    const [selectedOption, setSelectedOption] = useState<any>('');
 
     const handleGetTaskActivity = id => {
         getTaskActivity(id).then(response => {
@@ -147,4 +146,4 @@ const task_activity_grid = ({ clickConfig, handleRemoveGrid, data, key, taskList
     );
 };
 
-export default task_activity_grid;
+export default TaskActivityGrid;

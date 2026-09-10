@@ -1,15 +1,14 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { ImCross } from 'react-icons/im';
 import { getAllTask } from '@WORKFORCE_MODULES/task/api/get';
 import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
-const TaskProgress = dynamic(() => import('../graph/TashProgressChart'), { ssr: false });
+const TaskProgressChart = dynamic(() => import('../graph/TashProgressChart'), { ssr: false });
 
-const task_progress = ({ clickConfig, handleRemoveGrid, data, key ,projectList}) => {
-    const [taskDetails, setTaskDetails] = useState(null);
-    const [selectedOption, setSelectedOption] = useState('');
-    const [taskStatusCount, setTaskStatusCount] = useState('');
+const TaskProgress = ({ clickConfig, handleRemoveGrid, data, key ,projectList}: Record<string, any>) => {
+    const [taskDetails, setTaskDetails] = useState<any>(null);
+    const [selectedOption, setSelectedOption] = useState<any>('');
+    const [taskStatusCount, setTaskStatusCount] = useState<any>('');
 
     useEffect(() => {
         if (projectList && projectList.length > 0) {
@@ -72,7 +71,7 @@ const task_progress = ({ clickConfig, handleRemoveGrid, data, key ,projectList})
                             </div>
                         </div>
                         <div  id='taskProgress' className='member-chart-wrapper project-progress-slid'>
-                            <TaskProgress labels={labels} progress_in_percent={progress_in_percent} />
+                            <TaskProgressChart labels={labels} progress_in_percent={progress_in_percent} />
                         </div>
                     </div>
                 </div>
@@ -81,5 +80,4 @@ const task_progress = ({ clickConfig, handleRemoveGrid, data, key ,projectList})
     );
 };
 
-export default task_progress;
-
+export default TaskProgress;

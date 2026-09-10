@@ -5,8 +5,8 @@ import FloatingTextfield from '../../../../components/FloatingTextfield';
 import NewToolTip from '../../../../components/NewToolTip';
 import { displayErrorMessage } from '../../../../helper/function';
 import { RxReset } from 'react-icons/rx';
-export default function RoleFilter({ roleDetail, setSortTable,handleGetFilterMember,setType, handleGetAllUser,setFilterData, inviteStatus ,type}) {
-    const [isOpen, setIsOpen] = useState(false);
+export default function RoleFilter({ roleDetail, setSortTable,handleGetFilterMember,setType, handleGetAllUser,setFilterData, inviteStatus ,type}: Record<string, any>) {
+    const [isOpen, setIsOpen] = useState<any>(false);
     const initialState = {
         isValid: false,
         values: {
@@ -34,7 +34,7 @@ export default function RoleFilter({ roleDetail, setSortTable,handleGetFilterMem
         errors: {},
     };
 
-    const [formState, setFormState] = useState({ ...initialState });
+    const [formState, setFormState] = useState<any>({ ...initialState });
 
     useEffect(() => {
         // document.querySelector('body').classList.add('bg-slate-50');

@@ -5,9 +5,9 @@ import { fetchProfile } from '@WORKFORCE_MODULES/admin/api/get';
 
 
 // Create a provider component
-const SharedStateProvider = ({ children }) => {
-  const [sharedState, setSharedState] = useState('');
-  const [profileData,setProfileData] = useState(null);
+const SharedStateProvider = ({ children }: Record<string, any>) => {
+  const [sharedState, setSharedState] = useState<any>('');
+  const [profileData,setProfileData] = useState<any>(null);
 
   const getProfileData = () => {
     fetchProfile().then(response => {

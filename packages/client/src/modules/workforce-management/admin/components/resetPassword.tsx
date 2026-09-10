@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from 'react';
 import { passwordSchema, confirmPasswordSchema } from '@HELPER/schema';
 import { changeAdminPassword, changeUserPassword } from './../api/put';
@@ -8,7 +7,7 @@ import Cookies from 'js-cookie';
 import { displayErrorMessage } from '@HELPER/function';
 import { ChangePasswordField } from '@COMPONENTS/ChangePasswordTextField';
 
-const resetPassword = () => {
+const ResetPassword = () => {
     const initialState = {
         isValid: false,
         values: { oldPassword: '', password: '', confirmPassword: '' },
@@ -21,7 +20,7 @@ const resetPassword = () => {
         confirmPassword: confirmPasswordSchema,
     };
 
-    const [formState, setFormState] = useState({ ...initialState });
+    const [formState, setFormState] = useState<any>({ ...initialState });
 
     useEffect(() => {
         const errors = validate(formState.values, schema);
@@ -91,7 +90,7 @@ const resetPassword = () => {
         });
     }
     };
-    const [visibility, setVisibility] = useState({
+    const [visibility, setVisibility] = useState<any>({
         password: false,
         confirmPassword: false,
     });
@@ -111,7 +110,7 @@ const resetPassword = () => {
         });
     };
 
-    const [open, setOpen] = useState(false);
+    const [open, setOpen] = useState<any>(false);
     return (
         <>
             <div className='flex items-center gap-5 sm:flex-nowrap flex-wrap'>
@@ -216,4 +215,4 @@ const resetPassword = () => {
     );
 };
 
-export default resetPassword;
+export default ResetPassword;

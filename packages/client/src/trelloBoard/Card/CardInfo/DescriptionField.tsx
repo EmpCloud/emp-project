@@ -8,6 +8,7 @@ import "quill-emoji/dist/quill-emoji.css";
 import NoSsr from '@COMPONENTS/NoSsr';
 
 interface CustomInputProps {
+  [key: string]: any;
   text: string;
   onSubmit: (value: string) => void;
   displayClass?: string;
@@ -17,7 +18,7 @@ interface CustomInputProps {
   buttonText?: string;
   validation?: string;
   widthForCard?: string;
-  rowsHeight: number;
+  rowsHeight?: number;
 }
 
 function CustomInput(props: CustomInputProps) {
@@ -36,9 +37,9 @@ function CustomInput(props: CustomInputProps) {
     disableCardTitle,
     diableDashboard,
   } = props;
-  const [isCustomInput, setIsCustomInput] = useState(false);
-  const [inputText, setInputText] = useState(defaultValue || '');
-  const [validationMessage, setValidationMessage] = useState('');
+  const [isCustomInput, setIsCustomInput] = useState<any>(false);
+  const [inputText, setInputText] = useState<any>(defaultValue || '');
+  const [validationMessage, setValidationMessage] = useState<any>('');
   const minCharCount = 4;
   const maxCharCount = 100;
   const minCharDesc = 4;

@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import Cookies from 'js-cookie';
@@ -7,16 +6,16 @@ import toast from '../../../../components/Toster/index';
 import { displayAdminConfig } from '@HELPER/function';
 import { fetchAdminConfig } from '../api/get';
 import { editAdminConfig } from '../api/put';
-export const index = () => {
+export const Index = () => {
     const router = useRouter();
 
     useEffect(() => {
         // document.querySelector('body').classList.add('bg-slate-50');
     }, []);
-    const [allConfig, setAllConfig] = useState(['projectFeature', 'taskFeature', 'subTaskFeature', /*'shortcutKeyFeature',*/ 'invitationFeature' /*'chatFeature', 'calendar'*/]);
-    const [config, setConfig] = useState(['projectFeature']);
-    const [selectCofiguration, setSelectCofiguration] = useState(['projectFeature']);
-    const [type, setType] = useState(router.query);
+    const [allConfig, setAllConfig] = useState<any>(['projectFeature', 'taskFeature', 'subTaskFeature', /*'shortcutKeyFeature',*/ 'invitationFeature' /*'chatFeature', 'calendar'*/]);
+    const [config, setConfig] = useState<any>(['projectFeature']);
+    const [selectCofiguration, setSelectCofiguration] = useState<any>(['projectFeature']);
+    const [type, setType] = useState<any>(router.query);
 
     useEffect(()=>{
         if(router.isReady){
@@ -104,7 +103,7 @@ export const index = () => {
             configSelected.includes(configName)
                 ? setSelectCofiguration(prevState => {
                     const allSelectedConfig = [...prevState];
-                    const index = selectCofiguration.findIndex(con => con === configName);
+                    const Index = selectCofiguration.findIndex(con => con === configName);
 
                     if (configName === 'projectFeature') {
                         toast({
@@ -119,6 +118,7 @@ export const index = () => {
                         });
                         return allSelectedConfig;
                     } else {
+                        const index = allSelectedConfig.indexOf(configName);
                         allSelectedConfig.splice(index, 1);
                         return allSelectedConfig;
                     }
@@ -191,4 +191,4 @@ export const index = () => {
         </div>
     );
 };
-export default index;
+export default Index;

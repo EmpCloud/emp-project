@@ -9,7 +9,7 @@ import toast from '../../../../components/Toster/index';
 import UploadAvtar from '../../../../components/UploadAvtar';
 import { BiEdit } from 'react-icons/bi';
 import { updateMemberApi } from '../api/put';
-const addMembers = ({ handleGetAllUser, showModal, roleDetail, type, data, setShowModal }) => {
+const AddMembers = ({ handleGetAllUser, showModal, roleDetail, type, data, setShowModal }: Record<string, any>) => {
     const initialState = {
         isValid: false,
         values: {
@@ -43,7 +43,7 @@ const addMembers = ({ handleGetAllUser, showModal, roleDetail, type, data, setSh
             presence: { allowEmpty: false, message: isRequiredErrorMessage },
         },
     };
-    const [formState, setFormState] = useState({ ...initialState });
+    const [formState, setFormState] = useState<any>({ ...initialState });
     useEffect(() => {
         const errors = validate(formState.values, schema);
         setFormState(prevFormState => ({
@@ -233,4 +233,4 @@ const addMembers = ({ handleGetAllUser, showModal, roleDetail, type, data, setSh
         </>
     );
 };
-export default addMembers;
+export default AddMembers;

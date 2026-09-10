@@ -6,12 +6,12 @@ import DropDown from '../src/components/DropDown';
 const data = require('./data.json');
 const handleDragStart = (cardId, laneId) => {};
 const handleDragEnd = (cardId, sourceLaneId, targetLaneId) => {};
-class App extends Component {
+class App extends Component<any, any> {
     state = { boardData: { lanes: [] } };
     setEventBus = eventBus => {
         this.setState({ eventBus });
     };
-    async componentWillMount() {
+    async componentDidMount() {
         const response = await this.getBoard();
         this.setState({ boardData: response });
     }
@@ -21,7 +21,7 @@ class App extends Component {
         });
     }
     completeCard = () => {
-        this.state.eventBus.publish({
+        (this.state as any).eventBus.publish({
             type: 'ADD_CARD',
             laneId: 'COMPLETED',
             card: {
@@ -31,14 +31,14 @@ class App extends Component {
                 description: 'Use Headspace app',
             },
         });
-        this.state.eventBus.publish({
+        (this.state as any).eventBus.publish({
             type: 'REMOVE_CARD',
             laneId: 'PLANNED',
             cardId: 'Milk',
         });
     };
     addCard = () => {
-        this.state.eventBus.publish({
+        (this.state as any).eventBus.publish({
             type: 'ADD_CARD',
             laneId: 'BLOCKED',
             card: {

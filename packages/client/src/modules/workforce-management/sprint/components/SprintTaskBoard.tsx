@@ -34,7 +34,7 @@ const priorityColors: Record<string, string> = {
     Low: 'bg-green-100 text-green-700',
 };
 
-const SprintTaskBoard: React.FC<Props> = ({ sprint, onRemoveTask }) => {
+const SprintTaskBoard: React.FC<Props> = ({ sprint, onRemoveTask }: Record<string, any>) => {
     const tasks = sprint.taskDetails || [];
 
     const getTasksByStatus = (status: string) => {

@@ -6,8 +6,8 @@ import MultiSelectDropDown from '../../../../components/MultiSelectDropDown';
 import NewToolTip from '../../../../components/NewToolTip';
 import { displayErrorMessage } from '../../../../helper/function';
 import { RxReset } from 'react-icons/rx';
-export default function GroupFilter({handleGroupFilterTask,type ,handleGetAllGroups,setFilterData,setType}) {
-    const [isOpen, setIsOpen] = useState(false);
+export default function GroupFilter({handleGroupFilterTask,type ,handleGetAllGroups,setFilterData,setType}: Record<string, any>) {
+    const [isOpen, setIsOpen] = useState<any>(false);
     const initialState = {
         isValid: false,
         values: {
@@ -25,7 +25,7 @@ export default function GroupFilter({handleGroupFilterTask,type ,handleGetAllGro
         errors: {},
     };
 
-    const [formState, setFormState] = useState({ ...initialState });
+    const [formState, setFormState] = useState<any>({ ...initialState });
     useEffect(() => {}, [formState.values, formState.isValid]);
     useEffect(() => {
         // document.querySelector('body').classList.add('bg-slate-50');

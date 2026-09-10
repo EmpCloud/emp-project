@@ -24,17 +24,17 @@ import dynamic from 'next/dynamic';
 import NoAccessCard from '@COMPONENTS/NoAccessCard';
 import Cookies from 'js-cookie';
 import NoSsr from '@COMPONENTS/NoSsr';
-function CreateTask({ startLoading, stopLoading }) {
-    const [filAttachment, setFileAttachment] = useState(null);
-    const [categoryList, setCategoryList] = useState(null);
-    const [roleList, setRoleList] = useState(null);
-    const [groupList, setGroupList] = useState([]);
-    const [projectList, setProjectList] = useState(null);
+function CreateTask({ startLoading, stopLoading }: Record<string, any>) {
+    const [filAttachment, setFileAttachment] = useState<any>(null);
+    const [categoryList, setCategoryList] = useState<any>(null);
+    const [roleList, setRoleList] = useState<any>(null);
+    const [groupList, setGroupList] = useState<any>([]);
+    const [projectList, setProjectList] = useState<any>(null);
     const router = useRouter();
-    const [taskTypeDetails, setTaskTypeDetails] = useState(null);
-    const [userObject, setUserObject] = useState([]);
-    const [selectedRole, setSelectedRole] = useState("member");
-    const [permission, setPermission] = useState(null);
+    const [taskTypeDetails, setTaskTypeDetails] = useState<any>(null);
+    const [userObject, setUserObject] = useState<any>([]);
+    const [selectedRole, setSelectedRole] = useState<any>("member");
+    const [permission, setPermission] = useState<any>(null);
 
     const handleFileUploadInPublic = event => {
         event.persist(event.target.files[0]);
@@ -43,7 +43,7 @@ function CreateTask({ startLoading, stopLoading }) {
         const MAX_FILE_SIZE = 10 * 1024 * 1024;
         if (file.size <= MAX_FILE_SIZE) {
         formData.append('files', event.target.files[0]);
-        uploadFilesInGCB(formData).then(response => {
+        (uploadFilesInGCB as any)(formData).then(response => {
             setFileAttachment(event.target.files[0].name);
             if (response.data.code === 200) {
                 setFormState(formState => ({
@@ -67,7 +67,7 @@ function CreateTask({ startLoading, stopLoading }) {
         });
       }
     };
-    const [stageList, setStageList] = useState(null);
+    const [stageList, setStageList] = useState<any>(null);
     const handleGetAllStage = () => {
         getAllStages().then(response => {
             if (response.data.body.status === 'success') {
@@ -147,7 +147,7 @@ function CreateTask({ startLoading, stopLoading }) {
         estimationTime: estimationHoursSchema,
         actualHours: actualHoursSchema,
     };
-    const [formState, setFormState] = useState({ ...initialState });
+    const [formState, setFormState] = useState<any>({ ...initialState });
     const handleChangeMultiSelector = (data, name, type) => {
         if (name === 'group' && type === 'select') {
             let temp = [];
@@ -357,7 +357,7 @@ function CreateTask({ startLoading, stopLoading }) {
     const hasError = field => !!(formState.touched[field] && formState.errors[field]);
     const DynamicCustomInput =useMemo(()=> dynamic(()=>import('@COMPONENTS/ReactQuillTextEditor'), { ssr: false }),[]);
 
-    const [showDynamicInput, setShowDynamicInput] = useState(false);
+    const [showDynamicInput, setShowDynamicInput] = useState<any>(false);
 
     const handleTextAreaClick = () => {
       // Toggle the state to switch between TextArea and DynamicCustomInput

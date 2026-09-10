@@ -45,9 +45,9 @@ const getLayouts = () => {
         return savedLayouts ? JSON.parse(savedLayouts) : { lg: layout };
     }
 };
-export const index = () => {
-    const [projectDetails, setProjectDetails] = useState(null);
-    const [taskDetails, setTaskDetails] = useState(null);
+export const Index = () => {
+    const [projectDetails, setProjectDetails] = useState<any>(null);
+    const [taskDetails, setTaskDetails] = useState<any>(null);
     const handleLayoutChange = (layout, layouts) => {
         if (typeof window !== 'undefined') {
             localStorage.setItem('grid-layout', JSON.stringify(layouts));
@@ -831,4 +831,4 @@ export const index = () => {
         </>
     );
 };
-export default index;
+export default Index;

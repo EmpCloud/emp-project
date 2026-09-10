@@ -2,7 +2,7 @@ import React from 'react';
 import Multiselect from 'multiselect-react-dropdown';
 import propTypes from 'prop-types';
 import { selectedValuesMuliSelectorDate, uniqueArrays } from '../../helper/function';
-const index = ({ option, name, value, handleChangeMultiSelector, selectedValues, label,disable,styledropdown }) => {
+const index = ({ option, name, value, handleChangeMultiSelector, selectedValues, label,disable,styledropdown }: Record<string, any>) => {
     return (
         <>
             <div className='floating-label-group floated'>

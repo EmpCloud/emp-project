@@ -12,7 +12,7 @@ export const ChangePasswordField = ({
   state,
   onPaste,
   margin
-}) => {
+}: Record<string, any>) => {
   return (
     <>
       <FloatingTextfield

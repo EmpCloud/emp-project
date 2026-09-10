@@ -29,9 +29,9 @@ const priorityColors: Record<string, string> = {
     Low: 'bg-green-100 text-green-700',
 };
 
-const BacklogView: React.FC<Props> = ({ tasks, sprints, onAddToSprint, onRefresh }) => {
+const BacklogView: React.FC<Props> = ({ tasks, sprints, onAddToSprint, onRefresh }: Record<string, any>) => {
     const [selectedSprint, setSelectedSprint] = useState<string>(sprints[0]?._id || '');
-    const [searchTerm, setSearchTerm] = useState('');
+    const [searchTerm, setSearchTerm] = useState<any>('');
 
     const filteredTasks = tasks.filter(t =>
         t.taskTitle?.toLowerCase().includes(searchTerm.toLowerCase())

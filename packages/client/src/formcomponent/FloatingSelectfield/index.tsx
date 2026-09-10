@@ -10,7 +10,7 @@ export const FloatingSelectfield = ({
   name,
   error,
   placeholder,
-}) => {
+}: Record<string, any>) => {
   return (
     <div
       className={`dropdown rounded border border-gray-300 px-5 w-full font-normal bg-[#e8f0fe] dark:bg-gray-900 lg:text-defaultTextColor text-defaultTextColor outline-none focus:border-[#a6e2ff] transition-all mb-1 relative z-0 custom-select-dropdown ${
@@ -70,5 +70,4 @@ FloatingSelectfield.defaultProps = {
   error: true,
   errorMsg: "",
   name: "",
-  placeholder: "",
 };

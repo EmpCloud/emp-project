@@ -1,8 +1,8 @@
 import { useTheme } from "next-themes";
 import React, {useEffect, useState} from 'react'
-export default function index() {
+export default function Index() {
 const {systemTheme, theme, setTheme} = useTheme()
-const [mounted, setMounted] =useState(false)
+const [mounted, setMounted] =useState<any>(false)
 useEffect( () => {
   setMounted(true)
 }, [])

@@ -10,7 +10,7 @@ import { editCompanyDetails } from '../api/put';
 import MultiSelectDropDown from '@COMPONENTS/MultiSelectDropDown';
 import { getClientComapny } from '../api/get';
 
-const addOrEditClient = ({type,clientDetails,handleGetAllComapnyClient,handleGetAllComapnyClients,allClients,handleGetAllClients,setClientDetails}) => {
+const AddOrEditClient = ({type,clientDetails,handleGetAllComapnyClient,handleGetAllComapnyClients,allClients,handleGetAllClients,setClientDetails}: Record<string, any>) => {
     // const [allClients ,setClients ]= useState([])
     const initialState = {
         isValid: false,
@@ -50,8 +50,8 @@ const addOrEditClient = ({type,clientDetails,handleGetAllComapnyClient,handleGet
             length: { minimum: 4  , maximum: 40},
         },
     };
-    const [formState, setFormState] = useState({ ...initialState });
-    const [showModal, setShowModal] = useState(false);
+    const [formState, setFormState] = useState<any>({ ...initialState });
+    const [showModal, setShowModal] = useState<any>(false);
     useEffect(() => {
         const errors = validate(formState.values, schema);
         setFormState(prevFormState => ({
@@ -277,5 +277,5 @@ const addOrEditClient = ({type,clientDetails,handleGetAllComapnyClient,handleGet
   )
 }
 
-export default addOrEditClient
+export default AddOrEditClient
 

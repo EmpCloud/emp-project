@@ -29,19 +29,19 @@ import NoSsr from '@COMPONENTS/NoSsr';
 import router from 'next/router';
 
 
-function index() {
-    const [userOneDetails,setuserOneDetails]=useState(null)
-    const [userProjectDetails, setUserProjectDetails] = useState(null);
-    const [userTaskDetails, setUserTaskDetails] = useState(null);
+function Index() {
+    const [userOneDetails,setuserOneDetails]=useState<any>(null)
+    const [userProjectDetails, setUserProjectDetails] = useState<any>(null);
+    const [userTaskDetails, setUserTaskDetails] = useState<any>(null);
     // const [sortTable,setSortTable] = useState(
     //     {   skip: 5,
     //        limit: 5,
     //        pageNo: 1,
     //    })
-    const [projectCount,setProjectCount] = useState(null)
-    const [taskCount,setTaskCount] = useState(null)
+    const [projectCount,setProjectCount] = useState<any>(null)
+    const [taskCount,setTaskCount] = useState<any>(null)
 
-    const [lastPart, setLastPart] = useState(null);
+    const [lastPart, setLastPart] = useState<any>(null);
     const handleGetAllUser = (condition = '') => {
         getUserById (condition).then(response => {
             if (response.data.body.status === 'success') {
@@ -77,8 +77,8 @@ function index() {
     }, []);
 
     // Handle Calendar
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [selectedRange, setSelectedRange] = useState([
+    const [isModalOpen, setIsModalOpen] = useState<any>(false);
+    const [selectedRange, setSelectedRange] = useState<any>([
         {
             startDate: new Date(),
             endDate: new Date(),
@@ -90,7 +90,7 @@ function index() {
         setIsModalOpen(true);
     };
 
-    let[Data,setData]=useState(null)
+    let[Data,setData]=useState<any>(null)
     const handleCloseModal = () => {
         setData('One')
         setIsModalOpen(false);
@@ -104,9 +104,9 @@ function index() {
 
 
     
-    const [projectDetails ,setProjectDetails]=useState(null);
-    const [taskDetails ,setTaskDetails]=useState(null);
-    const [userDetails ,setUserDetails] =useState(null) ;
+    const [projectDetails ,setProjectDetails]=useState<any>(null);
+    const [taskDetails ,setTaskDetails]=useState<any>(null);
+    const [userDetails ,setUserDetails] =useState<any>(null) ;
 
     const handleGetAllUserDownload = (condition = '') => {
         getAllUsers(condition).then(response => {
@@ -192,11 +192,10 @@ if (taskDetails) {
   const workbook2blob = (workbook) => {
     const wopts = {
       bookType: "xlsx",
-      bookSST: false,
       type: "binary",
     };
 
-    const wbout = XLSX.write(workbook, wopts);
+    const wbout = XLSX.write(workbook, (wopts as any));
 
     // The application/octet-stream MIME type is used for unknown binary files.
     // It preserves the file contents, but requires the receiver to determine file type,
@@ -228,7 +227,7 @@ if (taskDetails) {
   const handleExport = () => {
     const title = [{ A: "Summery for " + startDate + ' to  ' + endDate }];
    
-  let table1 = [
+  let table1: any[] = [
     {
       A: "",
       B: "User Name",
@@ -535,7 +534,6 @@ if (taskDetails) {
 
         if (dataInfo.tbodyRange) {
           sheet.range(dataInfo.tbodyRange).style({
-            horizontalAlignment: "center",
             horizontalAlignment: "left",
           });
         }
@@ -828,14 +826,13 @@ if (taskDetails) {
           });
       
           const topMargin = 20;
-          doc.setProperties({ topMargin });
       
           const columnWidths = [40, 60, 80];
           autoTable(doc, {
             body: bodyData.map((item) => [item.key, item.value]),
             margin: { horizontal: 5 },
             bodyStyles: { valign: 'middle' },
-            styles: { fontSize: 7, overflow: 'linebreak', columnWidth: columnWidths },
+            styles: { fontSize: 7, overflow: 'linebreak' },
             theme: 'grid',
           });
           if (collection1.length > 0 || collection2.length > 0) {
@@ -852,7 +849,7 @@ if (taskDetails) {
                 body: tableData1,
                 margin: { horizontal: 5 },
                 bodyStyles: { valign: 'middle' },
-                styles: { fontSize: 7, overflow: 'linebreak', columnWidth: columnWidths },
+                styles: { fontSize: 7, overflow: 'linebreak' },
                 theme: 'grid',
               });
             }
@@ -870,7 +867,7 @@ if (taskDetails) {
                 body: tableData2,
                 margin: { horizontal: 5 },
                 bodyStyles: { valign: 'middle' },
-                styles: { fontSize: 7, overflow: 'linebreak', columnWidth: columnWidths },
+                styles: { fontSize: 7, overflow: 'linebreak' },
                 theme: 'grid',
               });
             }
@@ -959,7 +956,7 @@ function makeHttpLinksClickable(description, maxURLLength = 20) {
                                             <ChevronDown
                                                 className={`${open ? '' : 'text-opacity-70'}
                                                 ml-2 h-5 w-5 text-orange-300 text-white transition duration-150 ease-in-out group-hover:text-opacity-80`}
-                                                aria-hidden="true"
+                                                aria-hidden={true}
                                             />
                                         </Popover.Button>
                                         <Transition
@@ -1046,7 +1043,7 @@ function makeHttpLinksClickable(description, maxURLLength = 20) {
                     <div className="lg:flex items-center">
                         <div className='flex items-center'>
                             <div className='members-details relative w-36'>
-                                <img src={userOneDetails?.User[0]?.profilePic?? USER_AVTAR_URL+(userOneDetails ? userOneDetails?.User[0]?.firstName :'') + ' ' +(userOneDetails ? userOneDetails?.User[0]?.lastName:"")} className='w-36 h-32 rounded-lg' />
+                                <img alt="" src={userOneDetails?.User[0]?.profilePic?? USER_AVTAR_URL+(userOneDetails ? userOneDetails?.User[0]?.firstName :'') + ' ' +(userOneDetails ? userOneDetails?.User[0]?.lastName:"")} className='w-36 h-32 rounded-lg' />
                                 <span className="online absolute top-0 right-2" ></span>
                             </div>
                             <div className='ml-5 pr-5 lg:border-r-2 border-veryveryLightGrey'>
@@ -1533,7 +1530,7 @@ function makeHttpLinksClickable(description, maxURLLength = 20) {
                                             {(data?.assignedTo)?.length <= 2 ? (
                                                 (data?.assignedTo).map(function (d1) {
                                                                                                         return (
-                                                        <ToolTip className='relative w-[30px] h-[30px] shadow-md rounded-full' message={d1?.firstName + ' ' + d1?.lastName}>
+                                                        <ToolTip key={d1._id} className='relative w-[30px] h-[30px] shadow-md rounded-full' message={d1?.firstName + ' ' + d1?.lastName}>
                                                                                                                         <img
                                                                 src={d1.profilePic }
                                                                 className='bg-white absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full p-1 w-10 h-10 rounded-full'
@@ -1689,4 +1686,4 @@ function makeHttpLinksClickable(description, maxURLLength = 20) {
         </>
     )
 }
-export default index;
+export default Index;

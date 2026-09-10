@@ -7,7 +7,7 @@ import { AiOutlineEdit } from '@react-icons/all-files/ai/AiOutlineEdit';
 import { addRoleApi } from '../api/post';
 import toast from '../../../../components/Toster/index';
 import { editRoleApi } from '../api/put';
-const addRoles = ({ handleGetAllRoles, showModal, setShowModal, type ,showEditModal, setEditShowModal,rolesData,setRole,role,roleId,setRoleId,handleGetAllUser,setSortTable}) => {
+const AddRoles = ({ handleGetAllRoles, showModal, setShowModal, type ,showEditModal, setEditShowModal,rolesData,setRole,role,roleId,setRoleId,handleGetAllUser,setSortTable}: Record<string, any>) => {
     const initialState = {
         isValid: false,
         values: {
@@ -24,7 +24,7 @@ const addRoles = ({ handleGetAllRoles, showModal, setShowModal, type ,showEditMo
             length: { minimum: 4  , maximum: 30}
         },
     };
-    const [formState, setFormState] = useState({ ...initialState });
+    const [formState, setFormState] = useState<any>({ ...initialState });
     useEffect(() => {
         const errors = validate(formState.values, schema);
         setFormState(prevFormState => ({
@@ -254,4 +254,4 @@ const addRoles = ({ handleGetAllRoles, showModal, setShowModal, type ,showEditMo
         </>
     );
 };
-export default addRoles;
+export default AddRoles;

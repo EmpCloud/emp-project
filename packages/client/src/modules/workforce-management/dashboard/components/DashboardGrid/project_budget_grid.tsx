@@ -3,7 +3,7 @@ import { ImCross } from 'react-icons/im';
 import DoughtnutCharts from '../graph/DoughtnutCharts';
 import LineCharts from '../graph/LineCharts';
 
-const project_budget_grid = ({ clickConfig, handleRemoveGrid, data, key, projectDetails }) => {
+const project_budget_grid = ({ clickConfig, handleRemoveGrid, data, key, projectDetails }: Record<string, any>) => {
     const labels = [];
     const actualBudgets = [];
     const plannedBudget = [];

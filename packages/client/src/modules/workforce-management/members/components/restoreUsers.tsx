@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from 'react';
 import { BiEdit } from 'react-icons/bi';
 import { BsDownload, BsThreeDotsVertical } from 'react-icons/bs';
@@ -31,20 +30,20 @@ import { download_data } from '@HELPER/exportData';
 import RecoverConfirmation from '@COMPONENTS/RecoverConfirmaion';
 import { fetchProfile } from '@WORKFORCE_MODULES/admin/api/get';
 import NoAccessCard from '@COMPONENTS/NoAccessCard';
-const restoreUsers = ({ startLoading, stopLoading }) => {
-    const [membersDetail, setMemberDetails] = useState(null);
-    const [membersCount, setMembersCount] = useState(0);
+const RestoreUsers = ({ startLoading, stopLoading }: Record<string, any>) => {
+    const [membersDetail, setMemberDetails] = useState<any>(null);
+    const [membersCount, setMembersCount] = useState<any>(0);
 
-    const [deleteUserId, setDeleteUserId] = useState(null);
-    const [deleteMessage, setDeleteMessage] = useState(null);
-    const [openDeleteModel, setOpenDeleteModel] = useState(false);
+    const [deleteUserId, setDeleteUserId] = useState<any>(null);
+    const [deleteMessage, setDeleteMessage] = useState<any>(null);
+    const [openDeleteModel, setOpenDeleteModel] = useState<any>(false);
 
-    const [recoverUserId, setRecoverUserId] = useState(null);
-    const [restoreMessage, setRestoreMessage] = useState(null);
-    const [openRestoreModel, setOpenRestoreModel] = useState(false);
+    const [recoverUserId, setRecoverUserId] = useState<any>(null);
+    const [restoreMessage, setRestoreMessage] = useState<any>(null);
+    const [openRestoreModel, setOpenRestoreModel] = useState<any>(false);
 
-    const [openDeleteAllModel, setOpenDeleteAllModel] = useState(false);
-    const [permission, setPermission] = useState(null);
+    const [openDeleteAllModel, setOpenDeleteAllModel] = useState<any>(false);
+    const [permission, setPermission] = useState<any>(null);
     const handleProfileData = () => {
         fetchProfile().then(response => {
             if (response.data?.body.status === 'success') {
@@ -52,7 +51,7 @@ const restoreUsers = ({ startLoading, stopLoading }) => {
             }
         });
     }
-    const [sortTable, setSortTable] = useState({
+    const [sortTable, setSortTable] = useState<any>({
         skip: 10,
         limit: 10,
         pageNo: 1,
@@ -391,4 +390,4 @@ const restoreUsers = ({ startLoading, stopLoading }) => {
     );
 };
 
-export default restoreUsers;
+export default RestoreUsers;

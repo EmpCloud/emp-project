@@ -2,7 +2,7 @@ import getFingerprint from '@HELPER/getFingerprint';
 import axios from 'axios';
 import React, { useEffect } from 'react';
 
-const check = () => {
+const Check = () => {
    const loginAdmin = async function (data,uni) {
     const headers = {
         'fingerprint': uni
@@ -22,4 +22,4 @@ const check = () => {
     return <div>check</div>;
 };
 
-export default check;
+export default Check;

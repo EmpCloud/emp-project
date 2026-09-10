@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { FcRotateToPortrait } from 'react-icons/fc';
- const RecoverConfirmation = ({open,close,message,onClick}) => {
+ const RecoverConfirmation = ({open,close,message,onClick}: Record<string, any>) => {
   return (
     <>
     {

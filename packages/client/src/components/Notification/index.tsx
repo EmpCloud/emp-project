@@ -11,12 +11,12 @@ import DeleteConformation from '@COMPONENTS/DeleteConformation';
 import { AiFillDelete } from 'react-icons/ai';
 import { formatedDate, formattedDateTime } from '@HELPER/function';
 import { useRouter } from 'next/router';
-export default function MyModal({ getAllNotification, notification }) {
-    const [isOpen, setIsOpen] = useState(false);
-    const [unRead, setUnRead] = useState(0);
-    const [showDeleteConfirmation, setShowDeleteConfirmation] = useState(false);
-    const [showOptionsMenu, setShowOptionsMenu] = useState(false);
-    const [showOnlyUnread, setShowOnlyUnread] = useState(false);
+export default function MyModal({ getAllNotification, notification }: Record<string, any>) {
+    const [isOpen, setIsOpen] = useState<any>(false);
+    const [unRead, setUnRead] = useState<any>(0);
+    const [showDeleteConfirmation, setShowDeleteConfirmation] = useState<any>(false);
+    const [showOptionsMenu, setShowOptionsMenu] = useState<any>(false);
+    const [showOnlyUnread, setShowOnlyUnread] = useState<any>(false);
     const router = useRouter();
 
     useEffect(() => {

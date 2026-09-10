@@ -2,11 +2,13 @@ import Router from 'express';
 const router = Router();
 import adminController from './admin.controller.js';
 import verifyToken from '../../middleware/verifyToken.js';
+import verifySession from '../../middleware/verifySession.js';
 // import createAccountLimiter from '../../middleware/rateLimitter.js';
 
 router.post('/add', adminController.addAdmin);
 router.post('/fetch', adminController.fetchAdmin);
 router.post('/logout', adminController.logout);
+router.get('/session', verifySession, (req, res) => res.sendStatus(204));
 router.post('/isEmp-user',adminController.isEmpUser);
 // router.post('/fetch', createAccountLimiter, adminController.fetchAdmin);
 router.post('/verify-admin', adminController.verifyAdmin);

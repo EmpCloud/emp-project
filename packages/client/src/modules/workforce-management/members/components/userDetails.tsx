@@ -21,14 +21,14 @@ import EditTableCol from '@COMPONENTS/EditTableCol'
 import { FloatingSelectfield } from '@COMPONENTS/FloatingSelectfield'
 import { BiSearch } from 'react-icons/bi'
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from 'react-icons/md'
-const userDetails = ({ data, handleGetAllUser }) => {
-    const [open, setOpen] = useState(false)
-    const [userDetails, setUserDetails] = useState(null)
-    const [showModal, setShowModal] = useState(false)
+const UserDetails = ({ data, handleGetAllUser }: Record<string, any>) => {
+    const [open, setOpen] = useState<any>(false)
+    const [userDetails, setUserDetails] = useState<any>(null)
+    const [showModal, setShowModal] = useState<any>(false)
 
     // calendar handel
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [selectedRange, setSelectedRange] = useState([
+    const [isModalOpen, setIsModalOpen] = useState<any>(false);
+    const [selectedRange, setSelectedRange] = useState<any>([
         {
             startDate: new Date(),
             endDate: new Date(),
@@ -155,7 +155,7 @@ const userDetails = ({ data, handleGetAllUser }) => {
                                                                             <ChevronDown
                                                                                 className={`${open ? '' : 'text-opacity-70'}
                                                                                     text-orange-300 text-white transition duration-150 ease-in-out group-hover:text-opacity-80`}
-                                                                                aria-hidden="true"
+                                                                                aria-hidden={true}
                                                                             />
                                                                         </Popover.Button>
                                                                         <Transition
@@ -503,7 +503,7 @@ Data
                                                         <div className="w-1/2"> No Projects   </div>
                                                     </div>
                                                 )}
-                                                {userOneDetails && userOneDetails.Project_details.map((data, key)=> {
+                                                {userDetails && userDetails.Project_details.map((data, key)=> {
                                                         return (
                                                             <div key={key} className="flex items-center border-b-2 border-veryveryLightGrey py-2.5">
                                                                 <div className="w-1/5">
@@ -530,13 +530,13 @@ Data
                                                 <h3 className="heading-medium dark:text-darkTitleColor">Independent Tasks</h3>
                                             </div>
                                             <div className="time-tracking-wrapper">
-                                            {userOneDetails && userOneDetails.Task_details && userOneDetails.Task_details.independentTask ? (
-                                                userOneDetails.Task_details.independentTask.length === 0 ? (
+                                            {userDetails && userDetails.Task_details && userDetails.Task_details.independentTask ? (
+                                                userDetails.Task_details.independentTask.length === 0 ? (
                                                     <div className="flex items-center border-b-2 border-veryveryLightGrey py-2.5">
                                                         <div className="w-1/2"> No Tasks  </div>
                                                     </div>
                                                 ) : (
-                                                 userOneDetails.Task_details.independentTask.map(function (data, key) {
+                                                 userDetails.Task_details.independentTask.map(function (data, key) {
                                                         return (
                                                             <div key={key} className="flex items-center border-b-2 border-veryveryLightGrey py-2.5">
                                                                 <div className="w-1/5">
@@ -577,4 +577,4 @@ Data
         </>
     )
 }
-export default userDetails
+export default UserDetails

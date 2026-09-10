@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
 import { ToolTip } from '@COMPONENTS/ToolTip';
 import { priorityList } from '@HELPER/exportData';
@@ -11,13 +10,13 @@ import { USER_AVTAR_URL } from '@HELPER/avtar';
 import { getAllUsers } from '@WORKFORCE_MODULES/members/api/get';
 import { getPermisssionGroup } from '@WORKFORCE_MODULES/permission/api/get';
 
-const permission_members_grid = ({ clickConfig, handleRemoveGrid, data, key }) => {
+const PermissionMembersGrid = ({ clickConfig, handleRemoveGrid, data, key }: Record<string, any>) => {
 
-    const [permissionPriority, setPermissionPriority] = useState(null);
-    const [membersDetail, setMemberDetails] = useState(null);
-    const [selectedOption, setSelectedOption] = useState('');
-    const [subtaskDetails, setSubtaskDetails] = useState(null);
-    const [permissionsDetails, setPermissionsDetails] = useState(null);
+    const [permissionPriority, setPermissionPriority] = useState<any>(null);
+    const [membersDetail, setMemberDetails] = useState<any>(null);
+    const [selectedOption, setSelectedOption] = useState<any>('');
+    const [subtaskDetails, setSubtaskDetails] = useState<any>(null);
+    const [permissionsDetails, setPermissionsDetails] = useState<any>(null);
     const handleGetAllUser = (condition = '') => {
         getAllUsers(condition).then(response => {
             if (response.data.body.status === 'success') {
@@ -148,4 +147,4 @@ const permission_members_grid = ({ clickConfig, handleRemoveGrid, data, key }) =
     );
 };
 
-export default permission_members_grid;
+export default PermissionMembersGrid;

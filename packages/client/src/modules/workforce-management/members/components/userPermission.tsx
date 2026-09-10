@@ -7,9 +7,9 @@ import toast from "../../../../components/Toster/index";
 import InputFile from "../../../../components/InputFiles";
 import DropDown from "../../../../components/DropDown";
 import { BsCamera } from "react-icons/bs";
-const addBulkMembers = ({ handleGetAllUser, bulkUserModel, roleDetail, type,
+const AddBulkMembers = ({ handleGetAllUser, bulkUserModel, roleDetail, type,
   setbulkUserModel
-}) => {
+}: Record<string, any>) => {
   const router = useRouter();
   const noOfUser = 20;
   let defaultValue = [],
@@ -34,14 +34,14 @@ const addBulkMembers = ({ handleGetAllUser, bulkUserModel, roleDetail, type,
     });
   }
   handleSetValue();
-  const [valuesState, setValueState] = useState([...defaultValue]);
-  const [isValid, setIsValid] = useState(false);
-  const [errorState, setErrorState] = useState([...defaultError]);
-  const [touchedState, setTouchedState] = useState([...defaultTouch]);
-  const [validateLoader, setValidate] = useState([...loaderTrue]);
-  const [validAllFields, setValidAllFields] = useState([...loaderFalse]);
-  const [existingUser, setExistingUser] = useState([]);
-  const [defaultUserValue, setDefaultUserValue] = useState([]);
+  const [valuesState, setValueState] = useState<any>([...defaultValue]);
+  const [isValid, setIsValid] = useState<any>(false);
+  const [errorState, setErrorState] = useState<any>([...defaultError]);
+  const [touchedState, setTouchedState] = useState<any>([...defaultTouch]);
+  const [validateLoader, setValidate] = useState<any>([...loaderTrue]);
+  const [validAllFields, setValidAllFields] = useState<any>([...loaderFalse]);
+  const [existingUser, setExistingUser] = useState<any>([]);
+  const [defaultUserValue, setDefaultUserValue] = useState<any>([]);
   const disabledNextButton = () => {
   };
   useEffect(() => {
@@ -113,7 +113,6 @@ const addBulkMembers = ({ handleGetAllUser, bulkUserModel, roleDetail, type,
         } else {
           if (result.data.statusCode === 206) {
             
-            }))
             setExistingUser(result.data.body.data.existUser.map((d) => { return d.email }));
             result.data.body.data.existUser.map((d) => {
               setValidate(current =>
@@ -474,4 +473,4 @@ const addBulkMembers = ({ handleGetAllUser, bulkUserModel, roleDetail, type,
     </>
   );
 }
-export default addBulkMembers
+export default AddBulkMembers

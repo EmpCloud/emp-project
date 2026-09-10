@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
@@ -6,10 +5,10 @@ import { getAllSubTask } from '@WORKFORCE_MODULES/task/api/get';
 import { ImCross } from 'react-icons/im';
 
 const ChartComponent = dynamic(() => import('../graph/SubtaskMemberChart'), { ssr: false });
-const subtask_member_grid = ({ clickConfig, handleRemoveGrid, data, key }) => {
-    const [memberDetails, setMemberDetails] = useState(null);
-    const [subtaskList, setSubtaskList] = useState(null);
-    const [selectedOption, setSelectedOption] = useState('');
+const SubtaskMemberGrid = ({ clickConfig, handleRemoveGrid, data, key }: Record<string, any>) => {
+    const [memberDetails, setMemberDetails] = useState<any>(null);
+    const [subtaskList, setSubtaskList] = useState<any>(null);
+    const [selectedOption, setSelectedOption] = useState<any>('');
 
     useEffect(() => {
         getAllSubTask().then(response => {
@@ -87,4 +86,4 @@ const subtask_member_grid = ({ clickConfig, handleRemoveGrid, data, key }) => {
     );
 };
 
-export default subtask_member_grid;
+export default SubtaskMemberGrid;

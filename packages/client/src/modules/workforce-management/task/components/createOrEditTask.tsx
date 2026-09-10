@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState ,useMemo} from 'react';
 import { AiOutlineEdit } from '@react-icons/all-files/ai/AiOutlineEdit';
 import validate from 'validate.js';
@@ -24,7 +23,7 @@ import { getAllRoles } from '@WORKFORCE_MODULES/members/api/get';
 import dynamic from 'next/dynamic';
 import { fetchProfile } from '@WORKFORCE_MODULES/admin/api/get';
 import ReactQuillTextEditor from '@COMPONENTS/ReactQuillTextEditor';
-const createTaskModel = ({ type, handleGetAllUsers, handleGetAllGroup, handleGetAllTask, projectList, taskTypeDetails, data, stopLoading, users, groupList, roleList,stageList,categoryList,projectNames,projectId,handleGetProjectById,statusDetails,handleGetUpdatedData, startLoading}) => {
+const CreateTaskModel = ({ type, handleGetAllUsers, handleGetAllGroup, handleGetAllTask, projectList, taskTypeDetails, data, stopLoading, users, groupList, roleList,stageList,categoryList,projectNames,projectId,handleGetProjectById,statusDetails,handleGetUpdatedData, startLoading}: Record<string, any>) => {
     
     const initialState = {
         isValid: false,
@@ -88,13 +87,13 @@ const createTaskModel = ({ type, handleGetAllUsers, handleGetAllGroup, handleGet
         actualHours: actualHoursSchema,
         stageName: requiredSchema,
     };
-    const [tinySpinner, setTinySpinner] = useState(false);
-    const [showModal, setShowModal] = useState(false);
-    const [filAttachmente, setFileAttachment] = useState(null);
-    const [attachments,setAttachment]=useState(data?.attachment);
-    const [formState, setFormState] = useState({ ...initialState });
-    const [selectedRole, setSelectedRole] = useState('member');
-    const [permission, setPermission] = useState(null);
+    const [tinySpinner, setTinySpinner] = useState<any>(false);
+    const [showModal, setShowModal] = useState<any>(false);
+    const [filAttachmente, setFileAttachment] = useState<any>(null);
+    const [attachments,setAttachment]=useState<any>(data?.attachment);
+    const [formState, setFormState] = useState<any>({ ...initialState });
+    const [selectedRole, setSelectedRole] = useState<any>('member');
+    const [permission, setPermission] = useState<any>(null);
 
     const handleCloseModel = () => {
         setShowDynamicInput(false);
@@ -465,7 +464,7 @@ const createTaskModel = ({ type, handleGetAllUsers, handleGetAllGroup, handleGet
     };
     const DynamicCustomInput =useMemo(()=> dynamic(()=>import('@COMPONENTS/ReactQuillTextEditor'), { ssr: false }),[]);
 
-    const [showDynamicInput, setShowDynamicInput] = useState(false);
+    const [showDynamicInput, setShowDynamicInput] = useState<any>(false);
 
   const handleTextAreaClick = () => {
     // Toggle the state to switch between TextArea and DynamicCustomInput
@@ -1047,4 +1046,4 @@ const createTaskModel = ({ type, handleGetAllUsers, handleGetAllGroup, handleGet
         </>
     );
 };
-export default createTaskModel;
+export default CreateTaskModel;

@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from 'react';
 import { HiArrowNarrowLeft, HiOutlineMail, HiOutlineLocationMarker, HiOutlineBriefcase, HiOutlineClipboardList ,HiOutlineOfficeBuilding} from 'react-icons/hi';
 import { AiOutlineDashboard } from 'react-icons/ai';
@@ -13,8 +12,8 @@ import NoSsr from '@COMPONENTS/NoSsr';
 import ResetPassword from './resetPassword';
 import ViewUserPermission from './viewUserPermission';
 import {  generateDicebearUrl } from '@HELPER/avtar';
-function index({ stopLoading, startLoading }) {
-    const [adminDetails, setAdminDetails] = useState(null);
+function Index({ stopLoading, startLoading }: Record<string, any>) {
+    const [adminDetails, setAdminDetails] = useState<any>(null);
     useEffect(() => {
         // document.querySelector('body').classList.add('bg-slate-50');
     }, []);
@@ -478,4 +477,4 @@ function index({ stopLoading, startLoading }) {
         </>
     );
 }
-export default index;
+export default Index;

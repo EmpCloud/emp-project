@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from 'react';
 import { ImCross } from 'react-icons/im';
 import { getAllProject } from '@WORKFORCE_MODULES/projects/api/get';
@@ -7,10 +6,10 @@ import { formatedDate } from '@HELPER/function';
 import ToolTip from '@COMPONENTS/ToolTip';
 import NewToolTip from '@COMPONENTS/NewToolTip';
 
-const project_subtask = ({ clickConfig, handleRemoveGrid, data, key }) => {
-    const [subtaskDetails, setSubtaskDetails] = useState(null);
-    const [projectList, setProjectList] = useState(null);
-    const [selectedOption, setSelectedOption] = useState('');
+const ProjectSubtask = ({ clickConfig, handleRemoveGrid, data, key }: Record<string, any>) => {
+    const [subtaskDetails, setSubtaskDetails] = useState<any>(null);
+    const [projectList, setProjectList] = useState<any>(null);
+    const [selectedOption, setSelectedOption] = useState<any>('');
 
     useEffect(() => {
         getAllProject().then(response => {
@@ -141,4 +140,4 @@ const project_subtask = ({ clickConfig, handleRemoveGrid, data, key }) => {
     );
 };
 
-export default project_subtask;
+export default ProjectSubtask;

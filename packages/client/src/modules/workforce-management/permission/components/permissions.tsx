@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from 'react';
 import { BsDownload, BsThreeDotsVertical } from 'react-icons/bs';
 import { AiOutlineDelete, AiOutlineEye } from 'react-icons/ai';
@@ -22,25 +21,25 @@ import { deleteAllPermissions, deletePermissionById } from '../api/delete';
 import { getDefaultConfig } from '@WORKFORCE_MODULES/projects/api/get';
 import { updateScreenConfig } from '@WORKFORCE_MODULES/projects/api/put';
 import { fetchProfile } from '@WORKFORCE_MODULES/admin/api/get';
-import { Tooltip } from '@material-tailwind/react';
-function index({}) {
-    const [showModal, setShowModal] = useState(false);
-    const [permissionsDetails, setPermissionsDetails] = useState(null);
-    const [deletePermissionId, setDeletePermissionId] = useState(null);
-    const [deleteMessage, setDeleteMessage] = useState(null);
-    const [openDeleteModel, setOpenDeleteModel] = useState(false);
-    const [openDeleteAllModel, setOpenDeleteAllModel] = useState(false);
-    const [permissionsCount, setPermissionsCount] = useState(0);
-    const [searchKeyword, setSearchKeyword] = useState(null)
-    const [permission, setPermission] = useState(null)
-    const [type, setType] = useState(null);
+import { Tooltip } from '@COMPONENTS/MaterialTailwind';
+function Index({}: Record<string, any>) {
+    const [showModal, setShowModal] = useState<any>(false);
+    const [permissionsDetails, setPermissionsDetails] = useState<any>(null);
+    const [deletePermissionId, setDeletePermissionId] = useState<any>(null);
+    const [deleteMessage, setDeleteMessage] = useState<any>(null);
+    const [openDeleteModel, setOpenDeleteModel] = useState<any>(false);
+    const [openDeleteAllModel, setOpenDeleteAllModel] = useState<any>(false);
+    const [permissionsCount, setPermissionsCount] = useState<any>(0);
+    const [searchKeyword, setSearchKeyword] = useState<any>(null)
+    const [permission, setPermission] = useState<any>(null)
+    const [type, setType] = useState<any>(null);
 
-    const [sortTable, setSortTable] = useState({
+    const [sortTable, setSortTable] = useState<any>({
         skip: 10,
         limit: 10,
         pageNo: 1,
     });
-    const [permissionTableList, setPermissionTableList] = useState(null);
+    const [permissionTableList, setPermissionTableList] = useState<any>(null);
     
     const handleReset = () => {
         for (const item of permissionTableList) {
@@ -540,4 +539,4 @@ const bulkAction = [
         </>
     );
 }
-export default index;
+export default Index;

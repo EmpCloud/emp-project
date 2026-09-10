@@ -6,7 +6,7 @@ import * as am4plugins_forceDirected from '@amcharts/amcharts4/plugins/forceDire
 
 am4core.useTheme(am4themes_animated);
 
-const budget_bubble = ({projectSelected}) => {
+const BudgetBubble = ({projectSelected}: Record<string, any>) => {
   const plannedBudget = projectSelected?.item?.plannedBudget ?? 0;
   const actualBudget = projectSelected?.item?.actualBudget ?? 0;
   const currencyType = projectSelected?.item?.currencyType ?? 'INR'
@@ -91,4 +91,4 @@ const budget_bubble = ({projectSelected}) => {
   );
 };
 
-export default budget_bubble;
+export default BudgetBubble;

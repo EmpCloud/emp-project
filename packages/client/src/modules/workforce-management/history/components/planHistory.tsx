@@ -4,10 +4,10 @@ import moment from 'moment';
 import toast from '../../../../components/Toster/index';
 import { FaArrowDown, FaArrowUp } from 'react-icons/fa';
 
-function planHistory({ stopLoading, startLoading }) {
+function PlanHistory({ stopLoading, startLoading }: Record<string, any>) {
 
-    const [planDetails, setPlanDetails] = useState(null);
-    const [sorting, setSorting] = useState({
+    const [planDetails, setPlanDetails] = useState<any>(null);
+    const [sorting, setSorting] = useState<any>({
         planName: 'asc',
         duration: 'asc',
         startDate: 'asc',
@@ -202,4 +202,4 @@ function planHistory({ stopLoading, startLoading }) {
         </div>
     )
 }
-export default planHistory
+export default PlanHistory

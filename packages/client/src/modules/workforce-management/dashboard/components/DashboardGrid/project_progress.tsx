@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import ProjectProgressChart from '../graph/ProjectProgressChart';
 const Project_progress = dynamic(() => import('../graph/ProjectProgressChart'), { ssr: false });
 
-const project_progress = ({ clickConfig, handleRemoveGrid, data, projectDetails, key }) => {
+const project_progress = ({ clickConfig, handleRemoveGrid, data, projectDetails, key }: Record<string, any>) => {
 
   const labels = [];
   const progress_in_percent = [];

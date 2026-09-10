@@ -7,7 +7,7 @@ import { displayErrorMessage } from '../../../../helper/function';
 import { addMemberApi } from '../api/post';
 import toast from '../../../../components/Toster/index';
 import UploadAvtar from '../../../../components/UploadAvtar';
-const addMembers = ({ handleGetAllUser, showModal, roleDetail, type, setShowModal }) => {
+const AddMembers = ({ handleGetAllUser, showModal, roleDetail, type, setShowModal }: Record<string, any>) => {
     const initialState = {
         isValid: false,
         values: {
@@ -40,7 +40,7 @@ const addMembers = ({ handleGetAllUser, showModal, roleDetail, type, setShowModa
             presence: { allowEmpty: false, message: isRequiredErrorMessage },
         },
     };
-    const [formState, setFormState] = useState({ ...initialState });
+    const [formState, setFormState] = useState<any>({ ...initialState });
     useEffect(() => {
         const errors = validate(formState.values, schema);
         setFormState(prevFormState => ({
@@ -198,4 +198,4 @@ const addMembers = ({ handleGetAllUser, showModal, roleDetail, type, setShowModa
         </>
     );
 };
-export default addMembers;
+export default AddMembers;

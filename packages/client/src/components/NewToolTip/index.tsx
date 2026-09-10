@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 const Tooltip = props => {
     let timeout;
-    const [active, setActive] = useState(false);
+    const [active, setActive] = useState<any>(false);
     const showTip = () => {
         timeout = setTimeout(() => {
             setActive(true);

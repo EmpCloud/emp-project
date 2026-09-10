@@ -1,9 +1,9 @@
 import Basic from '@WORKFORCE_MODULES/config/components/basic'
 import React from 'react'
-const index = ({ startLoading, stopLoading }) => {
+const index = ({ startLoading, stopLoading }: Record<string, any>) => {
   return (
    <>
-   <Basic {...{ startLoading, stopLoading }} />
+   <Basic />
    </>
   )
 }

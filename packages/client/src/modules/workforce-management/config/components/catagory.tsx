@@ -15,14 +15,14 @@ import { createCategory } from '../api/post';
 import { updateTaskCategory } from '../api/put';
 import { deleteTaskCategory, deleteTaskCategoryById } from '../api/delete';
 import { downloadFiles } from '@HELPER/download';
-import { Popover, PopoverHandler, PopoverContent, Button, Input, Typography } from '@material-tailwind/react';
+import { Popover, PopoverHandler, PopoverContent, Button, Input, Typography } from '@COMPONENTS/MaterialTailwind';
 
-const Category = ({ startLoading, stopLoading }) => {
+const Category = ({ startLoading, stopLoading }: Record<string, any>) => {
     const [open, setOpen] = React.useState(false);
     const [custom, setCustomData] = React.useState('');
-    const [id, setId] = useState();
-    const [keys, setKeys] = useState();
-    const [catagoryValues, setcatagoryValues] = useState(''); // State to store the manually entered option
+    const [id, setId] = useState<any>();
+    const [keys, setKeys] = useState<any>();
+    const [catagoryValues, setcatagoryValues] = useState<any>(''); // State to store the manually entered option
 
     const handleClickOpen = (data, key, id) => {
         setOpen(true);
@@ -37,14 +37,14 @@ const Category = ({ startLoading, stopLoading }) => {
         }
     };
 
-    const [addCategory, setAddCategory] = useState(false);
-    const [openDeleteModel, setOpenDeleteModel] = useState(false);
-    const [deleteTaskId, setDeleteTaskId] = useState('');
-    const [addValue, setAddValue] = useState(null);
-    const [deleteMessage, setDeleteMessage] = useState('');
-    const [categoryList, setCategoryList] = useState(null);
-    const [openDeleteAllModel, setOpenDeleteAllModel] = useState(false);
-    const [statusDetails, setStatusDetails] = useState(null);
+    const [addCategory, setAddCategory] = useState<any>(false);
+    const [openDeleteModel, setOpenDeleteModel] = useState<any>(false);
+    const [deleteTaskId, setDeleteTaskId] = useState<any>('');
+    const [addValue, setAddValue] = useState<any>(null);
+    const [deleteMessage, setDeleteMessage] = useState<any>('');
+    const [categoryList, setCategoryList] = useState<any>(null);
+    const [openDeleteAllModel, setOpenDeleteAllModel] = useState<any>(false);
+    const [statusDetails, setStatusDetails] = useState<any>(null);
     
     const download_data = [
         {
@@ -340,7 +340,7 @@ const Category = ({ startLoading, stopLoading }) => {
                                                                     className='text-lightGrey hover:text-darkTextColor absolute -right-2 -top-2 rounded-full bg-veryLightGrey  uppercase  text-sm outline-none focus:outline-none p-1 ease-linear transition-all duration-150'
                                                                     type='button'
                                                                     onClick={() => {
-                                                                        handleClose();
+                                                                        (handleClose as any)();
                                                                     }}>
                                                                     <svg xmlns='http://www.w3.org/2000/svg' className='h-5 w-5' fill='none' viewBox='0 0 24 24' stroke='currentColor' strokeWidth='2'>
                                                                         <path strokeLinecap='round' strokeLinejoin='round' d='M6 18L18 6M6 6l12 12' />
@@ -382,7 +382,7 @@ const Category = ({ startLoading, stopLoading }) => {
                                                                             setCategoryList([...catagoryValue]);
                                                                             document.getElementById(id).setAttribute('currentValue', catagoryValues);
                                                                             handleUpdateTaskCategory(id, capitalizeString(document.getElementById(id).getAttribute('currentValue')));
-                                                                            handleClose();
+                                                                            (handleClose as any)();
                                                                         }}>
                                                                         Ok
                                                                     </Button>

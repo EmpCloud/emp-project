@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import SearchInput from '@COMPONENTS/SearchInput';
 import TinnySpinner from '@COMPONENTS/TinnySpinner';
 import { getAllUsers, searchMember } from '@WORKFORCE_MODULES/members/api/get';
@@ -7,10 +6,10 @@ import { HiOutlineClipboardCheck } from 'react-icons/hi';
 import { ImCross } from 'react-icons/im';
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from 'react-icons/md';
 
-const member_grid_Large = ({ clickConfig, handleRemoveGrid, data, key }) => {
-    const [membersDetail, setMemberDetails] = useState(null);
-    const [membersCount, setMemberCount] = useState(0);
-    const [sortTable, setSortTable] = useState({
+const MemberGridLarge = ({ clickConfig, handleRemoveGrid, data, key }: Record<string, any>) => {
+    const [membersDetail, setMemberDetails] = useState<any>(null);
+    const [membersCount, setMemberCount] = useState<any>(0);
+    const [sortTable, setSortTable] = useState<any>({
         skip: 5,
         limit: 5,
         pageNo: 1,
@@ -226,4 +225,4 @@ const member_grid_Large = ({ clickConfig, handleRemoveGrid, data, key }) => {
     );
 };
 
-export default member_grid_Large;
+export default MemberGridLarge;

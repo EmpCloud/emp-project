@@ -32,7 +32,7 @@ import NewToolTip from '../../../components/NewToolTip';
 import { LiaCommentSlashSolid } from 'react-icons/lia';
 import { GoComment, GoCommentDiscussion } from 'react-icons/go';
 import { VscCommentUnresolved } from 'react-icons/vsc';
-import InputEmoji from 'react-input-emoji';
+import InputEmoji from '@COMPONENTS/InputEmoji';
 import { AiOutlineSend } from 'react-icons/ai';
 import { capitalizeString, displayErrorMessage, openUpgradePlan } from '../../../../src/helper/function';
 import { getCommentsApi } from '@WORKFORCE_MODULES/task/api/get';
@@ -49,30 +49,31 @@ import NoSsr from '@COMPONENTS/NoSsr';
 import dynamic from 'next/dynamic';
 
 interface CardInfoProps {
+    [key: string]: any;
     onClose: () => void;
-    tasks: ICard;
-    boardId: number;
-    updateCard: (boardId: number, cardId: number, tasks: ICard, subTasks: ICard) => void;
+    tasks?: ICard;
+    boardId?: number;
+    updateCard: (boardId: number, cardId: number, tasks: ICard, subTasks?: ICard) => void;
 }
 function CardInfo(props: CardInfoProps) {
     const { onClose, boardId, updateCard, tasks, fetchData, projectId, projects, projectNames, performDataFetch, urlId, type, cardValue } = props;
-    const [selectedColor, setSelectedColor] = useState('');
-    const [tinySpinner, setTinySpinner] = useState(false);
-    const [uploadedData, setUploadedData] = useState(null);
-    const [showModal, setShowModal] = useState(false);
-    const [taskTypeDetails, setTaskTypeDetails] = useState(null);
-    const [stageDetails, setStageDetails] = useState(null);
-    const [showDeleteConfirmation, setShowDeleteConfirmation] = useState(false);
-    const [activityData, setActivityData] = useState([]);
-    const [showComments, setshowComments] = useState(true);
-    const [taskDetail, setTaskDetail] = useState(null);
-    const [commentsFilter, setcommentsFilter] = useState(false);
-    const [userName, setuserName] = useState([]);
-    const [isEditing, setIsEditing] = useState(false);
-    const [taskId, setTaskId] = useState(tasks?._id);
-    const [shareLinks, setCopyLink] = useState(false);
-    const [permission, setPermission] = useState(null);
-    const [showInput, setShowInput] = useState(null);
+    const [selectedColor, setSelectedColor] = useState<any>('');
+    const [tinySpinner, setTinySpinner] = useState<any>(false);
+    const [uploadedData, setUploadedData] = useState<any>(null);
+    const [showModal, setShowModal] = useState<any>(false);
+    const [taskTypeDetails, setTaskTypeDetails] = useState<any>(null);
+    const [stageDetails, setStageDetails] = useState<any>(null);
+    const [showDeleteConfirmation, setShowDeleteConfirmation] = useState<any>(false);
+    const [activityData, setActivityData] = useState<any>([]);
+    const [showComments, setshowComments] = useState<any>(true);
+    const [taskDetail, setTaskDetail] = useState<any>(null);
+    const [commentsFilter, setcommentsFilter] = useState<any>(false);
+    const [userName, setuserName] = useState<any>([]);
+    const [isEditing, setIsEditing] = useState<any>(false);
+    const [taskId, setTaskId] = useState<any>(tasks?._id);
+    const [shareLinks, setCopyLink] = useState<any>(false);
+    const [permission, setPermission] = useState<any>(null);
+    const [showInput, setShowInput] = useState<any>(null);
 
     // useEffect(() => {
     //     if (urlId !== null) {
@@ -138,7 +139,7 @@ function CardInfo(props: CardInfoProps) {
         }
     }, [urlId, type]);
 
-    const [ShowOrHide, setShowOrHide] = useState(true);
+    const [ShowOrHide, setShowOrHide] = useState<any>(true);
 
     const updateCardValues = () => {
         getAllTask(`Id=${taskId}`).then(response => {
@@ -158,7 +159,7 @@ function CardInfo(props: CardInfoProps) {
         let datas = JSON.stringify({
             taskTitle: value,
         });
-        updateTaskStatus(datas, taskId, performDataFetch).then(response => {
+        (updateTaskStatus as any)(datas, taskId, performDataFetch).then(response => {
             if (response.data.body.status === 'success') {
                 toast({
                     type: 'success',
@@ -187,7 +188,7 @@ function CardInfo(props: CardInfoProps) {
         let datas = JSON.stringify({
             taskDetails: value,
         });
-        updateTaskStatus(datas, taskId, performDataFetch)
+        (updateTaskStatus as any)(datas, taskId, performDataFetch)
             .then(response => {
                 if (response.data.body.status === 'success') {
                     toast({
@@ -253,7 +254,7 @@ function CardInfo(props: CardInfoProps) {
                                 attachment: [...uploadedUrls, ...existingAttachment],
                             });
 
-                            updateTaskStatus(datas, taskId, performDataFetch)
+                            (updateTaskStatus as any)(datas, taskId, performDataFetch)
                                 .then(response => {
                                     if (response.data.body.status === 'success') {
                                         toast({
@@ -298,7 +299,7 @@ function CardInfo(props: CardInfoProps) {
     };
 
     const removeLabel = (label: string) => {
-        const tempLabels = cardValues.labels.filter(item => item.text !== label.text);
+        const tempLabels = cardValues.labels.filter(item => item.text !== (label as any).text);
         setCardValues({
             ...cardValues,
             labels: tempLabels,
@@ -470,7 +471,7 @@ function CardInfo(props: CardInfoProps) {
             let datas = JSON.stringify({
                 dueDate: dueDate,
             });
-            updateTaskStatus(datas, taskId, performDataFetch).then(response => {
+            (updateTaskStatus as any)(datas, taskId, performDataFetch).then(response => {
                 if (response.data.body.status === 'success') {
                     toast({
                         type: 'success',
@@ -497,7 +498,7 @@ function CardInfo(props: CardInfoProps) {
             let datas = JSON.stringify({
                 estimationDate: dueDate,
             });
-            updateTaskStatus(datas, taskId, performDataFetch).then(response => {
+            (updateTaskStatus as any)(datas, taskId, performDataFetch).then(response => {
                 if (response.data.body.status === 'success') {
                     toast({
                         type: 'success',
@@ -523,7 +524,7 @@ function CardInfo(props: CardInfoProps) {
             let datas = JSON.stringify({
                 estimationTime: dueDate,
             });
-            updateTaskStatus(datas, taskId, performDataFetch).then(response => {
+            (updateTaskStatus as any)(datas, taskId, performDataFetch).then(response => {
                 if (response.data.body.status === 'success') {
                     toast({
                         type: 'success',
@@ -551,7 +552,7 @@ function CardInfo(props: CardInfoProps) {
             let datas = JSON.stringify({
                 priority: priority,
             });
-            updateTaskStatus(datas, taskId, performDataFetch).then(response => {
+            (updateTaskStatus as any)(datas, taskId, performDataFetch).then(response => {
                 if (response.data.body.status === 'success') {
                     toast({
                         type: 'success',
@@ -593,7 +594,7 @@ function CardInfo(props: CardInfoProps) {
             let datas = JSON.stringify({
                 taskType: taskType,
             });
-            updateTaskStatus(datas, taskId, performDataFetch).then(response => {
+            (updateTaskStatus as any)(datas, taskId, performDataFetch).then(response => {
                 if (response.data.body.status === 'success') {
                     toast({
                         type: 'success',
@@ -634,7 +635,7 @@ function CardInfo(props: CardInfoProps) {
             let datas = JSON.stringify({
                 stageName: stageName,
             });
-            updateTaskStatus(datas, taskId, performDataFetch).then(response => {
+            (updateTaskStatus as any)(datas, taskId, performDataFetch).then(response => {
                 if (response.data.body.status === 'success') {
                     toast({
                         type: 'success',
@@ -663,7 +664,7 @@ function CardInfo(props: CardInfoProps) {
             let datas = JSON.stringify({
                 attachment: [...attachment],
             });
-            updateTaskStatus(datas, taskId, performDataFetch).then(response => {
+            (updateTaskStatus as any)(datas, taskId, performDataFetch).then(response => {
                 if (response.data.body.status === 'success') {
                     toast({
                         type: 'success',
@@ -683,7 +684,7 @@ function CardInfo(props: CardInfoProps) {
             });
         }
     };
-    const [selectedOption, setSelectedOption] = useState("");
+    const [selectedOption, setSelectedOption] = useState<any>("");
     const activityList = [
       { text: "Project", value: "Project" },
       { text: "Task", value: "Task" },
@@ -758,7 +759,7 @@ function CardInfo(props: CardInfoProps) {
             let datas = JSON.stringify({
                 projectId: filteredArray[0]?._id,
             });
-            updateTaskStatus(datas, taskId, performDataFetch).then(response => {
+            (updateTaskStatus as any)(datas, taskId, performDataFetch).then(response => {
                 if (response.data.body.status === 'success') {
                     toast({
                         type: 'success',
@@ -809,8 +810,8 @@ function CardInfo(props: CardInfoProps) {
             projectSponsor: null,
         },
     };
-    const [formState, setFormState] = useState({ ...initialState });
-    const [sortTable, setSortTable] = useState({
+    const [formState, setFormState] = useState<any>({ ...initialState });
+    const [sortTable, setSortTable] = useState<any>({
         skip: 10,
         limit: 10,
         pageNo: 1,
@@ -843,12 +844,12 @@ function CardInfo(props: CardInfoProps) {
         comment: commentSchema,
     };
 
-    const [commentData, setcommentData] = useState({ ...initialValues });
-    const [fetchComments, setfetchComments] = useState([]);
+    const [commentData, setcommentData] = useState<any>({ ...initialValues });
+    const [fetchComments, setfetchComments] = useState<any>([]);
     useEffect(() => {
         // document.querySelector('body').classList.add('bg-slate-50');
     });
-    const [searchSuggestions, setsearchSuggestions] = useState([]);
+    const [searchSuggestions, setsearchSuggestions] = useState<any>([]);
     const hasErrors = field => !!(commentData.touched[field] && commentData.errors[field]);
     const handleGetAllUser = condition => {
         getAllUsers(condition).then(response => {
@@ -949,7 +950,7 @@ function CardInfo(props: CardInfoProps) {
                 });
             });
     };
-    const [isReplying, setIsReplying] = useState(new Array(fetchComments?.length).fill(false));
+    const [isReplying, setIsReplying] = useState<any>(new Array(fetchComments?.length).fill(false));
     useEffect(() => {
         if (taskId) {
                 if(commentsFilter===false){
@@ -1067,10 +1068,10 @@ function CardInfo(props: CardInfoProps) {
                 });
             });
     };
-    const [deleteMessage, setDeleteMessage] = useState('');
-    const [deleteTaskId, setDeleteTaskId] = useState('');
-    const [openDeleteModel, setOpenDeleteModel] = useState(false);
-    const [replyDeleteComment, setDeleteReplyComment] = useState(false);
+    const [deleteMessage, setDeleteMessage] = useState<any>('');
+    const [deleteTaskId, setDeleteTaskId] = useState<any>('');
+    const [openDeleteModel, setOpenDeleteModel] = useState<any>(false);
+    const [replyDeleteComment, setDeleteReplyComment] = useState<any>(false);
 
     const handleDeleteComment = () => {
         if (replyDeleteComment === false) {
@@ -1129,7 +1130,7 @@ function CardInfo(props: CardInfoProps) {
         // setIsOpen(false);
     }
 
-    const [showCardUrl, setShowCardUrl] = useState(false);
+    const [showCardUrl, setShowCardUrl] = useState<any>(false);
 
     const handleGenerateUrlClick = () => {
         setShowCardUrl(true);
@@ -1145,7 +1146,7 @@ function CardInfo(props: CardInfoProps) {
         }
     };
 
-    const [isShareModalOpen, setIsShareModalOpen] = useState(false);
+    const [isShareModalOpen, setIsShareModalOpen] = useState<any>(false);
 
     const openShareModal = () => {
         setIsShareModalOpen(true);
@@ -1164,7 +1165,7 @@ function CardInfo(props: CardInfoProps) {
 
     const removeTaskEpicLink = item => {
 
-        if (cardValues?.epicLink.includes(item)) {
+        if ((cardValues as any)?.epicLink.includes(item)) {
             const isLink = value => {
                 const urlPattern = /^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/i;
                 return urlPattern.test(value);
@@ -1179,9 +1180,9 @@ function CardInfo(props: CardInfoProps) {
                     return;
                 }
                 let newLinkList = [];
-                const index = cardValues?.epicLink?.indexOf(item);
+                const index = (cardValues as any)?.epicLink?.indexOf(item);
                 if (index > -1) {
-                    newLinkList = cardValues?.epicLink?.slice();
+                    newLinkList = (cardValues as any)?.epicLink?.slice();
                     newLinkList.splice(index, 1);
                 }
 
@@ -1189,7 +1190,7 @@ function CardInfo(props: CardInfoProps) {
                     epicLink: [...newLinkList],
                 });
 
-                updateTaskStatus(datas, taskId, performDataFetch).then(response => {
+                (updateTaskStatus as any)(datas, taskId, performDataFetch).then(response => {
                     if (response.data.body.status === 'success') {
                         toast({
                             type: 'success',
@@ -1218,7 +1219,7 @@ function CardInfo(props: CardInfoProps) {
         }
     };
     const AddTaskLink = (value: string) => {
-        if (cardValues?.epicLink?.includes(value)) {
+        if ((cardValues as any)?.epicLink?.includes(value)) {
             toast({
                 type: 'error',
                 message: 'Link Already Added!',
@@ -1237,12 +1238,12 @@ function CardInfo(props: CardInfoProps) {
                     });
                     return;
                 }
-                let ExistingData = cardValues?.epicLink?.length > 0 ? cardValues?.epicLink : [];
+                let ExistingData = (cardValues as any)?.epicLink?.length > 0 ? (cardValues as any)?.epicLink : [];
                 let datas = JSON.stringify({
                     epicLink: [...ExistingData, value],
                 });
 
-                updateTaskStatus(datas, taskId, performDataFetch).then(response => {
+                (updateTaskStatus as any)(datas, taskId, performDataFetch).then(response => {
                     if (response.data.body.status === 'success') {
                         toast({
                             type: 'success',
@@ -1275,7 +1276,7 @@ function CardInfo(props: CardInfoProps) {
         const paddedHours = hours?.padStart(2, '0'); 
         return `${paddedHours}:${minutes}`;
       };
-      const [editedSubTaskValue, setEditedSubTaskValue] = useState(null);
+      const [editedSubTaskValue, setEditedSubTaskValue] = useState<any>(null);
 
       const handleAllEditSubTask = (data) =>{
         setEditedSubTaskValue(data)
@@ -1311,7 +1312,7 @@ function CardInfo(props: CardInfoProps) {
 
         
     };
-    const [showQRCode, setShowQRCode] = useState(false);
+    const [showQRCode, setShowQRCode] = useState<any>(false);
   
     const generateQR = () => {
         setShowQRCode(true);
@@ -1372,7 +1373,7 @@ function CardInfo(props: CardInfoProps) {
                     </div>
                     {/* <div className='cardinfo-box'> */}
                     {/* {projectNames===true ? ("") : ( */}
-                    {cardValues?.standAloneTask === true && projectId === '' ? (
+                    {(cardValues as any)?.standAloneTask === true && projectId === '' ? (
                         <>
                             <div className='cardinfo-box-title'>
                                 <p>Projects</p>
@@ -1506,7 +1507,7 @@ function CardInfo(props: CardInfoProps) {
                                 type='date'
                                 defaultValue={cardValues?.dueDate ? new Date(cardValues?.dueDate)?.toISOString()?.split('T')[0] : null}
                                 // min={new Date().toISOString().substr(0, 10)}
-                                onChange={event => PrmissionToUpdateDueDate(event)}
+                                onChange={event => (PrmissionToUpdateDueDate as any)(event)}
                                 disabled={permission?.task.edit === true || Cookies.get('isAdmin') === 'true' ? false : true}
 
                                 // disabled={ permission && permission?.task?.edit === false && Cookies.get('isAdmin') === false ? false:true}
@@ -1520,10 +1521,10 @@ function CardInfo(props: CardInfoProps) {
                             <input
                                 className="dark:bg-gray-800"
                                 type='date'
-                                defaultValue={cardValues?.estimationDate ? new Date(cardValues?.estimationDate)?.toISOString()?.split('T')[0] : null}
+                                defaultValue={(cardValues as any)?.estimationDate ? new Date((cardValues as any)?.estimationDate)?.toISOString()?.split('T')[0] : null}
                                 disabled={permission?.task.edit === true || Cookies.get('isAdmin') === 'true' ? false : true}
                                 // min={new Date().toISOString().substr(0, 10)}
-                                onChange={event => PrmissionToUpdateEstimationDate(event)}
+                                onChange={event => (PrmissionToUpdateEstimationDate as any)(event)}
                                 // disabled={ permission && permission?.task?.edit === false && Cookies.get('isAdmin') === false ? false:true}
                             />
                         </div>
@@ -1538,12 +1539,12 @@ function CardInfo(props: CardInfoProps) {
                             type='time'
                             defaultValue={
                                 // formatTime(cardValues?.estimationTime) 
-                                cardValues?.estimationTime  
+                                (cardValues as any)?.estimationTime
                             }
                             disabled={
                                 permission?.task.edit === true || Cookies.get('isAdmin') === 'true' ? false : true
                             }
-                            onChange={event => PrmissionToUpdateEstimationTime(event)}
+                            onChange={event => (PrmissionToUpdateEstimationTime as any)(event)}
                            
                         />
                         </div>
@@ -1601,7 +1602,7 @@ function CardInfo(props: CardInfoProps) {
                                         })
                                     }
                                     width={'w-26'}
-                                    value={cardValues?.taskType}
+                                    value={(cardValues as any)?.taskType}
                                     id={cardValues?._id}
                                     handle={undefined}
                                     selectedData={undefined}
@@ -1631,7 +1632,7 @@ function CardInfo(props: CardInfoProps) {
                                         })
                                     }
                                     width={'w-26'}
-                                    value={cardValues?.stageName}
+                                    value={(cardValues as any)?.stageName}
                                     id={cardValues?._id}
                                     handle={undefined}
                                     selectedData={undefined}
@@ -1773,15 +1774,15 @@ function CardInfo(props: CardInfoProps) {
                                     width: `${calculatedPercent}%`,
                                     backgroundColor: calculatedPercent === 100 ? 'limegreen' : '',
                                 }}
-                            ><span className={`ps-4 font-medium ${calculatedPercent > 0 && "text-white"}`}>{calculatedPercent}%</span></div>
+                            ><span className={`ps-4 font-medium ${calculatedPercent > 0 && "text-white"}`}>{`${calculatedPercent}%`}</span></div>
                         </div>
                         <div className='cardinfo-box-task-list'>
                             {cardValues?.subTasks?.map(item => (
                                 <div key={item._id} className='cardinfo-box-task-checkbox text-base py-1' style={{ cursor: 'pointer' }}>
-                                    <input className={`${showInput === item._id ? 'invisible' : 'visible'}`} type='checkbox' defaultChecked={item.subTaskStatus === 'Done' ? true : false} onChange={event => updateTask(item._id, event.target.checked)}   disabled={(permission?.subtask?.edit===true || Cookies.get('isAdmin')==='true')?false:true}/>
+                                    <input className={`${showInput === item._id ? 'invisible' : 'visible'}`} type='checkbox' defaultChecked={item.subTaskStatus === 'Done' ? true : false} onChange={event => updateTask((item._id as any), event.target.checked)}   disabled={(permission?.subtask?.edit===true || Cookies.get('isAdmin')==='true')?false:true}/>
                                     <p onClick={() =>{handleEditSubtask(item)}} className={`${item?.subTaskStatus === 'Done' ? 'completed' : ''} ${showInput === item._id ? '!hidden' : 'block'}`}>{item.subTaskTitle}</p>
                                     <div className={`absolute flex items-center justify-between gap-5 ${showInput === item._id ? 'flex' : 'hidden'}`}>
-                                    <input type='text' className='!py-3 px-2 !w-40 !border' defaultValue={item.subTaskTitle} onChange={(event)=>handleAllEditSubTask(event.target.value)}/>
+                                    <input type='text' className='!py-3 px-2 !w-40 !border' defaultValue={String(item.subTaskTitle ?? '')} onChange={(event)=>handleAllEditSubTask(event.target.value)}/>
                                     <div className='custom-input-edit-footer' >
                                         <button
                                             type='submit'
@@ -1794,7 +1795,7 @@ function CardInfo(props: CardInfoProps) {
                                     </div>
                                     </div>
                                     {(permission?.subtask?.delete === true || Cookies.get('isAdmin') === 'true')?
-                                    <Trash className={`${showInput === item._id ? '!hidden' : 'block'}`} onClick={() => removeTask(item._id)} />:''}
+                                    <Trash className={`${showInput === item._id ? '!hidden' : 'block'}`} onClick={() => removeTask((item._id as any))} />:''}
                                 </div>
                             ))}
                         </div>
@@ -1802,7 +1803,7 @@ function CardInfo(props: CardInfoProps) {
                             <CustomInput
                                 text={'Add a SubTask'}
                                 placeholder='Enter SubTask Title'
-                                onSubmit={(value: string) => addTask(cardValues?.taskStatus, value)}
+                                onSubmit={(value: string) => addTask((cardValues as any)?.taskStatus, value)}
                                 validation='title'
                                 disableCardTitle={true}
                             />
@@ -1811,7 +1812,7 @@ function CardInfo(props: CardInfoProps) {
                             <CustomInput
                                 text={'Add a SubTask'}
                                 placeholder='Enter SubTask Title'
-                                onSubmit={(value: string) => addTask(cardValues?.taskStatus, value)}
+                                onSubmit={(value: string) => addTask((cardValues as any)?.taskStatus, value)}
                                 validation='title'
                                 disableCardTitle={true}
                             />
@@ -1832,9 +1833,9 @@ function CardInfo(props: CardInfoProps) {
                         />
                     </div>
                     <div className='cardinfo-box-task-list w-[90%] mx-auto max-h-[150px] overflow-y-auto bg-sla'>
-                        {cardValues?.epicLink?.map(item => (
+                        {(cardValues as any)?.epicLink?.map(item => (
                             <div className='cardinfo-box-task-checkbox cursor-pointer' key={item} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                <a href={item} target='_blank'>
+                                <a href={item} target='_blank' rel='noreferrer'>
                                     {/* Your existing content */}
                                     <p className={item.progress === 100 ? 'completed' : ''}>
                                         {/* Apply a class for the link style and truncate long URLs */}

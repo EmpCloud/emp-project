@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState, Fragment } from 'react';
 import Modal from 'react-modal';
 import Multiselect from 'multiselect-react-dropdown';
@@ -57,45 +56,45 @@ import autoTable from 'jspdf-autotable'
 import { ClientReportTask } from '../api/get';
 import * as XlsxPopulate from "xlsx-populate/browser/xlsx-populate";
 import { VscCalendar } from 'react-icons/vsc';
-import { Tooltip } from '@material-tailwind/react';
-const index = ({ stopLoading, startLoading }) => {
+import { Tooltip } from '@COMPONENTS/MaterialTailwind';
+const Index = ({ stopLoading, startLoading }: Record<string, any>) => {
     const router = useRouter();
-    const [taskTableList, setTaskTableList] = useState(null);
-    const [taskDetails, setTaskDetails] = useState(null);
-    const [taskList, setTaskList] = useState(null);
-    const [openDeleteModel, setOpenDeleteModel] = useState(false);
-    const [deleteMessage, setDeleteMessage] = useState('');
-    const [deleteTaskId, setDeleteTaskId] = useState('');
-    const [deleteSubTaskId, setDeleteSubTaskId] = useState('');
-    const [users, setUsers] = useState([]);
-    const [expandedRows, setExpandedRows] = useState([]);
-    const [expandState, setExpandState] = useState({});
-    const [taskCount, setTaskCount] = useState(0);
-    const [projectList, setProjectList] = useState(null);
-    const [projectid, setProjectId] = useState(
+    const [taskTableList, setTaskTableList] = useState<any>(null);
+    const [taskDetails, setTaskDetails] = useState<any>(null);
+    const [taskList, setTaskList] = useState<any>(null);
+    const [openDeleteModel, setOpenDeleteModel] = useState<any>(false);
+    const [deleteMessage, setDeleteMessage] = useState<any>('');
+    const [deleteTaskId, setDeleteTaskId] = useState<any>('');
+    const [deleteSubTaskId, setDeleteSubTaskId] = useState<any>('');
+    const [users, setUsers] = useState<any>([]);
+    const [expandedRows, setExpandedRows] = useState<any>([]);
+    const [expandState, setExpandState] = useState<any>({});
+    const [taskCount, setTaskCount] = useState<any>(0);
+    const [projectList, setProjectList] = useState<any>(null);
+    const [projectid, setProjectId] = useState<any>(
         [ { text:"All" , value: "all"},
         {text: "Independant task", value: "standAlonetask"},]
     );
-    const [openDeleteAllModel, setOpenDeleteAllModel] = useState(false);
-    const [openDeleteSubtaskModel, setOpenDeleteSubtaskModel] = useState(false);
-    const [taskTypeDetails, setTaskTypeDetails] = useState(null);
-    const [stageList, setStageList] = useState(null);
-    const [categoryList, setCategoryList] = useState(null);
-    const [groupList, setGroupList] = useState(null);
-    const [statusDetails, setStatusDetails] = useState([]);
-    const [permission, setPermission] = useState(null);
-    const [roleList, setRoleList] = useState(null);
-    const [type, setType] = useState(null);
-    const [filterData, setFilterData] = useState({});
-    const [sortTable, setSortTable] = useState({
+    const [openDeleteAllModel, setOpenDeleteAllModel] = useState<any>(false);
+    const [openDeleteSubtaskModel, setOpenDeleteSubtaskModel] = useState<any>(false);
+    const [taskTypeDetails, setTaskTypeDetails] = useState<any>(null);
+    const [stageList, setStageList] = useState<any>(null);
+    const [categoryList, setCategoryList] = useState<any>(null);
+    const [groupList, setGroupList] = useState<any>(null);
+    const [statusDetails, setStatusDetails] = useState<any>([]);
+    const [permission, setPermission] = useState<any>(null);
+    const [roleList, setRoleList] = useState<any>(null);
+    const [type, setType] = useState<any>(null);
+    const [filterData, setFilterData] = useState<any>({});
+    const [sortTable, setSortTable] = useState<any>({
         skip: 0,
         limit: 10,
         pageNo: 1,
     });
-    const [selectedCheckboxes, setSelectedCheckboxes] = useState({});
-    const [selectedProject, setSelectedProject] = useState("all")
-    const [taskDetailsDownload, setTaskDetailsDownload] = useState(null)
-    const[summeryData,setSummeryData]=useState(null)
+    const [selectedCheckboxes, setSelectedCheckboxes] = useState<any>({});
+    const [selectedProject, setSelectedProject] = useState<any>("all")
+    const [taskDetailsDownload, setTaskDetailsDownload] = useState<any>(null)
+    const[summeryData,setSummeryData]=useState<any>(null)
 
     const handleGetFilterTask = (condition="") => {
         // event.preventDefault();
@@ -117,8 +116,8 @@ const index = ({ stopLoading, startLoading }) => {
             });
     };
     // Handle Calendar
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [selectedRange, setSelectedRange] = useState([
+    const [isModalOpen, setIsModalOpen] = useState<any>(false);
+    const [selectedRange, setSelectedRange] = useState<any>([
         {
             startDate: new Date(),
             endDate: new Date(),
@@ -130,7 +129,7 @@ const index = ({ stopLoading, startLoading }) => {
         setIsModalOpen(true);
     };
 
-    let[Data,setData]=useState(null)
+    let[Data,setData]=useState<any>(null)
 
     const handleCloseModal = () => {
         setIsModalOpen(false);
@@ -590,7 +589,7 @@ useEffect(() =>{
         
     };
 
-    const[searchKeyword,setKeyword] = useState('');
+    const[searchKeyword,setKeyword] = useState<any>('');
 
     useEffect(() => {
         if(type === "filter" || type === "search"){
@@ -839,7 +838,6 @@ const datadownloadTwo = function (type: string, exportFileName: string, collecti
 
         // Set the top margin to add space
         const topMargin = 20; // Adjust the value as needed
-        doc.setProperties({ topMargin });
 
         const columnWidths = [40, 60, 80];
 
@@ -870,7 +868,7 @@ const datadownloadTwo = function (type: string, exportFileName: string, collecti
             body: bodyData.map(item => [item.key, item.value]),
             margin: { horizontal: 5 },
             bodyStyles: { valign: 'middle' },
-            styles: { fontSize: 7, overflow: 'linebreak', columnWidth: columnWidths },
+            styles: { fontSize: 7, overflow: 'linebreak' },
             theme: 'grid',
         });
 
@@ -881,7 +879,7 @@ const datadownloadTwo = function (type: string, exportFileName: string, collecti
             body: tableData,
             margin: { horizontal: 5 },
             bodyStyles: { valign: 'middle' },
-            styles: { fontSize: 7, overflow: 'linebreak', columnWidth: columnWidths },
+            styles: { fontSize: 7, overflow: 'linebreak' },
             theme: 'grid',
         });
 
@@ -924,11 +922,10 @@ const handleSelectAllChange = (event) => {
   const workbook2blob = (workbook) => {
     const wopts = {
       bookType: "xlsx",
-      bookSST: false,
       type: "binary",
     };
 
-    const wbout = XLSX.write(workbook, wopts);
+    const wbout = XLSX.write(workbook, (wopts as any));
 
     // The application/octet-stream MIME type is used for unknown binary files.
     // It preserves the file contents, but requires the receiver to determine file type,
@@ -960,7 +957,7 @@ const handleSelectAllChange = (event) => {
   const handleExport = () => {
     const title = [{ A: "Summery for " + startDate + ' to ' + endDate }, {}];
 
-    let table1 = [
+    let table1: any[] = [
       {
         A: "",
         B: "Total task count",
@@ -1033,7 +1030,7 @@ const handleSelectAllChange = (event) => {
 
     table1 = [{ A: "Summery" }]
       .concat(table1)
-      .concat([""])
+      .concat(["" as any])
       .concat([{ A: "Project and Task Details" }])
       .concat(table2);
 
@@ -1131,7 +1128,6 @@ const handleSelectAllChange = (event) => {
 
         if (dataInfo.tbodyRange) {
           sheet.range(dataInfo.tbodyRange).style({
-            horizontalAlignment: "center",
             horizontalAlignment: "left",
           });
         }
@@ -1282,7 +1278,7 @@ const handleSelectAllChange = (event) => {
                                             <ChevronDown
                                                 className={`${open ? '' : 'text-opacity-70'}
                   h-4 w-4 text-orange-300 text-white transition dark:text-[#fff] duration-150 ease-in-out group-hover:text-opacity-80`}
-                                                aria-hidden="true"
+                                                aria-hidden={true}
                                             />
                                         </Popover.Button>
                                         <Transition
@@ -1628,7 +1624,7 @@ const handleSelectAllChange = (event) => {
                                                             <td className='w-[190px] border-l-[1px] border-[#e5e5e5]'>
                                                                 <div className='flex justify-center -space-x-4'>
                                                                     {data.taskCreator && (
-                                                                        <ToolTip className='relative w-[30px] h-[30px] bg-white shadow-md rounded-full' message={data.taskCreator.firstName} >
+                                                                        <ToolTip key={data.taskCreator.id} className='relative w-[30px] h-[30px] bg-white shadow-md rounded-full' message={data.taskCreator.firstName} >
                                                                              <img onClick={()=>handleUserClick(data.taskCreator.isAdmin ,data.taskCreator.id,data.taskCreator.isSuspended)} style={{ cursor: 'pointer' }}
                                                                                 src={data.taskCreator.profilePic ?? USER_AVTAR_URL + data?.taskCreator?.firstName + '.svg'}
                                                                                 className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full p-1 w-10 h-10 rounded-full'
@@ -1700,7 +1696,7 @@ const handleSelectAllChange = (event) => {
                                                                     {data.assignedTo?.length <= 1 ? (
                                                                         data.assignedTo.map(function (d1) {
                                                                             return (
-                                                                                <ToolTip className='relative w-[30px] h-[30px] shadow-md rounded-full' message={d1.firstName + ' ' + d1.lastName} >
+                                                                                <ToolTip key={d1._id} className='relative w-[30px] h-[30px] shadow-md rounded-full' message={d1.firstName + ' ' + d1.lastName} >
                                                                                      <img onClick={()=>handleUserClick(d1.isAdmin ,d1._id,d1.isSuspended)} style={{ cursor: 'pointer' }}
                                                                                         src={d1.profilePic}
                                                                                         className='bg-white absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full p-1 w-10 h-10 rounded-full'
@@ -1972,7 +1968,7 @@ const handleSelectAllChange = (event) => {
                                                                                                 {filterMembers(item.subTaskAssignedTo)?.length <= 1 ? (
                                                                                                     filterMembers(item.subTaskAssignedTo).map(function (d1) {
                                                                                                         return (
-                                                                                                            <ToolTip className='relative w-[30px] h-[30px] shadow-md rounded-full' message={d1.firstName + ' ' + d1.lastName}>
+                                                                                                            <ToolTip key={d1._id} className='relative w-[30px] h-[30px] shadow-md rounded-full' message={d1.firstName + ' ' + d1.lastName}>
                                                                                                                 <img onClick={()=>handleUserClick(d1.isAdmin ,d1._id,d1.isSuspended)} style={{ cursor: 'pointer' }}
                                                                                                                     src={d1.profilePic}
                                                                                                                     className='bg-white absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full p-1 w-10 h-10 rounded-full'
@@ -2202,4 +2198,4 @@ const handleSelectAllChange = (event) => {
         </>
     );
 };
-export default index;
+export default Index;

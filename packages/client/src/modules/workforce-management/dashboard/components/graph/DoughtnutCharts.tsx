@@ -16,12 +16,13 @@ export const options = {
     },
   },
 };
-function DoughtnutCharts({ data }) {
-  const [chartData, setChartData] = useState({
+function DoughtnutCharts({ data }: Record<string, any>) {
+  const [chartData, setChartData] = useState<any>({
     datasets: [],
   });
-  const [chartOptions, setChartOptions] = useState({});
+  const [chartOptions, setChartOptions] = useState<any>({});
   const plugin = {
+    id: 'centerText',
     beforeDraw: (chart) => {
       const ctx = chart.canvas.getContext("2d");
       let width = chart.width;

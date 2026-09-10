@@ -1,14 +1,13 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { ImCross } from 'react-icons/im';
 import { getAllSubTask, getStatusCount } from '@WORKFORCE_MODULES/task/api/get';
 import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
-const Chart = dynamic(() => import('react-apexcharts'), { ssr: false });
+const Chart: any = dynamic(() => import('react-apexcharts'), { ssr: false });
 
-const subtask_status = ({ clickConfig, handleRemoveGrid, data, key, taskList }) => {
-    const [selectedOption, setSelectedOption] = useState('');
-    const [subtaskStatusCount, setSubtaskStatusCount] = useState('');
+const SubtaskStatus = ({ clickConfig, handleRemoveGrid, data, key, taskList }: Record<string, any>) => {
+    const [selectedOption, setSelectedOption] = useState<any>('');
+    const [subtaskStatusCount, setSubtaskStatusCount] = useState<any>('');
     const handleGetStatusCount = (condition = `?taskId=${selectedOption}&limit=${process.env.TOTAL_USERS}`) => {
         getStatusCount(condition).then(response => {
             if (response?.data?.body?.status === 'success') {
@@ -127,4 +126,4 @@ const subtask_status = ({ clickConfig, handleRemoveGrid, data, key, taskList }) 
     );
 };
 
-export default subtask_status;
+export default SubtaskStatus;

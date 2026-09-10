@@ -1,5 +1,5 @@
 import React from 'react'
-const index = ({onChange,placeholder,searchIcon,serchClass,value}) => {
+const index = ({onChange,placeholder,searchIcon,serchClass,value}: Record<string, any>) => {
   return (
 <>
 <div className='relative mr-1'>

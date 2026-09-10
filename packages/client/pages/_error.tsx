@@ -2,7 +2,7 @@
 
 import React from 'react';
 
-class ErrorBoundary extends React.Component {
+class ErrorBoundary extends React.Component<any, any> {
   constructor(props) {
     super(props);
     this.state = { hasError: false };
@@ -26,7 +26,7 @@ class ErrorBoundary extends React.Component {
   }
 }
 
-export default function Error({ statusCode }) {
+export default function Error({ statusCode }: Record<string, any>) {
   return (
     <ErrorBoundary>
       <p>
@@ -42,4 +42,3 @@ Error.getInitialProps = ({ res, err }) => {
   const statusCode = res ? res.statusCode : err ? err.statusCode : 404;
   return { statusCode };
 };
-

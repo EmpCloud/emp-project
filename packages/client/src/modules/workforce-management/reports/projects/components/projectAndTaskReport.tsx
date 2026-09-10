@@ -12,14 +12,14 @@ import Project_by_status from './ReportGrids/project_by_status'
 import Budget_bubble from './ReportGrids/budget_bubble'
 import NoSsr from '@COMPONENTS/NoSsr';
 import toast from '../../../../../components/Toster/index';
-export const index = ({ projectSelected }) => {
-    const [projectDetails, setProjectDetails] = useState(null);
-    const [taskList, setTaskList] = useState(null);
-    const [projectList, setProjectList] = useState(null);
-    const [subtaskCount, setSubtaskCount] = useState(null);
-    const [projectCount, setProjectCount] = useState(0);
-    const [id, setId] = useState(null);
-    const [taskCount, setTotalTaskCount] = useState(null);
+export const Index = ({ projectSelected }: Record<string, any>) => {
+    const [projectDetails, setProjectDetails] = useState<any>(null);
+    const [taskList, setTaskList] = useState<any>(null);
+    const [projectList, setProjectList] = useState<any>(null);
+    const [subtaskCount, setSubtaskCount] = useState<any>(null);
+    const [projectCount, setProjectCount] = useState<any>(0);
+    const [id, setId] = useState<any>(null);
+    const [taskCount, setTotalTaskCount] = useState<any>(null);
     useEffect(() => {
         if (projectSelected !== null) {
             setId(projectSelected?.item?._id);
@@ -136,4 +136,4 @@ export const index = ({ projectSelected }) => {
     );
 };
 
-export default index;
+export default Index;

@@ -6,14 +6,14 @@ import { FaEye } from 'react-icons/fa';
 import toast from '@COMPONENTS/Toster/index';
 import Cookies from 'js-cookie';
 
-const MemberModal = ({ members , remainingCount,type}) => {
+const MemberModal = ({ members , remainingCount,type}: Record<string, any>) => {
     const routeToMemberModel= (id) =>{
     const permissionDataString = Cookies?.get('permission')?JSON?.parse(Cookies?.get('permission')):null;
     if(permissionDataString?.user?.view===true||Cookies?.get('isAdmin') === 'true'){
         router.push('/w-m/members/' + id);
     }
     }
-    const [open, setOpen] = useState(false)
+    const [open, setOpen] = useState<any>(false)
     return (
         <>
         <a

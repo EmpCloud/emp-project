@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
 import ToolTip from '@COMPONENTS/ToolTip';
 import { formatedDate } from '@HELPER/function';
@@ -6,10 +5,10 @@ import { getAllSubTask, getSubTaskActivity, getTaskActivity } from '@WORKFORCE_M
 import React, { useEffect, useState } from 'react';
 import { ImCross } from 'react-icons/im';
 
-const subtask_activity_grid = ({ clickConfig, handleRemoveGrid, data, key,  }) => {
-    const [subtaskActivity, setSubtaskActivity] = useState(null);
-    const [selectedOption, setSelectedOption] = useState('');
-    const [subtaskList, setSubtaskList] = useState('');
+const SubtaskActivityGrid = ({ clickConfig, handleRemoveGrid, data, key,  }: Record<string, any>) => {
+    const [subtaskActivity, setSubtaskActivity] = useState<any>(null);
+    const [selectedOption, setSelectedOption] = useState<any>('');
+    const [subtaskList, setSubtaskList] = useState<any>('');
 
  
     const handleGetSubTaskActivity = id => {
@@ -156,6 +155,6 @@ const subtask_activity_grid = ({ clickConfig, handleRemoveGrid, data, key,  }) =
     );
 };
 
-export default subtask_activity_grid;
+export default SubtaskActivityGrid;
 
 

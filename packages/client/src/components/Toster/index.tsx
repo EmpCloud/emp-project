@@ -22,7 +22,7 @@ export const displayIcon = (type) => {
       return <FaBug />;
   }
 };
-const ToastMessage = ({ type, message }) =>
+const ToastMessage = ({ type, message }: Record<string, any>) =>
   toast[type](
     <div style={{ display: "flex" }}>
       <div style={{ flexGrow: 1, fontSize: 15, padding: "8px 12px" }}>

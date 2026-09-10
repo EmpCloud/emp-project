@@ -1,5 +1,4 @@
 import { AiOutlineLink } from "react-icons/ai"; 
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState ,useMemo} from 'react';
 import validate from 'validate.js';
 import { FloatingSelectfield } from '../../../../components/FloatingSelectfield';
@@ -22,7 +21,7 @@ import Cookies from 'js-cookie';
 import dynamic from 'next/dynamic';
 import { fetchProfile } from '@WORKFORCE_MODULES/admin/api/get';
 
-const createOrEditSubtask = ({ subtaskType, handleSearchTask, handleGetFilterTask, handleGetAllTask, data, taskDetails, taskTypeDetails, users, groupList,roleList,stageList,categoryList, startLoading, stopLoading,searchKeyword,sortTable,filterType,taskList,statusDetails }) => {
+const CreateOrEditSubtask = ({ subtaskType, handleSearchTask, handleGetFilterTask, handleGetAllTask, data, taskDetails, taskTypeDetails, users, groupList,roleList,stageList,categoryList, startLoading, stopLoading,searchKeyword,sortTable,filterType,taskList,statusDetails }: Record<string, any>) => {
     
     const initialState = {
         isValid: false,
@@ -83,12 +82,12 @@ const createOrEditSubtask = ({ subtaskType, handleSearchTask, handleGetFilterTas
         subTaskCategory:requiredSchema,
     
     };
-    const [showModal, setShowModal] = useState(false);
-    const [filAttachmente, setFileAttachment] = useState(null);
-    const [tinySpinner, setTinySpinner] = useState(false);
-    const [selectedRole, setSelectedRole] = useState("member");
-    const [permission, setPermission] = useState(null);
-    const [formState, setFormState] = useState({ ...initialState });
+    const [showModal, setShowModal] = useState<any>(false);
+    const [filAttachmente, setFileAttachment] = useState<any>(null);
+    const [tinySpinner, setTinySpinner] = useState<any>(false);
+    const [selectedRole, setSelectedRole] = useState<any>("member");
+    const [permission, setPermission] = useState<any>(null);
+    const [formState, setFormState] = useState<any>({ ...initialState });
     
 
     const handleCloseModel = () => {
@@ -396,7 +395,7 @@ const createOrEditSubtask = ({ subtaskType, handleSearchTask, handleGetFilterTas
         return parsedHtml.body.textContent || "";
         }
       };
-      const [showDynamicInput, setShowDynamicInput] = useState(false);
+      const [showDynamicInput, setShowDynamicInput] = useState<any>(false);
 
       const handleTextAreaClick = () => {
         // Toggle the state to switch between TextArea and DynamicCustomInput
@@ -996,4 +995,4 @@ const createOrEditSubtask = ({ subtaskType, handleSearchTask, handleGetFilterTas
         </>
     );
 };
-export default createOrEditSubtask;
+export default CreateOrEditSubtask;

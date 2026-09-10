@@ -1,6 +1,6 @@
 import { useRouter } from 'next/router';
 import React from 'react';
-export function index() {
+export function Index() {
     const FeatcherList = [
         //reset data
         { code: 80, featchName: 'Reset All Data', shortCutType: 'global', value: null, fixed: true, isEditable: true },

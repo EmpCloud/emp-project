@@ -1,7 +1,7 @@
 import React from 'react'
 import propTypes from "prop-types";
 const index = ({ label, value, onChange,name, checked,disabled,
- id }) => {
+ id }: Record<string, any>) => {
   return (
     <div className="flex items-center mb-4" >
       <input value={value} checked={checked} name={name} type="checkbox" disabled={disabled} onChange={onChange} className="w-3 h-3 text-brandBlue bg-veryveryLightGrey border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" />

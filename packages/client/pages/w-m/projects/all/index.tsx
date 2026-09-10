@@ -6,7 +6,7 @@ const AllProjects = dynamic(
   { ssr: false, loading: () => <div className="flex justify-center items-center h-64"><p>Loading projects...</p></div> }
 );
 
-export const index = ({ startLoading, stopLoading }) => {
+export const index = ({ startLoading, stopLoading }: Record<string, any>) => {
   return (
     <>
       <AllProjects {...{ startLoading, stopLoading }} />

@@ -33,19 +33,19 @@ type Sprint = {
     taskDetails?: any[];
 };
 
-const SprintBoard = ({ startLoading, stopLoading }) => {
+const SprintBoard = ({ startLoading, stopLoading }: Record<string, any>) => {
     const [sprints, setSprints] = useState<Sprint[]>([]);
-    const [projects, setProjects] = useState<any[]>([]);
+    const [projects, setProjects] = useState<any>([]);
     const [selectedProjectId, setSelectedProjectId] = useState<string>('');
     const [activeSprint, setActiveSprint] = useState<Sprint | null>(null);
-    const [backlogTasks, setBacklogTasks] = useState<any[]>([]);
-    const [loading, setLoading] = useState(false);
+    const [backlogTasks, setBacklogTasks] = useState<any>([]);
+    const [loading, setLoading] = useState<any>(false);
     const [activeTab, setActiveTab] = useState<'board' | 'backlog' | 'velocity' | 'burndown'>('board');
-    const [showCreateModal, setShowCreateModal] = useState(false);
+    const [showCreateModal, setShowCreateModal] = useState<any>(false);
     const [editingSprint, setEditingSprint] = useState<Sprint | null>(null);
     const [velocityData, setVelocityData] = useState<any>(null);
     const [burndownData, setBurndownData] = useState<any>(null);
-    const [featureDisabled, setFeatureDisabled] = useState(false);
+    const [featureDisabled, setFeatureDisabled] = useState<any>(false);
 
     // Load projects on mount
     useEffect(() => {
@@ -83,7 +83,7 @@ const SprintBoard = ({ startLoading, stopLoading }) => {
                 }
             }
         } catch (err) {
-            toast.error('Failed to load projects');
+            (toast as any).error('Failed to load projects');
         }
     };
 
@@ -107,7 +107,7 @@ const SprintBoard = ({ startLoading, stopLoading }) => {
                 }
             }
         } catch (err) {
-            toast.error('Failed to load sprints');
+            (toast as any).error('Failed to load sprints');
         } finally {
             setLoading(false);
         }
@@ -132,7 +132,7 @@ const SprintBoard = ({ startLoading, stopLoading }) => {
                 setVelocityData(res.data.body.data);
             }
         } catch (err) {
-            toast.error('Failed to load velocity data');
+            (toast as any).error('Failed to load velocity data');
         }
     };
 
@@ -143,7 +143,7 @@ const SprintBoard = ({ startLoading, stopLoading }) => {
                 setBurndownData(res.data.body.data);
             }
         } catch (err) {
-            toast.error('Failed to load burndown data');
+            (toast as any).error('Failed to load burndown data');
         }
     };
 
@@ -159,14 +159,14 @@ const SprintBoard = ({ startLoading, stopLoading }) => {
                 return;
             }
             if (res?.data?.body?.status === 'success') {
-                toast.success('Sprint created successfully');
+                (toast as any).success('Sprint created successfully');
                 setShowCreateModal(false);
                 fetchSprints();
             } else {
-                toast.error(res?.data?.body?.message || 'Failed to create sprint');
+                (toast as any).error(res?.data?.body?.message || 'Failed to create sprint');
             }
         } catch (err) {
-            toast.error('Failed to create sprint');
+            (toast as any).error('Failed to create sprint');
         }
     };
 
@@ -174,14 +174,14 @@ const SprintBoard = ({ startLoading, stopLoading }) => {
         try {
             const res = await updateSprint(sprintId, data);
             if (res?.data?.body?.status === 'success') {
-                toast.success('Sprint updated');
+                (toast as any).success('Sprint updated');
                 fetchSprints();
                 setEditingSprint(null);
             } else {
-                toast.error(res?.data?.body?.message || 'Failed to update sprint');
+                (toast as any).error(res?.data?.body?.message || 'Failed to update sprint');
             }
         } catch (err) {
-            toast.error('Failed to update sprint');
+            (toast as any).error('Failed to update sprint');
         }
     };
 
@@ -189,13 +189,13 @@ const SprintBoard = ({ startLoading, stopLoading }) => {
         try {
             const res = await startSprint(sprintId);
             if (res?.data?.body?.status === 'success') {
-                toast.success('Sprint started');
+                (toast as any).success('Sprint started');
                 fetchSprints();
             } else {
-                toast.error(res?.data?.body?.message || 'Failed to start sprint');
+                (toast as any).error(res?.data?.body?.message || 'Failed to start sprint');
             }
         } catch (err) {
-            toast.error('Failed to start sprint');
+            (toast as any).error('Failed to start sprint');
         }
     };
 
@@ -206,16 +206,16 @@ const SprintBoard = ({ startLoading, stopLoading }) => {
             const res = await completeSprint(sprintId, nextPlanSprint?._id);
             if (res?.data?.body?.status === 'success') {
                 const result = res.data.body.data;
-                toast.success(
+                (toast as any).success(
                     `Sprint completed! Velocity: ${result.velocity} pts. ${result.incompleteTasks} incomplete task(s) ${result.movedToSprint ? 'moved to next sprint' : 'returned to backlog'}.`
                 );
                 fetchSprints();
                 fetchBacklog();
             } else {
-                toast.error(res?.data?.body?.message || 'Failed to complete sprint');
+                (toast as any).error(res?.data?.body?.message || 'Failed to complete sprint');
             }
         } catch (err) {
-            toast.error('Failed to complete sprint');
+            (toast as any).error('Failed to complete sprint');
         }
     };
 
@@ -223,14 +223,14 @@ const SprintBoard = ({ startLoading, stopLoading }) => {
         try {
             const res = await addTaskToSprint(sprintId, taskId);
             if (res?.data?.body?.status === 'success') {
-                toast.success('Task added to sprint');
+                (toast as any).success('Task added to sprint');
                 fetchSprints();
                 fetchBacklog();
             } else {
-                toast.error(res?.data?.body?.message || 'Failed to add task');
+                (toast as any).error(res?.data?.body?.message || 'Failed to add task');
             }
         } catch (err) {
-            toast.error('Failed to add task');
+            (toast as any).error('Failed to add task');
         }
     };
 
@@ -238,14 +238,14 @@ const SprintBoard = ({ startLoading, stopLoading }) => {
         try {
             const res = await removeTaskFromSprint(sprintId, taskId);
             if (res?.data?.body?.status === 'success') {
-                toast.success('Task removed from sprint');
+                (toast as any).success('Task removed from sprint');
                 fetchSprints();
                 fetchBacklog();
             } else {
-                toast.error(res?.data?.body?.message || 'Failed to remove task');
+                (toast as any).error(res?.data?.body?.message || 'Failed to remove task');
             }
         } catch (err) {
-            toast.error('Failed to remove task');
+            (toast as any).error('Failed to remove task');
         }
     };
 

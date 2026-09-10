@@ -3,8 +3,8 @@ import { AiOutlineEdit } from "react-icons/ai";
 import validate from "validate.js";
 import CheckBox from "../CheckBox";
 import NewToolTip from "../NewToolTip";
-export default function EditTableCol({ handleReset, data, checkVisibility,setType,handleSelectCol,setSelectedProject}) {
-    const [isOpen, setIsOpen] = useState(false);
+export default function EditTableCol({ handleReset, data, checkVisibility,setType,handleSelectCol,setSelectedProject}: Record<string, any>) {
+    const [isOpen, setIsOpen] = useState<any>(false);
     return (
         <>
             <NewToolTip direction='top' message={"Edit Table"}> <div className='xs:hidden border border-veryLightGrey text-xl px-2 py-1 rounded-lg cursor-pointer'

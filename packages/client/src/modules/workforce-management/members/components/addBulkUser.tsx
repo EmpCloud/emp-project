@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from 'react';
 import validate from 'validate.js';
 import { useRouter } from 'next/router';
@@ -9,7 +8,7 @@ import InputFile from '../../../../components/InputFiles';
 import DropDown from '../../../../components/DropDown';
 import { BsCamera } from 'react-icons/bs';
 import { openUpgradePlan } from '@HELPER/function';
-const addBulkMembers = ({ handleGetAllUser, bulkUserModel, roleDetail, type, permissionsDetails, setbulkUserModel, setInviteStatus, limit }) => {
+const AddBulkMembers = ({ handleGetAllUser, bulkUserModel, roleDetail, type, permissionsDetails, setbulkUserModel, setInviteStatus, limit }: Record<string, any>) => {
     const router = useRouter();
     const noOfUser = 20;
     let defaultValue = [],
@@ -34,13 +33,13 @@ const addBulkMembers = ({ handleGetAllUser, bulkUserModel, roleDetail, type, per
         });
     };
     handleSetValue();
-    const [valuesState, setValueState] = useState([...defaultValue]);
-    const [isValid, setIsValid] = useState(true);
-    const [errorState, setErrorState] = useState([...defaultError]);
-    const [touchedState, setTouchedState] = useState([...defaultTouch]);
-    const [validateLoader, setValidate] = useState([...loaderTrue]);
-    const [validAllFields, setValidAllFields] = useState([...loaderFalse]);
-    const [existingUser, setExistingUser] = useState([]);
+    const [valuesState, setValueState] = useState<any>([...defaultValue]);
+    const [isValid, setIsValid] = useState<any>(true);
+    const [errorState, setErrorState] = useState<any>([...defaultError]);
+    const [touchedState, setTouchedState] = useState<any>([...defaultTouch]);
+    const [validateLoader, setValidate] = useState<any>([...loaderTrue]);
+    const [validAllFields, setValidAllFields] = useState<any>([...loaderFalse]);
+    const [existingUser, setExistingUser] = useState<any>([]);
     const disabledNextButton = () => {};
 
     useEffect(() => {
@@ -520,4 +519,4 @@ const addBulkMembers = ({ handleGetAllUser, bulkUserModel, roleDetail, type, per
         </>
     );
 };
-export default addBulkMembers;
+export default AddBulkMembers;

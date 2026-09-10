@@ -7,7 +7,7 @@ import AutoEmailReportModal from "./autoEmailReportModal";
 
 import Image from "next/image";
 
-const all = () => {
+const All = () => {
   const [modalIsOpen, setIsOpen] = React.useState(false);
 
   function openModal() {
@@ -237,4 +237,4 @@ const all = () => {
   );
 };
 
-export default all;
+export default All;

@@ -1,7 +1,7 @@
 import { useRouter } from 'next/router'
 import React from 'react'
 import TaskView from  '@WORKFORCE_MODULES/task/components/viewTask'
-const index = ({ startLoading, stopLoading }) => {
+const Index = ({ startLoading, stopLoading }: Record<string, any>) => {
   const router = useRouter();
   const { id } = router.query
   return (
@@ -13,4 +13,4 @@ const index = ({ startLoading, stopLoading }) => {
     </>
   )
 }
-export default index
+export default Index

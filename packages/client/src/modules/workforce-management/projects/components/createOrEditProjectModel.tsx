@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState ,useMemo} from "react";
 import { AiOutlineEdit } from "@react-icons/all-files/ai/AiOutlineEdit";
 import validate from "validate.js";
@@ -33,7 +32,7 @@ import { projectExist } from "../api/get";
 import LabelWithRefresh from "@COMPONENTS/labelWithRefresh";
 import dynamic from 'next/dynamic';
 import { getAllRoles, getClientComapny, getClientDetails } from "@WORKFORCE_MODULES/members/api/get";
-const createOrEditProjectModel = ({
+const CreateOrEditProjectModel = ({
   type,
   handleGetAllMembers,
   handleGetAllGroup,
@@ -46,7 +45,7 @@ const createOrEditProjectModel = ({
   clientDetails,
   roleList,
   sortTable
-}) => {
+}: Record<string, any>) => {
   
   const initialState = {
     isValid: false,
@@ -127,12 +126,12 @@ const createOrEditProjectModel = ({
       currencyType: null,
     },
   };
-  const [showModal, setShowModal] = useState(false);
-  const [multipleOption, setMultipleOption] = useState([]);
-  const [formState, setFormState] = useState({ ...initialState });
-  const [selectedRole, setSelectedRole] = useState(null);
-  const [clientNames, setClientNames] = useState([]);
-  const [clientDetailsOne, setclientDetailsOne] = useState(null)
+  const [showModal, setShowModal] = useState<any>(false);
+  const [multipleOption, setMultipleOption] = useState<any>([]);
+  const [formState, setFormState] = useState<any>({ ...initialState });
+  const [selectedRole, setSelectedRole] = useState<any>(null);
+  const [clientNames, setClientNames] = useState<any>([]);
+  const [clientDetailsOne, setclientDetailsOne] = useState<any>(null)
 
   useEffect(()=>{
     if(Array.isArray(data?.clientCompany)){
@@ -524,7 +523,7 @@ const handleGetClientNamesByCompany = (companyId) => {
     { text: "Pending", value: "Pending" },
     { text: "Review", value: "Review" },
   ];
-  const [showDynamicInput, setShowDynamicInput] = useState(false);
+  const [showDynamicInput, setShowDynamicInput] = useState<any>(false);
 
   const handleTextAreaClick = () => {
     setShowDynamicInput(!showDynamicInput);
@@ -1135,4 +1134,4 @@ const handleGetClientNamesByCompany = (companyId) => {
     </>
   );
 };
-export default createOrEditProjectModel;
+export default CreateOrEditProjectModel;

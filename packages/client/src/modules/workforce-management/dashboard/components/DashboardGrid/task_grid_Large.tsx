@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import DropDown from '@COMPONENTS/DropDown';
 import SearchInput from '@COMPONENTS/SearchInput';
 import TinnySpinner from '@COMPONENTS/TinnySpinner';
@@ -12,7 +11,7 @@ import { HiOutlineClipboardCheck } from 'react-icons/hi';
 import { ImCross } from 'react-icons/im';
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from 'react-icons/md';
 
-const task_grid_Large = ({
+const TaskGridLarge = ({
   clickConfig,
   handleRemoveGrid,
   data,
@@ -20,9 +19,9 @@ const task_grid_Large = ({
   dropdownData,
   handleSelectStatus,
   taskCount,
-}) => {
-  const [taskDetails, setTaskDetails] = useState(null);
-  const [sortTable, setSortTable] = useState({
+}: Record<string, any>) => {
+  const [taskDetails, setTaskDetails] = useState<any>(null);
+  const [sortTable, setSortTable] = useState<any>({
     skip: 5,
     limit: 5,
     pageNo: 1,
@@ -396,4 +395,4 @@ const task_grid_Large = ({
   );
 };
 
-export default task_grid_Large;
+export default TaskGridLarge;

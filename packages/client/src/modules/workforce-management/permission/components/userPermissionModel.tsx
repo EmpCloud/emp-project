@@ -2,9 +2,9 @@ import FloatingTextfield from '@COMPONENTS/FloatingTextfield';
 import React, { useState, useEffect } from 'react';
 import { HiKey } from 'react-icons/hi';
 import NewToolTip from '../../../../components/NewToolTip';
-const userDetails = ({ data }) => {
-    const [open, setOpen] = useState(false);
-    const [permission, setPermission] = useState(data);
+const UserDetails = ({ data }: Record<string, any>) => {
+    const [open, setOpen] = useState<any>(false);
+    const [permission, setPermission] = useState<any>(data);
     useEffect(() => {}, [permission, data]);
     const handleSetValue = (event, key, subKey) => {
         let temp = permission[key];
@@ -21,14 +21,14 @@ const userDetails = ({ data }) => {
             temp['edit'] = false;
             temp['delete'] = false;
             setPermission({ ...permission, ...{ [k]: temp } });
-            checkbox.indeterminate = false;
+            (checkbox as any).indeterminate = false;
         } else {
             temp['view'] = true;
             temp['create'] = true;
             temp['edit'] = true;
             temp['delete'] = true;
             setPermission({ ...permission, ...{ [k]: temp } });
-            checkbox.indeterminate = true;
+            (checkbox as any).indeterminate = true;
         }
     };
     const handleAllPermission = event => {
@@ -42,16 +42,16 @@ const userDetails = ({ data }) => {
                 temp['edit'] = false;
                 temp['delete'] = false;
                 setPermission({ ...permission, ...{ [t[0]]: temp } });
-                checkbox.indeterminate = false;
-                checkboxAllpermission.indeterminate = false;
+                (checkbox as any).indeterminate = false;
+                (checkboxAllpermission as any).indeterminate = false;
             } else {
                 temp['view'] = true;
                 temp['create'] = true;
                 temp['edit'] = true;
                 temp['delete'] = true;
                 setPermission({ ...permission, ...{ [t[0]]: temp } });
-                checkbox.indeterminate = true;
-                checkboxAllpermission.indeterminate = true;
+                (checkbox as any).indeterminate = true;
+                (checkboxAllpermission as any).indeterminate = true;
             }
         });
     };
@@ -245,4 +245,4 @@ const userDetails = ({ data }) => {
         </>
     );
 };
-export default userDetails;
+export default UserDetails;

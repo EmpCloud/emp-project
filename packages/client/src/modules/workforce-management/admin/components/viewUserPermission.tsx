@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import NewToolTip from '@COMPONENTS/NewToolTip';
 import React, { useState, useEffect } from 'react';
 import { AiOutlineEye } from 'react-icons/ai';
@@ -6,8 +5,8 @@ import { TiTickOutline } from 'react-icons/ti';
 import { RxCross2 } from 'react-icons/rx';
 import { capitalizeString } from '@HELPER/function';
 import { FaKey } from 'react-icons/fa';
-const index = ({ data }) => {
-    const [open, setOpen] = useState(false);
+const Index = ({ data }: Record<string, any>) => {
+    const [open, setOpen] = useState<any>(false);
     return (
         <>
             <NewToolTip direction='top' message={data?.permission.toUpperCase()}>
@@ -183,4 +182,4 @@ const index = ({ data }) => {
         </>
     );
 };
-export default index;
+export default Index;

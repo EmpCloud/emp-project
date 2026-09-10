@@ -2,7 +2,7 @@ import React from 'react';
 import propTypes from 'prop-types';
 import { platform } from 'os';
 import { FcLikePlaceholder } from 'react-icons/fc';
-export const FloatingSelectfield = ({ label, value, optionsGroup, onChange, name, error, placeholder, width="w-full",disabled }) => {
+export const FloatingSelectfield = ({ label, value, optionsGroup, onChange, name, error, placeholder, width="w-full",disabled }: Record<string, any>) => {
     return (
         <div
             className={`floating-label-group floated`}>

@@ -8,9 +8,9 @@ import NewToolTip from '../../../../components/NewToolTip';
 import { currencyList } from '../../../../helper/exportData';
 import { RxReset } from 'react-icons/rx';
 import { getAllProject } from '../api/get';
-export default function ProjectFilter({ users,setType,handleFiterData, handleGetAllProject,setSearchKeyword, handleGetAllMembers, startLoading, stopLoading, type ,setProjectName,projectCode,setProjectCode}) {
-    const [isOpen, setIsOpen] = useState(false);
-    const [projectName, setProjectNames] = useState(false);
+export default function ProjectFilter({ users,setType,handleFiterData, handleGetAllProject,setSearchKeyword, handleGetAllMembers, startLoading, stopLoading, type ,setProjectName,projectCode,setProjectCode}: Record<string, any>) {
+    const [isOpen, setIsOpen] = useState<any>(false);
+    const [projectName, setProjectNames] = useState<any>(false);
 
     // const [projectCode, setProjectCode] = useState(false);
     // const [projectName, setProjectName] = useState(false);
@@ -43,7 +43,7 @@ export default function ProjectFilter({ users,setType,handleFiterData, handleGet
             },
         },
     };
-    const [formState, setFormState] = useState({ ...initialState });
+    const [formState, setFormState] = useState<any>({ ...initialState });
     useEffect(() => {
         // document.querySelector('body').classList.add('bg-slate-50');
         handleGetAllProjects('?limit=' + process.env.TOTAL_USERS);

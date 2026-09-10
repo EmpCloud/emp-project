@@ -3,7 +3,7 @@ import * as am5 from "@amcharts/amcharts5";
 import * as am5xy from "@amcharts/amcharts5/xy";
 import am5themes_Animated from "@amcharts/amcharts5/themes/Animated";
 
-function ProjectChart({Data}) {
+function ProjectChart({Data}: Record<string, any>) {
   useLayoutEffect(() => {
     let root = am5.Root.new("chartdiv");
     root._logo.dispose();
@@ -68,7 +68,7 @@ function ProjectChart({Data}) {
           tooltipText: "{name} {data.projectstatus}",
           tooltipY: -am5.p50,
         },
-        circleTemplate
+        circleTemplate as any
       );
 
       // we use adapter for x as radius will be called only once and x will be called each time position changes
@@ -121,8 +121,8 @@ function ProjectChart({Data}) {
   ]
     // loop through all items and add 0,5 to all items in odd rows
     am5.array.each(Data, function (di) {
-      if (di.y / 2 == Math.round(di.y / 2)) {
-        di.x += 0.5;
+      if ((di as any).y / 2 == Math.round((di as any).y / 2)) {
+        (di as any).x += 0.5;
       }
     });
 

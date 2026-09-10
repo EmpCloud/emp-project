@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
 import { getAllRoles, getMembersByRole } from '@WORKFORCE_MODULES/members/api/get';
 import dynamic from 'next/dynamic';
@@ -7,10 +6,10 @@ import { ImCross } from 'react-icons/im';
 
 const ChartComponent = dynamic(() => import('../graph/RoleMembersChart'), { ssr: false });
 
-const roles_grid = ({ clickConfig, handleRemoveGrid, data, key }) => {
-    const [roleList, setRoleList] = useState(null);
-    const [memberDetails, setMemberDetails] = useState(null);
-    const [selectedOption, setSelectedOption] = useState('');
+const RolesGrid = ({ clickConfig, handleRemoveGrid, data, key }: Record<string, any>) => {
+    const [roleList, setRoleList] = useState<any>(null);
+    const [memberDetails, setMemberDetails] = useState<any>(null);
+    const [selectedOption, setSelectedOption] = useState<any>('');
 
     const handleGetAllRoles = () => {
         getAllRoles().then(response => {
@@ -90,4 +89,4 @@ const roles_grid = ({ clickConfig, handleRemoveGrid, data, key }) => {
     );
 };
 
-export default roles_grid;
+export default RolesGrid;

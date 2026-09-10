@@ -14,7 +14,7 @@ import "swiper/css/navigation";
 import { Navigation } from "swiper/modules";
 
 import glasscss from "../styles/waytoworkforce.module.css";
-const index = ({ startLoading, stopLoading }) => {
+const Index = ({ startLoading, stopLoading }: Record<string, any>) => {
   useEffect(() => {
     // document.querySelector("body").classList.add("bg-slate-50");
   },[]);
@@ -63,4 +63,4 @@ const index = ({ startLoading, stopLoading }) => {
     </>
   );
 };
-export default index;
+export default Index;

@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import TinnySpinner from '@COMPONENTS/TinnySpinner';
 import { formatedDate } from '@HELPER/function';
 import { getAllSubTask } from '@WORKFORCE_MODULES/task/api/get';
@@ -7,8 +6,8 @@ import { AiOutlineFileText } from 'react-icons/ai';
 import { ImCross } from 'react-icons/im';
 import { TfiAlarmClock } from 'react-icons/tfi';
 
-const subtask_recent = ({ clickConfig, handleRemoveGrid, data, key }) => {
-    const [recentSubtask, setRecentSubtask] = useState(null);
+const SubtaskRecent = ({ clickConfig, handleRemoveGrid, data, key }: Record<string, any>) => {
+    const [recentSubtask, setRecentSubtask] = useState<any>(null);
 
     const handleGetAllTask = (condition = '?sort=desc&order=createdAt') => {
         getAllSubTask(condition).then(response => {
@@ -120,4 +119,4 @@ const subtask_recent = ({ clickConfig, handleRemoveGrid, data, key }) => {
     );
 };
 
-export default subtask_recent;
+export default SubtaskRecent;

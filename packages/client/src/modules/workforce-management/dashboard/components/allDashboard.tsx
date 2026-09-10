@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from 'react';
 import { apiIsNotWorking } from '../../../../helper/function';
 import { getAllProject, searchProject } from '../../projects/api/get';
@@ -55,15 +54,15 @@ import Activity_Main_categories_grid from './DashboardGrid/activity_Main_categor
 import Subtask_progress from './DashboardGrid/subtask_progress';
 import { updateDashboardConfig } from '../api/put';
 
-export const index = ({ dashboardConfigDetails, clickConfig, setClickConfig, setDashboardConfigDetails }) => {
-    const [projectDetails, setProjectDetails] = useState(null);
-    const [taskList, setTaskList] = useState(null);
-    const [projectList, setProjectList] = useState(null);
-    const [subtaskCount, setSubtaskCount] = useState(null);
-    const [expandedMemberRows, setExpandedMemberRows] = useState([]);
-    const [projectCount, setProjectCount] = useState(0);
+export const Index = ({ dashboardConfigDetails, clickConfig, setClickConfig, setDashboardConfigDetails }: Record<string, any>) => {
+    const [projectDetails, setProjectDetails] = useState<any>(null);
+    const [taskList, setTaskList] = useState<any>(null);
+    const [projectList, setProjectList] = useState<any>(null);
+    const [subtaskCount, setSubtaskCount] = useState<any>(null);
+    const [expandedMemberRows, setExpandedMemberRows] = useState<any>([]);
+    const [projectCount, setProjectCount] = useState<any>(0);
 
-    const [taskCount, setTaskCount] = useState(0);
+    const [taskCount, setTaskCount] = useState<any>(0);
 
     const handleGetAllProject = (condition) => {
         getAllProject(condition).then(response => {
@@ -358,4 +357,4 @@ export const index = ({ dashboardConfigDetails, clickConfig, setClickConfig, set
     );
 };
 
-export default index;
+export default Index;

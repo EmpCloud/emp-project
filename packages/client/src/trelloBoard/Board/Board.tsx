@@ -11,12 +11,10 @@ import { updateBoardName } from '../Helper/api/put';
 import { MdDelete, MdEdit, MdOutlineAddToPhotos } from 'react-icons/md';
 import NoAccessCard from '@COMPONENTS/NoAccessCard';
 import { RiMore2Fill } from 'react-icons/ri';
-import { Tooltip } from '@material-tailwind/react';
-
-import ScrollContainer from 'react-indiana-drag-scroll'
-
+import { Tooltip } from '@COMPONENTS/MaterialTailwind';
 
 interface BoardProps {
+    [key: string]: any;
     board: IBoard;
     addCard: (taskStatus: string, title: string) => void;
     removeBoard: (boardId: number) => void;
@@ -31,10 +29,10 @@ interface BoardProps {
 
 function Board(props: BoardProps) {
     const { board, addCard, removeBoard, removeCard, onDragEnd, permission, onDragOver, onDrop, updateCard,urlId, fetchData, projectId ,projects,projectNames,performDataFetch} = props;
-    const [showDropdown, setShowDropdown] = useState(false);
+    const [showDropdown, setShowDropdown] = useState<any>(false);
 
-    const [isEditing, setIsEditing] = useState(false);
-    const [name, setName] = useState(board?.taskStatus);
+    const [isEditing, setIsEditing] = useState<any>(false);
+    const [name, setName] = useState<any>(board?.taskStatus);
     const inputRef = useRef(null);
 
     const handleEditName = () => {

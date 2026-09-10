@@ -1,12 +1,11 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import toast from '@COMPONENTS/Toster/index';
 import { adminEmailVerificationApi } from '../api/post';
-const adminEmailVerification = ({ startLoading, stopLoading }) => {
+const AdminEmailVerification = ({ startLoading, stopLoading }: Record<string, any>) => {
     const router = useRouter();
-    const [status, setStatus] = useState(false);
-    const [email, setEmail] = useState(null);
+    const [status, setStatus] = useState<any>(false);
+    const [email, setEmail] = useState<any>(null);
     const { query } = useRouter();
     useEffect(() => {
         startLoading();
@@ -85,4 +84,4 @@ const adminEmailVerification = ({ startLoading, stopLoading }) => {
         </>
     );
 };
-export default adminEmailVerification;
+export default AdminEmailVerification;

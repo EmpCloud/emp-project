@@ -9,7 +9,7 @@ import toast from "@COMPONENTS/Toster/index";
 import Image from "next/image";
 import { FiMail } from "react-icons/fi";
 // import Head from "next/head";
-export const Index = ({ startLoading, stopLoading }) => {
+export const Index = ({ startLoading, stopLoading }: Record<string, any>) => {
   const router = useRouter();
   const initialState = {
     isValid: false,
@@ -20,7 +20,7 @@ export const Index = ({ startLoading, stopLoading }) => {
   const schema = {
     email: emailSchema,
   };
-  const [formState, setFormState] = useState({ ...initialState });
+  const [formState, setFormState] = useState<any>({ ...initialState });
   useEffect(() => {
     const errors = validate(formState.values, schema);
     setFormState((prevFormState) => ({
@@ -124,19 +124,19 @@ export const Index = ({ startLoading, stopLoading }) => {
                     </div>
                     <div className="info-text">
                         <div className="waviy">
-                            <span style={{"--i":"1"}}>W</span>
-                            <span style={{"--i":"2"}}>e</span>
-                            <span style={{"--i":"3"}}>l</span>
-                            <span style={{"--i":"4"}}>c</span>
-                            <span style={{"--i":"5"}}>o</span>
-                            <span style={{"--i":"6"}}>m</span>
-                            <span style={{"--i":"7"}}>e</span>
-                            <span className="color-yellow ml-2" style={{"--i":"8"}}>t</span>
-                            <span className="color-yellow mr-2" style={{"--i":"9"}}>o</span>
-                            <span style={{"--i":"10"}}></span>
-                            <span style={{"--i":"11"}}>E</span>
-                            <span style={{"--i":"12"}}>M</span>
-                            <span style={{"--i":"13"}}>P</span>
+                            <span style={{"--i":"1"} as any}>W</span>
+                            <span style={{"--i":"2"} as any}>e</span>
+                            <span style={{"--i":"3"} as any}>l</span>
+                            <span style={{"--i":"4"} as any}>c</span>
+                            <span style={{"--i":"5"} as any}>o</span>
+                            <span style={{"--i":"6"} as any}>m</span>
+                            <span style={{"--i":"7"} as any}>e</span>
+                            <span className="color-yellow ml-2" style={{"--i":"8"} as any}>t</span>
+                            <span className="color-yellow mr-2" style={{"--i":"9"} as any}>o</span>
+                            <span style={{"--i":"10"} as any}></span>
+                            <span style={{"--i":"11"} as any}>E</span>
+                            <span style={{"--i":"12"} as any}>M</span>
+                            <span style={{"--i":"13"} as any}>P</span>
                         </div>
                         <h3 className=' font-black text-2xl text-white'>
                                         Elevate Your Workflow, Master Your Projects

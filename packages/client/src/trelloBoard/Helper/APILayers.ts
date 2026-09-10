@@ -197,22 +197,22 @@ export class BoardAPI {
 
 export async function fetchBoardList(id,value): Promise<IBoard[]> {
     const api = new BoardAPI();
-    return api.fetchBoardList(id,value);
+    return (api as any).fetchBoardList(id,value);
 }
 export function updateLocalStorageBoards(boards) {
     localStorage.setItem(LocalStorageKeyName, JSON.stringify(boards));
 }
 export async function fetchUpdatedBoardList(value): Promise<IBoard[]> {
     const api = new BoardAPI();
-    return api.fetchUpdatedBoardList(value);
+    return api.fetchUpdatedBoardList(value) as any;
 }
 
 export async function fetchBoardListByTaskName(value): Promise<IBoard[]> {
     const api = new BoardAPI();
-    return api.fetchBoardListByTask(value);
+    return api.fetchBoardListByTask(value) as any;
 }
 
 export async function fetchBoardListByMemberId(value): Promise<IBoard[]> {
     const api = new BoardAPI();
-    return api.fetchBoardListBymemberId(value);
+    return api.fetchBoardListBymemberId(value) as any;
 }

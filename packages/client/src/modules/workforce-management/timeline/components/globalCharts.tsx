@@ -15,14 +15,14 @@ import moment from 'moment';
 am4core.useTheme(am4themes_animated);
 // Themes end
 
-const Global = ({ startLoading, stopLoading }) => {
-    const [projectDetails, setProjectDetails] = useState(null);
-    const [taskStatus, setTaskStatus] = useState(null);
-    const [totalProjectCount, setTotalProjectCount] = useState(0);
-    const [selectedProject, setSelectedProject] = useState(null);
-    const [selectedTaskStatus, setSelectedTaskStatus] = useState(null);
-    const [createdAt, setCreatedAt] = useState('');
-    const [updatedAt, setUpdatedAt] = useState('');
+const Global = ({ startLoading, stopLoading }: Record<string, any>) => {
+    const [projectDetails, setProjectDetails] = useState<any>(null);
+    const [taskStatus, setTaskStatus] = useState<any>(null);
+    const [totalProjectCount, setTotalProjectCount] = useState<any>(0);
+    const [selectedProject, setSelectedProject] = useState<any>(null);
+    const [selectedTaskStatus, setSelectedTaskStatus] = useState<any>(null);
+    const [createdAt, setCreatedAt] = useState<any>('');
+    const [updatedAt, setUpdatedAt] = useState<any>('');
 
     const handleDateSelection = (type, date) => {
         if (type === 'createdAt') {
@@ -183,22 +183,20 @@ const Global = ({ startLoading, stopLoading }) => {
                 chart.fontSize = 10;
                 chart.tooltipContainer.fontSize = 10;
 
-                let categoryAxis = chart.yAxes.push(new am4charts.CategoryAxis());
-                categoryAxis.dataFields.category = 'category';
+                let categoryAxis = chart.yAxes.push((new am4charts.CategoryAxis() as any));
+                (categoryAxis.dataFields as any).category = 'category';
                 categoryAxis.renderer.grid.template.disabled = true;
                 categoryAxis.renderer.labels.template.paddingRight = 25;
                 categoryAxis.renderer.minGridDistance = 10;
                 categoryAxis.renderer.innerRadius = 10;
                 categoryAxis.renderer.radius = 30;
 
-                let dateAxis = chart.xAxes.push(new am4charts.DateAxis());
-
-                dateAxis.renderer.points = getPoints();
+                let dateAxis = chart.xAxes.push((new am4charts.DateAxis() as any));
 
                 dateAxis.renderer.autoScale = false;
                 dateAxis.renderer.autoCenter = false;
                 dateAxis.renderer.minGridDistance = 70;
-                dateAxis.baseInterval = { count: 10, timeUnit: 'minute' };
+                (dateAxis as any).baseInterval = { count: 10, timeUnit: 'minute' };
                 dateAxis.renderer.tooltipLocation = 0;
                 dateAxis.renderer.line.strokeDasharray = '1,4';
                 dateAxis.renderer.line.strokeOpacity = 1;
@@ -208,8 +206,8 @@ const Global = ({ startLoading, stopLoading }) => {
                 dateAxis.tooltip.label.paddingTop = 7;
                 dateAxis.endLocation = 0;
                 dateAxis.startLocation = -1.5;
-                dateAxis.min = new Date(project?.createdAt).getTime();
-                dateAxis.max = new Date(project?.endDate).getTime();
+                (dateAxis as any).min = new Date(project?.createdAt).getTime();
+                (dateAxis as any).max = new Date(project?.endDate).getTime();
 
                 let labelTemplate = dateAxis.renderer.labels.template;
                 labelTemplate.verticalCenter = 'middle';
@@ -251,7 +249,7 @@ const Global = ({ startLoading, stopLoading }) => {
 
                 imageBullet1.background.adapter.add('pointerAngle', (value, target) => {
                     if (target.dataItem) {
-                        let position = dateAxis.valueToPosition(target.dataItem.openDateX.getTime());
+                        let position = (dateAxis as any).valueToPosition((target.dataItem as any).openDateX.getTime());
                         return dateAxis.renderer.positionToAngle(position);
                     }
                     return value;
@@ -301,7 +299,7 @@ const Global = ({ startLoading, stopLoading }) => {
                     }, 2000);
                 });
 
-                function hoverItem(dataItem) {
+                const hoverItem = (dataItem) => {
                     if (dataItem && dataItem.bullets && dataItem.bullets.getKey) {
                         let bullet = dataItem.bullets.getKey(imageBullet1.uid);
                         let index = dataItem.index;
@@ -323,9 +321,9 @@ const Global = ({ startLoading, stopLoading }) => {
                             hoverItem(series.dataItems.getIndex(index + 1));
                         }, 5000);
                     }
-                }
+                };
 
-                function getPoints() {
+                const getPoints = () => {
                     let points = [
                         { x: -1300, y: 200 },
                         { x: 0, y: 200 },
@@ -381,7 +379,9 @@ const Global = ({ startLoading, stopLoading }) => {
                     }
 
                     return points;
-                }
+                };
+
+                dateAxis.renderer.points = getPoints();
 
                 // Clean up the chart on component unmount
                 return () => {

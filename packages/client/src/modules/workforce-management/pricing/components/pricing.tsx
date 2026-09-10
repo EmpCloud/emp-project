@@ -5,12 +5,12 @@ import Cookies from 'js-cookie';
 import { selectPlan } from '../api/post';
 import{ useRouter } from 'next/router';
 import { HiArrowNarrowLeft } from "react-icons/hi";
-const pricing = ({ stopLoading, startLoading }) => {
+const Pricing = ({ stopLoading, startLoading }: Record<string, any>) => {
     const router = useRouter();
 
-    const [plan, setPlan] = useState(null);
-    const [adminPlan, setAdminPlan] = useState(Cookies.get('planName'));
-    const [type, setType] = useState(router.query);
+    const [plan, setPlan] = useState<any>(null);
+    const [adminPlan, setAdminPlan] = useState<any>(Cookies.get('planName'));
+    const [type, setType] = useState<any>(router.query);
 
     useEffect(()=>{
         if(router.isReady){
@@ -102,25 +102,25 @@ const pricing = ({ stopLoading, startLoading }) => {
                         </div>
                         <ul className='mb-7 font-medium text-gray-500'>
                             <li className='flex text-lg mb-2'>
-                                <img src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
+                                <img alt="" src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
                                 <span className='ml-3'>
                                     <span className='text-black'>No. of Users</span> allowed <span className='text-black'>{plan && plan[2].userFeatureCount}</span>
                                 </span>
                             </li>
                             <li className='flex text-lg mb-2'>
-                                <img src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
+                                <img alt="" src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
                                 <span className='ml-3'>
                                     <span className='text-black'>No. of Project</span> allowed <span className='text-black'>{plan && plan[2].projectFeatureCount}</span>
                                 </span>
                             </li>
                             <li className='flex text-lg mb-2'>
-                                <img src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
+                                <img alt="" src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
                                 <span className='ml-3'>
                                     <span className='text-black'>No. of Tasks</span> allower/project <span className='text-black'>{plan && plan[2].taskFeatureCount}</span>
                                 </span>
                             </li>
                             <li className='flex text-lg'>
-                                <img src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
+                                <img alt="" src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
                                 <span className='ml-3'>
                                     <span className='text-black'>Subtask</span> allowed per task <span className='text-black'>{plan && plan[2].subTaskFeatureCount}</span>
                                 </span>
@@ -138,7 +138,7 @@ const pricing = ({ stopLoading, startLoading }) => {
                                     }}
                                     className='flex justify-center items-center bg-indigo-600 rounded-xl py-5 px-4 text-center text-white text-xl'>
                                     Choose Plan
-                                    <img src='https://res.cloudinary.com/williamsondesign/arrow-right.svg' className='ml-2' />
+                                    <img alt="" src='https://res.cloudinary.com/williamsondesign/arrow-right.svg' className='ml-2' />
                                 </button>
                             )}
                         </div>
@@ -158,25 +158,25 @@ const pricing = ({ stopLoading, startLoading }) => {
                         </div>
                         <ul className='mb-10 font-medium  text-gray-500 text-xl'>
                             <li className='flex text-lg mb-2'>
-                                <img src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
+                                <img alt="" src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
                                 <span className='ml-3'>
                                     <span className='text-black'>No. of Users</span> allowed <span className='text-black'>{plan && plan[1].userFeatureCount}</span>
                                 </span>
                             </li>
                             <li className='flex text-lg mb-2'>
-                                <img src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
+                                <img alt="" src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
                                 <span className='ml-3'>
                                     <span className='text-black'>No. of Project</span> allowed <span className='text-black'>{plan && plan[1].projectFeatureCount}</span>
                                 </span>
                             </li>
                             <li className='flex text-lg mb-2'>
-                                <img src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
+                                <img alt="" src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
                                 <span className='ml-3'>
                                     <span className='text-black'>No. of Tasks</span> allower/project <span className='text-black'>{plan && plan[1].taskFeatureCount}</span>
                                 </span>
                             </li>
                             <li className='flex text-lg'>
-                                <img src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
+                                <img alt="" src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
                                 <span className='ml-3'>
                                     <span className='text-black'>Subtask</span> allowed per task <span className='text-black'>{plan && plan[1].subTaskFeatureCount}</span>
                                 </span>
@@ -194,7 +194,7 @@ const pricing = ({ stopLoading, startLoading }) => {
                                     }}
                                     className='flex justify-center items-center bg-indigo-600 rounded-xl py-5 px-4 text-center text-white text-xl'>
                                     Choose Plan
-                                    <img src='https://res.cloudinary.com/williamsondesign/arrow-right.svg' className='ml-2' />
+                                    <img alt="" src='https://res.cloudinary.com/williamsondesign/arrow-right.svg' className='ml-2' />
                                 </button>
                             )}
                         </div>
@@ -214,25 +214,25 @@ const pricing = ({ stopLoading, startLoading }) => {
                         </div>
                         <ul className='mb-7 font-medium text-gray-500'>
                             <li className='flex text-lg mb-2'>
-                                <img src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
+                                <img alt="" src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
                                 <span className='ml-3'>
                                     <span className='text-black'>No. of Users</span> allowed <span className='text-black'>{plan && plan[0].userFeatureCount}</span>
                                 </span>
                             </li>
                             <li className='flex text-lg mb-2'>
-                                <img src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
+                                <img alt="" src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
                                 <span className='ml-3'>
                                     <span className='text-black'>No. of Project</span> allowed <span className='text-black'>{plan && plan[0].projectFeatureCount}</span>
                                 </span>
                             </li>
                             <li className='flex text-lg mb-2'>
-                                <img src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
+                                <img alt="" src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
                                 <span className='ml-3'>
                                     <span className='text-black'>No. of Tasks</span> allower/project <span className='text-black'>{plan && plan[0].taskFeatureCount}</span>
                                 </span>
                             </li>
                             <li className='flex text-lg'>
-                                <img src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
+                                <img alt="" src='https://res.cloudinary.com/williamsondesign/check-grey.svg' />
                                 <span className='ml-3'>
                                     <span className='text-black'>Subtask</span> allowed per task <span className='text-black'>{plan && plan[0].subTaskFeatureCount}</span>
                                 </span>
@@ -250,7 +250,7 @@ const pricing = ({ stopLoading, startLoading }) => {
                                     }}
                                     className='flex justify-center items-center bg-indigo-600 rounded-xl py-5 px-4 text-center text-white text-xl'>
                                     Choose Plan
-                                    <img src='https://res.cloudinary.com/williamsondesign/arrow-right.svg' className='ml-2' />
+                                    <img alt="" src='https://res.cloudinary.com/williamsondesign/arrow-right.svg' className='ml-2' />
                                 </button>
                             )}
                         </div>
@@ -260,4 +260,4 @@ const pricing = ({ stopLoading, startLoading }) => {
         </>
     );
 };
-export default pricing;
+export default Pricing;

@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
 import { ToolTip } from '@COMPONENTS/ToolTip';
 import { priorityList } from '@HELPER/exportData';
@@ -10,13 +9,13 @@ import { data } from '../graph/PolarAreaCharts';
 import { USER_AVTAR_URL } from '@HELPER/avtar';
 import { getAllUsers } from '@WORKFORCE_MODULES/members/api/get';
 
-const task_members_grid = ({ clickConfig, handleRemoveGrid, data, key }) => {
+const TaskMembersGrid = ({ clickConfig, handleRemoveGrid, data, key }: Record<string, any>) => {
   
-    const [prpojectPriority, setPrpojectPriority ]= useState(null);
-    const [membersDetail, setMemberDetails] = useState(null);
-    const [selectedOption, setSelectedOption] = useState('');
-    const [taskDetails, setTaskDetails] = useState(null);
-    const [taskList, setTaskList] = useState(null);
+    const [prpojectPriority, setPrpojectPriority ]= useState<any>(null);
+    const [membersDetail, setMemberDetails] = useState<any>(null);
+    const [selectedOption, setSelectedOption] = useState<any>('');
+    const [taskDetails, setTaskDetails] = useState<any>(null);
+    const [taskList, setTaskList] = useState<any>(null);
     useEffect(() => {
         getAllTask(`?limit=${process.env.TOTAL_USERS}`).then(response => {
             if (response.data?.body.status === 'success') {
@@ -142,4 +141,4 @@ const task_members_grid = ({ clickConfig, handleRemoveGrid, data, key }) => {
     );
 };
 
-export default task_members_grid;
+export default TaskMembersGrid;

@@ -1,7 +1,7 @@
 import React from "react";
 import propTypes from "prop-types";
 import { disableFutureDates } from "@HELPER/function";
-import { Tooltip } from "@material-tailwind/react";
+import { Tooltip } from "@COMPONENTS/MaterialTailwind";
 import { BiEnvelope } from "react-icons/bi";
 const FloatingTextfield = ({
   type,
@@ -18,7 +18,7 @@ const FloatingTextfield = ({
   onPaste,
   defaultValue,
   placeholder,
-}) => {
+}: Record<string, any>) => {
   return (
     <>
       <div
@@ -31,7 +31,6 @@ const FloatingTextfield = ({
         <Tooltip  content={error ? errorMsg : "" } className={`${error === false || "" ? "bg-white opacity-0 hidden":"bg-red-500 bg-opacity-80 text-red-200"} `} placement="top-start">
         <input
           disabled={disabled}
-          formate={formate}
           defaultValue={defaultValue}
           min={min}
           type={type}

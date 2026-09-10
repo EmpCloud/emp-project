@@ -1,9 +1,9 @@
 import React from 'react'
 import View from '@WORKFORCE_MODULES/members/components/view'
-const index = ({ startLoading, stopLoading }) => {
+const index = ({ startLoading, stopLoading }: Record<string, any>) => {
   return (
    <>
-   <View {...{ startLoading, stopLoading }} />
+   <View />
    </>
   )
 }

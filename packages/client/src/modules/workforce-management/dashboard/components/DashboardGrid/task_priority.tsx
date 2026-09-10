@@ -1,23 +1,22 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
 import MemberModal from '@COMPONENTS/MemberModal';
 import ToolTip from '@COMPONENTS/ToolTip';
 import { USER_AVTAR_URL } from '@HELPER/avtar';
 import { filterMembers, formatedDate, handleUserClick } from '@HELPER/function';
 import { getAllTask } from '@WORKFORCE_MODULES/task/api/get';
-import { Card, CardHeader, Typography } from '@material-tailwind/react';
+import { Card, CardHeader, Typography } from '@COMPONENTS/MaterialTailwind';
 import React, { useEffect, useState } from 'react';
 import { ImCross } from 'react-icons/im';
 
-const task_priority = ({ clickConfig, handleRemoveGrid, data, key }) => {
+const TaskPriority = ({ clickConfig, handleRemoveGrid, data, key }: Record<string, any>) => {
     const priorityList = [
         { text: 'High', value: 'High' },
         { text: 'Medium', value: 'Medium' },
         { text: 'Low', value: 'Low' },
     ];
-    const [taskByPriority, setTaskByPriority] = useState(null);
-    const [selectedOption, setSelectedOption] = useState('');
-    const [taskDetails, setTaskDetails] = useState(null);
+    const [taskByPriority, setTaskByPriority] = useState<any>(null);
+    const [selectedOption, setSelectedOption] = useState<any>('');
+    const [taskDetails, setTaskDetails] = useState<any>(null);
 
     useEffect(() => {
         getAllTask(`?limit=${process.env.TOTAL_USERS}`).then(response => {
@@ -188,4 +187,4 @@ const task_priority = ({ clickConfig, handleRemoveGrid, data, key }) => {
  </>
  )}
 
-export default task_priority;
+export default TaskPriority;

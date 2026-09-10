@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from 'react';
 import validate from 'validate.js';
 import FloatingTextfield from '../../../../components/FloatingTextfield';
@@ -12,8 +11,8 @@ import { BiEdit, BiUserPlus } from 'react-icons/bi';
 import { updateGroupApi } from '../api/put';
 import { MdModeEditOutline } from 'react-icons/md';
 import { groupDescriptionSchema, groupNameSchema, requiredSchema } from '@HELPER/schema';
-const addGroup = ({ type, handleGetAllGroups, data, users }) => {
-            const [showModal, setShowModal] = useState(false);
+const AddGroup = ({ type, handleGetAllGroups, data, users }: Record<string, any>) => {
+            const [showModal, setShowModal] = useState<any>(false);
         const initialState = {
         isValid: false,
         values: {
@@ -34,7 +33,7 @@ const addGroup = ({ type, handleGetAllGroups, data, users }) => {
         groupDescription: groupDescriptionSchema,
         assignedMembers: requiredSchema,
     };
-    const [formState, setFormState] = useState({ ...initialState });
+    const [formState, setFormState] = useState<any>({ ...initialState });
     useEffect(() => {
         const errors = validate(formState.values, schema);
         setFormState(prevFormState => ({
@@ -246,4 +245,4 @@ const addGroup = ({ type, handleGetAllGroups, data, users }) => {
         </>
     );
 };
-export default addGroup;
+export default AddGroup;

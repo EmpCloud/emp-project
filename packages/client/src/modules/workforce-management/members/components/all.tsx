@@ -32,38 +32,38 @@ import { fetchProfile } from '@WORKFORCE_MODULES/admin/api/get';
 import NoAccessCard from '@COMPONENTS/NoAccessCard';
 import { USER_AVTAR_URL } from '@HELPER/avtar';
 import router from 'next/router';
-import { Tooltip } from '@material-tailwind/react';
+import { Tooltip } from '@COMPONENTS/MaterialTailwind';
 import { data } from 'autoprefixer';
 import { FastForward } from 'react-feather';
 import { suspendedMember } from '../api/put';
 
 
 function AllMember() {
-    const [editModel, setEditModel] = useState(false);
-    const [editUserData, setEditUserData] = useState(null);
-    const [membersDetail, setMemberDetails] = useState(null);
-    const [membersCount, setMembersCount] = useState(0);
-    const [membersDetailDownload, setMemberDetailsDownload] = useState(null);
-    const [roleDetail, setRoleDetails] = useState([]);
-    const [permissionsDetails, setPermissionsDetails] = useState([]);
-    const [deleteTaskId, setDeleteTaskId] = useState(null);
-    const [deleteMessage, setDeleteMessage] = useState(null);
-    const [openDeleteModel, setOpenDeleteModel] = useState(false);
-    const [bulkUserModel, setbulkUserModel] = useState(false);
-    const [empUserModel, setEmpUserModel] = useState(false);
-    const [openDeleteAllModel, setOpenDeleteAllModel] = useState(false);
-    const [permission, setPermission] = useState(null);
-    const [searchKeyword, setSearchKeyword] = useState(null)
-    const [type, setType] = useState(null);
-    const [filterData, setFilterData] = useState(null);
+    const [editModel, setEditModel] = useState<any>(false);
+    const [editUserData, setEditUserData] = useState<any>(null);
+    const [membersDetail, setMemberDetails] = useState<any>(null);
+    const [membersCount, setMembersCount] = useState<any>(0);
+    const [membersDetailDownload, setMemberDetailsDownload] = useState<any>(null);
+    const [roleDetail, setRoleDetails] = useState<any>([]);
+    const [permissionsDetails, setPermissionsDetails] = useState<any>([]);
+    const [deleteTaskId, setDeleteTaskId] = useState<any>(null);
+    const [deleteMessage, setDeleteMessage] = useState<any>(null);
+    const [openDeleteModel, setOpenDeleteModel] = useState<any>(false);
+    const [bulkUserModel, setbulkUserModel] = useState<any>(false);
+    const [empUserModel, setEmpUserModel] = useState<any>(false);
+    const [openDeleteAllModel, setOpenDeleteAllModel] = useState<any>(false);
+    const [permission, setPermission] = useState<any>(null);
+    const [searchKeyword, setSearchKeyword] = useState<any>(null)
+    const [type, setType] = useState<any>(null);
+    const [filterData, setFilterData] = useState<any>(null);
 
-    const [sortTable, setSortTable] = useState({
+    const [sortTable, setSortTable] = useState<any>({
         skip: 10,
         limit: 10,
         pageNo: 1,
     });
-    const [inviteStatus, setInviteStatus] = useState(1);
-    const [membersTableList, setMembersTableList] = useState(null);
+    const [inviteStatus, setInviteStatus] = useState<any>(1);
+    const [membersTableList, setMembersTableList] = useState<any>(null);
     const isEmpAdmin = Cookies.get('isEmpAdmin');
 
     useEffect(() => {

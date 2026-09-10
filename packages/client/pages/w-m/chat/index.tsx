@@ -1,9 +1,9 @@
 import Chat from '@WORKFORCE_MODULES/chat/components/chat'
 import React from 'react'
-const index = ({ startLoading, stopLoading }) => {
+const index = ({ startLoading, stopLoading }: Record<string, any>) => {
   return (
    <>
-   <Chat {...{ startLoading, stopLoading }} />
+   <Chat />
    </>
   )
 }

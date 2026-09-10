@@ -26,28 +26,28 @@ import { downloadFiles } from '@HELPER/download';
 import { getDefaultConfig } from '@WORKFORCE_MODULES/projects/api/get';
 import { updateScreenConfig } from '@WORKFORCE_MODULES/projects/api/put';
 import MemberModal from '@COMPONENTS/MemberModal';
-import { Tooltip } from '@material-tailwind/react';
+import { Tooltip } from '@COMPONENTS/MaterialTailwind';
 import { handleUserClick } from '@HELPER/function';
 
-function Groups({}) {
-    const [groupDetail, setGroupDetails] = useState(null);
+function Groups({}: Record<string, any>) {
+    const [groupDetail, setGroupDetails] = useState<any>(null);
 
-    const [users, setUsers] = useState([]);
+    const [users, setUsers] = useState<any>([]);
 
-    const [deleteGroupId, setDeleteGroupId] = useState(null);
-    const [deleteMessage, setDeleteMessage] = useState(null);
-    const [openDeleteModel, setOpenDeleteModel] = useState(false);
-    const [openDeleteAllModel, setOpenDeleteAllModel] = useState(false);
-    const [groupCount, setGroupCount] = useState(0);
-    const [types, setType] = useState(null)
-    const [filterData, setFilterData] = useState(null);
-    const [searchKeyword,setSearchKeyword] = useState('')
-    const [sortTable, setSortTable] = useState({
+    const [deleteGroupId, setDeleteGroupId] = useState<any>(null);
+    const [deleteMessage, setDeleteMessage] = useState<any>(null);
+    const [openDeleteModel, setOpenDeleteModel] = useState<any>(false);
+    const [openDeleteAllModel, setOpenDeleteAllModel] = useState<any>(false);
+    const [groupCount, setGroupCount] = useState<any>(0);
+    const [types, setType] = useState<any>(null)
+    const [filterData, setFilterData] = useState<any>(null);
+    const [searchKeyword,setSearchKeyword] = useState<any>('')
+    const [sortTable, setSortTable] = useState<any>({
         skip: 10,
         limit: 10,
         pageNo: 1,
     });
-    const [groupTableList, setGroupTableList] = useState(null);
+    const [groupTableList, setGroupTableList] = useState<any>(null);
 
     useEffect(()=>{
         handleGroupFilterTask("?limit=10" + '&invitationStatus=1');
@@ -577,7 +577,7 @@ function Groups({}) {
                                                     (
                                                         data.assignedMembers.map((d)=>{
                                                             return  (
-                                                                <ToolTip className='relative w-[30px] h-[30px] shadow-md rounded-full  flex flex-col items-center group' message={d.firstName}
+                                                                <ToolTip key={d._id} className='relative w-[30px] h-[30px] shadow-md rounded-full  flex flex-col items-center group' message={d.firstName}
                                                                 userId={d._id} 
                                                                 >
                                                                  <img onClick={()=>handleUserClick(d.isAdmin ,d._id ,d.isSuspended)} style={{ cursor: 'pointer' }}

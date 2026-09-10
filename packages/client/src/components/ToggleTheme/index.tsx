@@ -3,7 +3,7 @@ import React, {useEffect, useState} from 'react'
 import { HiOutlineSun, HiOutlineMoon } from "react-icons/hi";
 export default function ToggleTheme() {
 const {systemTheme, theme, setTheme} = useTheme()
-const [mounted, setMounted] =useState(false)
+const [mounted, setMounted] =useState<any>(false)
 useEffect( () => {
   setMounted(true)
 }, [])

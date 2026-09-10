@@ -1,8 +1,8 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
-const Chart = dynamic(() => import('react-apexcharts'), { ssr: false });
+const Chart: any = dynamic(() => import('react-apexcharts'), { ssr: false });
 
-const UserActivityChart = ({ Todo, Inprogress, Onhold, Inreview, Done, projectCount }) => {
+const UserActivityChart = ({ Todo, Inprogress, Onhold, Inreview, Done, projectCount }: Record<string, any>) => {
     const seriesinstaoverview = [
         Todo, Inprogress, Onhold, Inreview, Done
     ];

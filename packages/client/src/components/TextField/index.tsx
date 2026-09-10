@@ -9,7 +9,7 @@ const Textfield = ({
   errorMsg,
   disabled,
   label
-}) => {
+}: Record<string, any>) => {
   return (
     <>
       <div

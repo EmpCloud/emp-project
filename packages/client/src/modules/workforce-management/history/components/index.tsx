@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import ConfigHistory from "./configHistory";
 import PlanHistory from "./planHistory";
-const index = ({ stopLoading, startLoading }) => {
+const Index = ({ stopLoading, startLoading }: Record<string, any>) => {
     const [openTab, setOpenTab] = React.useState(1);
   return (
     <>
@@ -80,4 +80,4 @@ const index = ({ stopLoading, startLoading }) => {
     </>
   );
 };
-export default index;
+export default Index;

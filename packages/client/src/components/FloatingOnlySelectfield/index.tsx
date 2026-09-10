@@ -1,6 +1,6 @@
 import React from 'react';
 import propTypes from 'prop-types';
-export const FloatingOnlySelectfield = ({ label, value, optionsGroup, onChange, name, error, placeholder, className }) => {
+export const FloatingOnlySelectfield = ({ label, value, optionsGroup, onChange, name, error, placeholder, className }: Record<string, any>) => {
     return (
         <div
             className={`${

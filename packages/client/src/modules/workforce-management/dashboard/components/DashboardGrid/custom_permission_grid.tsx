@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import SearchInput from '@COMPONENTS/SearchInput';
 import TinnySpinner from '@COMPONENTS/TinnySpinner';
 import { getAllUsers, searchMember } from '@WORKFORCE_MODULES/members/api/get';
@@ -11,11 +10,11 @@ import toast from '../../../../../components/Toster/index'
 import { getPermisssionGroup } from '@WORKFORCE_MODULES/permission/api/get';
 import { updateMemberApi } from '@WORKFORCE_MODULES/members/api/put';
 
-const custom_permission_grid = ({ clickConfig, handleRemoveGrid, data, key }) => {
-    const [membersDetail, setMemberDetails] = useState(null);
-    const [membersCount, setMemberCount] = useState(0);
-    const [permissionDetsils, setPermissionDetails] = useState(null);
-    const [sortTable, setSortTable] = useState({
+const CustomPermissionGrid = ({ clickConfig, handleRemoveGrid, data, key }: Record<string, any>) => {
+    const [membersDetail, setMemberDetails] = useState<any>(null);
+    const [membersCount, setMemberCount] = useState<any>(0);
+    const [permissionDetsils, setPermissionDetails] = useState<any>(null);
+    const [sortTable, setSortTable] = useState<any>({
         skip: 5,
         limit: 5,
         pageNo: 1,
@@ -231,4 +230,4 @@ const custom_permission_grid = ({ clickConfig, handleRemoveGrid, data, key }) =>
     );
 };
 
-export default custom_permission_grid;
+export default CustomPermissionGrid;

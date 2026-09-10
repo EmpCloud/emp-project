@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import DropDown from "@COMPONENTS/DropDown";
 import MemberModal from "@COMPONENTS/MemberModal";
 import SearchInput from "@COMPONENTS/SearchInput";
@@ -17,15 +16,15 @@ import {HiOutlineClipboardCheck} from 'react-icons/hi';
 import {ImCross} from 'react-icons/im';
 import {MdKeyboardArrowLeft, MdKeyboardArrowRight} from 'react-icons/md';
 
-const subtask_grid_XL = ({
+const SubtaskGridXL = ({
   clickConfig,
   handleRemoveGrid,
   data,
   key,
   subtaskCount,
-}) => {
-  const [subtaskDetails, setSubtaskDetails] = useState(null);
-  const [sortTable, setSortTable] = useState({
+}: Record<string, any>) => {
+  const [subtaskDetails, setSubtaskDetails] = useState<any>(null);
+  const [sortTable, setSortTable] = useState<any>({
     skip: 5,
     limit: 5,
     pageNo: 1,
@@ -224,7 +223,7 @@ const subtask_grid_XL = ({
                                   {filterMembers(data.subTaskAssignedTo)?.length <= 1 ? (
                                       filterMembers(data.subTaskAssignedTo).map(function (d1) {
                                           return (
-                                              <ToolTip className='relative w-[30px] h-[30px] shadow-md rounded-full' message={d1.firstName + ' ' + d1.lastName} userId={d1._id}>
+                                              <ToolTip key={d1._id} className='relative w-[30px] h-[30px] shadow-md rounded-full' message={d1.firstName + ' ' + d1.lastName} userId={d1._id}>
                                                   <img onClick={()=>handleUserClick(d1?.isAdmin ,d1._id,d1.isSuspended)} style={{ cursor: 'pointer' }}
                                                       src={d1.profilePic}
                                                       className='bg-white absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full p-1 w-10 h-10 rounded-full'
@@ -372,4 +371,4 @@ const subtask_grid_XL = ({
   );
 };
 
-export default subtask_grid_XL;
+export default SubtaskGridXL;

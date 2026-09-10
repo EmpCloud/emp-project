@@ -33,13 +33,13 @@ export const Slider = () => {
         0: false,
         1: false,
     };
-    const [permission, setPermission] = useState(null);
-    const [sideBarExpand, setSideBarExpand] = useState('');
-    const [openDropdown, setOpenDropdown] = useState(Cookies.get('openDropdown') ? JSON.parse(Cookies.get('openDropdown')) : { ...initial1 });
-    const [openDropdown2, setOpenDropdown2] = useState(Cookies.get('openDropdown2') ? JSON.parse(Cookies.get('openDropdown2')) : { ...initial2 });
-    const [openDropdown3, setOpenDropdown3] = useState(Cookies.get('openDropdown3') ? JSON.parse(Cookies.get('openDropdown3')) : { ...initial3 });
+    const [permission, setPermission] = useState<any>(null);
+    const [sideBarExpand, setSideBarExpand] = useState<any>('');
+    const [openDropdown, setOpenDropdown] = useState<any>(Cookies.get('openDropdown') ? JSON.parse(Cookies.get('openDropdown')) : { ...initial1 });
+    const [openDropdown2, setOpenDropdown2] = useState<any>(Cookies.get('openDropdown2') ? JSON.parse(Cookies.get('openDropdown2')) : { ...initial2 });
+    const [openDropdown3, setOpenDropdown3] = useState<any>(Cookies.get('openDropdown3') ? JSON.parse(Cookies.get('openDropdown3')) : { ...initial3 });
     const router = useRouter();
-    const [openSideBar, setOpenSideBar] = useState(Cookies.get('openSideBar') ? JSON.parse(Cookies.get('openSideBar')) : true);
+    const [openSideBar, setOpenSideBar] = useState<any>(Cookies.get('openSideBar') ? JSON.parse(Cookies.get('openSideBar')) : true);
     useEffect(() => {
         Cookies.set('openSideBar', JSON.stringify(openSideBar));
         setOpenSideBar(JSON.parse(Cookies.get('openSideBar')));

@@ -9,16 +9,13 @@ import 'react-quill/dist/quill.snow.css';
 const MyQuillEditor = (props) => {
   const { text, onSubmit, displayClass,rowsHeight, editClass,widthForCard, placeholder, defaultValue, buttonText, type, cardStatusCode ,validation,disable,disableCardTitle,diableDashboard} = props;
 
-  const [isCustomInput, setIsCustomInput] = useState(false);
-  const [inputText, setInputText] = useState(defaultValue || '');
-  const [validationMessage, setValidationMessage] = useState('');
+  const [isCustomInput, setIsCustomInput] = useState<any>(false);
+  const [inputText, setInputText] = useState<any>(defaultValue || '');
+  const [validationMessage, setValidationMessage] = useState<any>('');
   const minCharCount = 4;
   const maxCharCount = 100;
   const minCharDesc = 4;
   const maxCharDesc = 20000;
-  const handleChange = (value) => {
-    setText(value);
-  };
   const handleInputChange = (event) => {
     const newText = event.target.value;
     setInputText(newText);

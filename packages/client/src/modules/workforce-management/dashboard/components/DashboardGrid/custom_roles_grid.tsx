@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import SearchInput from '@COMPONENTS/SearchInput';
 import TinnySpinner from '@COMPONENTS/TinnySpinner';
 import { getAllUsers, searchMember } from '@WORKFORCE_MODULES/members/api/get';
@@ -11,11 +10,11 @@ import toast from '../../../../../components/Toster/index';
 import DropDownWithTick from '../../../../../components/DropDownWithTick';
 import { updateMemberApi } from '@WORKFORCE_MODULES/members/api/put';
 
-const custom_roles_grid = ({ clickConfig, handleRemoveGrid, data, key }) => {
-    const [membersDetail, setMemberDetails] = useState(null);
-    const [membersCount, setMemberCount] = useState(0);
-    const[roleDetails,setRoleDetails]=useState(null)
-    const [sortTable, setSortTable] = useState({
+const CustomRolesGrid = ({ clickConfig, handleRemoveGrid, data, key }: Record<string, any>) => {
+    const [membersDetail, setMemberDetails] = useState<any>(null);
+    const [membersCount, setMemberCount] = useState<any>(0);
+    const[roleDetails,setRoleDetails]=useState<any>(null)
+    const [sortTable, setSortTable] = useState<any>({
         skip: 5,
         limit: 5,
         pageNo: 1,
@@ -225,5 +224,5 @@ const custom_roles_grid = ({ clickConfig, handleRemoveGrid, data, key }) => {
     );
 };
 
-export default custom_roles_grid;
+export default CustomRolesGrid;
 

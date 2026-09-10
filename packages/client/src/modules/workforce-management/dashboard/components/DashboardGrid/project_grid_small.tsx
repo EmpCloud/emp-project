@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import DropDown from '@COMPONENTS/DropDown';
 import SearchInput from '@COMPONENTS/SearchInput';
 import TinnySpinner from '@COMPONENTS/TinnySpinner';
@@ -12,9 +11,9 @@ import { HiOutlineClipboardCheck, HiOutlineUser, HiCheck } from 'react-icons/hi'
 import { ImCross } from 'react-icons/im';
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from 'react-icons/md';
 
-const project_grid_small = ({ key, projectCount, dashboardConfigDetails, data, clickConfig, handleRemoveGrid, setClickConfig, dropdownData, handleSelectStatus }) => {
-    const [projectDetails, setProjectDetails] = useState(null);
-    const [sortTable, setSortTable] = useState({
+const ProjectGridSmall = ({ key, projectCount, dashboardConfigDetails, data, clickConfig, handleRemoveGrid, setClickConfig, dropdownData, handleSelectStatus }: Record<string, any>) => {
+    const [projectDetails, setProjectDetails] = useState<any>(null);
+    const [sortTable, setSortTable] = useState<any>({
         skip: 5,
         limit: 5,
         pageNo: 1,
@@ -244,4 +243,4 @@ const project_grid_small = ({ key, projectCount, dashboardConfigDetails, data, c
     );
 };
 
-export default project_grid_small;
+export default ProjectGridSmall;

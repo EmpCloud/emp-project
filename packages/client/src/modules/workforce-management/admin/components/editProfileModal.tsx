@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import DropDown from '@COMPONENTS/DropDown';
 import { FloatingSelectfield } from '@COMPONENTS/FloatingSelectfield';
 import FloatingTextfield from '@COMPONENTS/FloatingTextfield';
@@ -22,10 +21,10 @@ import { color } from '@amcharts/amcharts5';
 import { generateDicebearUrl } from '@HELPER/avtar';
 import { useSharedStateContext } from './../../../../helper/function';
 
-const editProfileModal = ({ handleprofileData, data }) => {
+const EditProfileModal = ({ handleprofileData, data }: Record<string, any>) => {
     const { sharedState, updateSharedState } = useSharedStateContext();
     let isAdmin = Cookies.get('isAdmin');
-    const [file, setFile] = useState(null);
+    const [file, setFile] = useState<any>(null);
 
     useEffect(() => {
         setFormState(prevFormState => ({
@@ -42,7 +41,7 @@ const editProfileModal = ({ handleprofileData, data }) => {
         fileInput.type = 'file';
         fileInput.accept = 'image/*';
         fileInput.onchange = async event => {
-            const updatedDataUrl = await sendDataToApi(event.currentTarget.files[0], data?.email);
+            const updatedDataUrl = await sendDataToApi((event.currentTarget as any).files[0], data?.email);
             setFile(updatedDataUrl);
         };
         fileInput.click();
@@ -131,13 +130,13 @@ const editProfileModal = ({ handleprofileData, data }) => {
         },
     };
 
-    const [formState, setFormState] = useState({ ...initialState });
-    const [showModalEditDetails, setShowModalEditDetails] = useState(false);
-    const [selectedCountry, setSelectedCountry] = useState(null);
-    const [selectedState, setSelectedState] = useState(null);
-    const [countryList, setCountryList] = useState(null);
-    const [stateList, setStateList] = useState(null);
-    const [cityList, setCityList] = useState(null);
+    const [formState, setFormState] = useState<any>({ ...initialState });
+    const [showModalEditDetails, setShowModalEditDetails] = useState<any>(false);
+    const [selectedCountry, setSelectedCountry] = useState<any>(null);
+    const [selectedState, setSelectedState] = useState<any>(null);
+    const [countryList, setCountryList] = useState<any>(null);
+    const [stateList, setStateList] = useState<any>(null);
+    const [cityList, setCityList] = useState<any>(null);
 
     useEffect(() => {
         // document.querySelector('body').classList.add('bg-slate-50');
@@ -581,4 +580,4 @@ const editProfileModal = ({ handleprofileData, data }) => {
     );
 };
 
-export default editProfileModal;
+export default EditProfileModal;

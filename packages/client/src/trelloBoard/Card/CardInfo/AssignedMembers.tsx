@@ -11,19 +11,18 @@ import Cookies from 'js-cookie';
 import { ImCross } from 'react-icons/im';
 
 interface CardInfoProps {
-    task(arg0: string, task: any): unknown;
-    attachments: any;
-    onClose: () => void;
-    tasks: ICard;
-    boardId: number;
-    updateCard: (boardId: number, cardId: number, tasks: ICard, subTasks: ICard) => void;
+    [key: string]: any;
+    onClose?: () => void;
+    tasks?: ICard;
+    boardId?: number;
+    updateCard?: (boardId: number, cardId: number, tasks: ICard, subTasks?: ICard) => void;
 }
 function AssignedMembers(props: CardInfoProps) {
     const { onClose, fetchData, setCardValues, cardValues, updateCardValues, projectId, permission, performDataFetch ,handleGetAllActivity} = props;
     const task = props;
     const attachments = props;
-    const [membersDetail, setMemberDetails] = useState(null);
-    const [allMembers, setAllMembers] = useState([]);
+    const [membersDetail, setMemberDetails] = useState<any>(null);
+    const [allMembers, setAllMembers] = useState<any>([]);
 
     useEffect(() => {
         handleGetAllUser('?limit=' + 5000 + '&invitationStatus=1&suspensionStatus=false');
@@ -58,7 +57,7 @@ function AssignedMembers(props: CardInfoProps) {
         let datas = JSON.stringify({
             assignedTo: [{ id: memberId }, ...allTaskAssignedMembersId], 
         });
-        updateTaskStatus(datas, taskId).then(response => {
+        (updateTaskStatus as any)(datas, taskId).then(response => {
             if (response.data.body.status === 'success') {
                 toast({
                     type: 'success',
@@ -83,7 +82,7 @@ function AssignedMembers(props: CardInfoProps) {
         let datas = JSON.stringify({
             assignedTo: filteredArr,
         });
-        updateTaskStatus(datas, taskId, performDataFetch).then(response => {
+        (updateTaskStatus as any)(datas, taskId, performDataFetch).then(response => {
             if (response.data.body.status === 'success') {
                 toast({
                     type: 'success',
@@ -148,7 +147,7 @@ function AssignedMembers(props: CardInfoProps) {
                     <div className='cardinfo-box-labels px-14'>
                         {attachments?.attachments?.map((data, index) => (
                             <label key={index} className='label-inline'>
-                                <img className='member-avatar' height='30' width='30' src={data?.profilePic ? data?.profilePic : '/imgs/user/user1.png'} title={data.firstName} />
+                                <img alt="" className='member-avatar' height='30' width='30' src={data?.profilePic ? data?.profilePic : '/imgs/user/user1.png'} title={data.firstName} />
                                 {removeLabel && <X onClick={() => permissionToRemoveToTask(data)} />}
                             </label>
                         ))}

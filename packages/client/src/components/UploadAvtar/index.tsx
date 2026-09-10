@@ -37,7 +37,7 @@
 // };
 import { useState } from 'react';
 function App() {
-    const [imgfile, uploadimg] = useState([]);
+    const [imgfile, uploadimg] = useState<any>([]);
 
     const imgFilehandler = e => {
         if (e.target.files.length !== 0) {
@@ -53,7 +53,7 @@ function App() {
                 <label className='cursor-pointer mt-6'>
                     <span className='mt-2 text-base leading-normal px-4 py-2 bg-blue-500 text-white text-sm rounded-full'>Select Profile Image</span>
                     <span className='mt-2 text-base leading-normal px-4 py-2 bg-blue-500 text-white text-sm rounded-full pr-5 pl-5'>Remove</span>
-                    <input onChange={imgFilehandler} type='file' className='hidden' multiple='multiple' accept='accept' />
+                    <input onChange={imgFilehandler} type='file' className='hidden' multiple accept='image/*' />
                 </label>
             </div>
         </div>

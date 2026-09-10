@@ -5,10 +5,9 @@ import Dropdown from '../Dropdown/Dropdown';
 import { formatDate } from '../Helper/Util';
 import { ICard } from '../Interfaces/Kanban';
 import CardInfo from './CardInfo/CardInfo';
-import DynamicCardInfo from './CardInfo/DynamicCardInfo';
 import ToolTip from '@COMPONENTS/ToolTip';
 import Cookies from 'js-cookie';
-import { Tooltip } from '@material-tailwind/react';
+import { Tooltip } from '@COMPONENTS/MaterialTailwind';
 import { getTaskById } from '../Helper/api/get';
 import toast from '../../../src/components/Toster';
 import { BiSolidShareAlt } from 'react-icons/bi';
@@ -17,7 +16,8 @@ import { GrClose } from 'react-icons/gr';
 import MemberModal from '@COMPONENTS/MemberModal';
 
 interface CardProps {
-    tasks: ICard;
+    [key: string]: any;
+    tasks?: ICard;
     boardId: number;
     removeCard: (boardId: number, cardId: number) => void;
     onDragEnd: (boardId: number, cardId: number) => void;
@@ -31,8 +31,8 @@ interface CardProps {
 function Card(props: CardProps) {
     const { card, boardId, removeCard,leftBorderColor,fullBorderColor, onDragEnd, onDragOver, onDrop, updateCard, fetchData, projectId, permission ,projects,projectNames,performDataFetch,urlId} = props;
     const { _id, subTaskTitle, desc, date, dueDate, tasks, labels, priority, taskTitle, subTasks, taskDetails, progress } = card;
-    const [showDropdown, setShowDropdown] = useState(false);
-    const [showModal, setShowModal] = useState(false);
+    const [showDropdown, setShowDropdown] = useState<any>(false);
+    const [showModal, setShowModal] = useState<any>(false);
 
     const handleDelete = () => {
         removeCard(boardId, _id);
@@ -41,7 +41,7 @@ function Card(props: CardProps) {
 //     setShowModal(true)
 //    },[urlId])
 
-const [isShareModalOpen, setIsShareModalOpen] = useState(false);
+const [isShareModalOpen, setIsShareModalOpen] = useState<any>(false);
   
 const openShareModal = () => {
   setIsShareModalOpen(true);

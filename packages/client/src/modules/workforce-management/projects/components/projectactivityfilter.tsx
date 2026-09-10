@@ -6,10 +6,10 @@ import NewToolTip from '../../../../components/NewToolTip';
 import { displayErrorMessage } from '../../../../helper/function';
 import { useRouter } from 'next/router';
 
-export default function activityFilter({ handleGetFilterActivity, handleGetAllActivity ,setType,setFilterData,projectMembers}) {
+export default function ActivityFilter({ handleGetFilterActivity, handleGetAllActivity ,setType,setFilterData,projectMembers}: Record<string, any>) {
     const router = useRouter();
     const { query } = useRouter();
-    const [isOpen, setIsOpen] = useState(false)
+    const [isOpen, setIsOpen] = useState<any>(false)
     const initialState = {
         isValid: false,
         values: {
@@ -34,8 +34,8 @@ export default function activityFilter({ handleGetFilterActivity, handleGetAllAc
             }
         },
     };
-    const [formState, setFormState] = useState({ ...initialState });
-    const [projectMember,setProjectMembers]=useState(null);
+    const [formState, setFormState] = useState<any>({ ...initialState });
+    const [projectMember,setProjectMembers]=useState<any>(null);
     useEffect(()=>{
         if(projectMembers!==null){
         var members = projectMembers.map(function (data) {

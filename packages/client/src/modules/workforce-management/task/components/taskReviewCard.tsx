@@ -29,7 +29,7 @@ function displayStatus(status: string) {
       null;
   }
 }
-const taskReviewCard = ({ taskName, projectName, priority, status }) => {
+const taskReviewCard = ({ taskName, projectName, priority, status }: Record<string, any>) => {
   return (
     <div className="task-card">
       <div className="task-card-header">

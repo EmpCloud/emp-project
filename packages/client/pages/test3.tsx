@@ -1,6 +1,6 @@
 import { useRouter } from 'next/router';
 import React from 'react';
-export function index() {
+export function Index() {
     const router = useRouter();
     const FeatcherList = [
         //reset data
@@ -59,7 +59,7 @@ export function index() {
     };
     const createTask = () => {
         alert('createTask');
-        router('/w-m/tasks/create');
+        router.push('/w-m/tasks/create');
     };
     const createTaskModal = () => {
         alert('createTask by modal');
@@ -76,4 +76,4 @@ export function index() {
         };
     }, []);
 }
-export default index;
+export default Index;

@@ -15,14 +15,14 @@ import { getAllStages, getSearchDefault } from '../api/get';
 import { createStage } from '../api/post';
 import { updateTaskStage } from '../api/put';
 import { downloadFiles } from '@HELPER/download';
-import { Popover, PopoverHandler, PopoverContent, Button, Input, Typography } from '@material-tailwind/react';
+import { Popover, PopoverHandler, PopoverContent, Button, Input, Typography } from '@COMPONENTS/MaterialTailwind';
 
-const stageConfig = ({ startLoading, stopLoading }) => {
-    const [open, setOpen] = useState(false);
-    const [custom, setCustomData] = useState('');
-    const [id, setId] = useState();
-    const [keys, setKeys] = useState();
-    const [catagoryValues, setcatagoryValues] = useState('');
+const StageConfig = ({ startLoading, stopLoading }: Record<string, any>) => {
+    const [open, setOpen] = useState<any>(false);
+    const [custom, setCustomData] = useState<any>('');
+    const [id, setId] = useState<any>();
+    const [keys, setKeys] = useState<any>();
+    const [catagoryValues, setcatagoryValues] = useState<any>('');
 
     const handleClickOpen = (data, key, id) => {
         setOpen(true);
@@ -82,13 +82,13 @@ const stageConfig = ({ startLoading, stopLoading }) => {
             },
         },
     ];
-    const [stageList, setStageList] = useState(null);
-    const [addValue, setAddValue] = useState(null);
-    const [addStage, setAddStage] = useState(false);
-    const [openDeleteModel, setOpenDeleteModel] = useState(false);
-    const [deleteTaskId, setDeleteTaskId] = useState('');
-    const [deleteMessage, setDeleteMessage] = useState('');
-    const [openDeleteAllModel, setOpenDeleteAllModel] = useState(false);
+    const [stageList, setStageList] = useState<any>(null);
+    const [addValue, setAddValue] = useState<any>(null);
+    const [addStage, setAddStage] = useState<any>(false);
+    const [openDeleteModel, setOpenDeleteModel] = useState<any>(false);
+    const [deleteTaskId, setDeleteTaskId] = useState<any>('');
+    const [deleteMessage, setDeleteMessage] = useState<any>('');
+    const [openDeleteAllModel, setOpenDeleteAllModel] = useState<any>(false);
     const handleGetAllStage = () => {
         getAllStages().then(response => {
             if (response.data.body.status === 'success') {
@@ -420,4 +420,4 @@ const stageConfig = ({ startLoading, stopLoading }) => {
         </>
     );
 };
-export default stageConfig;
+export default StageConfig;

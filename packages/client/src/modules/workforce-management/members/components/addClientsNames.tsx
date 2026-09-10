@@ -6,7 +6,7 @@ import validate from 'validate.js';
 import { createClient } from '../api/post';
 import toast from "../../../../components/Toster/index";
 
-const addOrEditClient = ({type,clientDetails,handleGetAllComapnyClient,handleGetAllComapnyClients,handleGetAllClients,setClientDetails}) => {
+const AddOrEditClient = ({type,clientDetails,handleGetAllComapnyClient,handleGetAllComapnyClients,handleGetAllClients,setClientDetails}: Record<string, any>) => {
     const initialState = {
         isValid: false,
         values: {
@@ -23,8 +23,8 @@ const addOrEditClient = ({type,clientDetails,handleGetAllComapnyClient,handleGet
             length: { minimum: 4  , maximum: 40},
         },
     };
-    const [formState, setFormState] = useState({ ...initialState });
-    const [showModal, setShowModal] = useState(false);
+    const [formState, setFormState] = useState<any>({ ...initialState });
+    const [showModal, setShowModal] = useState<any>(false);
     useEffect(() => {
         const errors = validate(formState.values, schema);
         setFormState(prevFormState => ({
@@ -165,5 +165,5 @@ const addOrEditClient = ({type,clientDetails,handleGetAllComapnyClient,handleGet
   )
 }
 
-export default addOrEditClient
+export default AddOrEditClient
 

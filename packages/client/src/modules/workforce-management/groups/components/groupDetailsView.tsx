@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { AiOutlineEye } from 'react-icons/ai';
 import NewToolTip from '../../../../components/NewToolTip';
-const groupDetails = ({ data }) => {
-    const [open, setOpen] = useState(false);
+const GroupDetails = ({ data }: Record<string, any>) => {
+    const [open, setOpen] = useState<any>(false);
     return (
         <>
             <NewToolTip direction='top' message={'View'}>
@@ -60,7 +60,7 @@ const groupDetails = ({ data }) => {
                                                                 <td className='px-6 py-4 text-sm text-gray-800 break-all'>
                                                                     {data.assignedMembers.map(function (d) {
                                                                         return (
-                                                                            <button className='text-white bg-blue-700 bg-opacity-40 border-2 dark:text-gray-50 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center mx-2 mb-2 '>
+                                                                            <button key={d._id ?? d.email} className='text-white bg-blue-700 bg-opacity-40 border-2 dark:text-gray-50 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center mx-2 mb-2 '>
                                                                                 <p>{d.firstName + ' ' + d.lastName}</p>
                                                                             </button>
                                                                         );
@@ -94,4 +94,4 @@ const groupDetails = ({ data }) => {
         </>
     );
 };
-export default groupDetails;
+export default GroupDetails;

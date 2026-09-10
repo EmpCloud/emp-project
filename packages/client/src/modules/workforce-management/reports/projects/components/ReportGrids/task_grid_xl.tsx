@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import DropDown from '@COMPONENTS/DropDown';
 import SearchInput from '@COMPONENTS/SearchInput';
 import TinnySpinner from '@COMPONENTS/TinnySpinner';
@@ -17,17 +16,17 @@ import { getAllStatus, getAllUsers } from '../../api/get';
 import { filterTaskApi } from '../../api/post';
 import MemberModal from '@COMPONENTS/MemberModal';
 
-const task_grid_xl = ({ clickConfig, handleRemoveGrid, Id, key ,projectSelected}) => {
-    const [taskDetails, setTaskDetails] = useState([]);
-    const [memberId,setMemberId] = useState(null);
-    const [memberName,setMemberName] = useState(null);
-    const [member,setMemberOrStatus] = useState(`{"taskStatus":"Todo","projectId":${Id}}`);
-    const [status,setStatus] = useState(null);
-    const [statusDetails, setStatusDetails] = useState([]);
-    const [users, setUsers] = useState([]);
-    const [taskCount, setTaskCount] = useState(null);
-    const [tinyLoader,setTinyLoader] = useState(false);
-    const [sortTable, setSortTable] = useState({
+const TaskGridXl = ({ clickConfig, handleRemoveGrid, Id, key, projectSelected, data }: Record<string, any>) => {
+    const [taskDetails, setTaskDetails] = useState<any>([]);
+    const [memberId,setMemberId] = useState<any>(null);
+    const [memberName,setMemberName] = useState<any>(null);
+    const [member,setMemberOrStatus] = useState<any>(`{"taskStatus":"Todo","projectId":${Id}}`);
+    const [status,setStatus] = useState<any>(null);
+    const [statusDetails, setStatusDetails] = useState<any>([]);
+    const [users, setUsers] = useState<any>([]);
+    const [taskCount, setTaskCount] = useState<any>(null);
+    const [tinyLoader,setTinyLoader] = useState<any>(false);
+    const [sortTable, setSortTable] = useState<any>({
         skip: 5,
         limit: 5,
         pageNo: 1,
@@ -49,7 +48,7 @@ const task_grid_xl = ({ clickConfig, handleRemoveGrid, Id, key ,projectSelected}
         },
     };
 
-    const [formState, setFormState] = useState({ ...initialState });
+    const [formState, setFormState] = useState<any>({ ...initialState });
 
     const hasError = field => !!(formState.touched[field] && formState.errors[field]);
 
@@ -466,4 +465,4 @@ const task_grid_xl = ({ clickConfig, handleRemoveGrid, Id, key ,projectSelected}
     );
 };
 
-export default task_grid_xl;
+export default TaskGridXl;

@@ -18,7 +18,7 @@ function Basic() {
         { text: "Delete", value: 2 },
     ];
     const [openTab, setOpenTab] = React.useState(2);
-    const [basicDetails, setBasicDetails] = useState(defaultBasic);
+    const [basicDetails, setBasicDetails] = useState<any>(defaultBasic);
     return (
         <>
             <div className='font-inter'>

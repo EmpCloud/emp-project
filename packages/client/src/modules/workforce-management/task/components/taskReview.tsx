@@ -8,8 +8,8 @@ import { FiDownload } from '@react-icons/all-files/fi/FiDownload';
 import TaskReviewCard from './taskReviewCard';
 import DropDown from '../../../../components/DropDown';
 import ToolTip from '../../../../components/ToolTip';
-export const index = ({ startLoading, stopLoading }) => {
-    const [showIcon, setShowIcon] = useState(false);
+export const Index = ({ startLoading, stopLoading }: Record<string, any>) => {
+    const [showIcon, setShowIcon] = useState<any>(false);
     // Dropdown
     const data = [
         { text: 'Import tasks', value: 1 },
@@ -553,4 +553,4 @@ export const index = ({ startLoading, stopLoading }) => {
         </>
     );
 };
-export default index;
+export default Index;

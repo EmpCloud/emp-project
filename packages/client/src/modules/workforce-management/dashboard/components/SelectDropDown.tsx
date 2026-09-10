@@ -3,8 +3,8 @@ import { Listbox, Transition } from '@headlessui/react';
 import { HiCheck, HiChevronDown } from 'react-icons/hi';
 import { isBoolean } from 'validate.js';
 import { dashboardData } from '@HELPER/exportData';
-export default function Index({ data, icon,paddingDash, width, displayLabel, maxWidth, dropdownData ,item}) {
-    const [selected, setSelected] = useState(data[0]);
+export default function Index({ data, icon,paddingDash, width, displayLabel, maxWidth, dropdownData ,item}: Record<string, any>) {
+    const [selected, setSelected] = useState<any>(data[0]);
     return (
         <div className={`${width} ${maxWidth}`}>
             <Listbox
@@ -20,7 +20,7 @@ export default function Index({ data, icon,paddingDash, width, displayLabel, max
                             {displayLabel ? displayLabel : selected?.name}
                         </span>
                         <span className='pointer-events-none flex items-center'>
-                            <HiChevronDown className='h-5 w-5 text-gray-400' aria-hidden='true' />
+                            <HiChevronDown className='h-5 w-5 text-gray-400' aria-hidden={true} />
                         </span>
                     </Listbox.Button>
                     <Transition as={Fragment} leave='transition ease-in duration-100' leaveFrom='opacity-100' leaveTo='opacity-0'>
@@ -51,7 +51,7 @@ export default function Index({ data, icon,paddingDash, width, displayLabel, max
                                                   </span>
                                                   {displayLabel && selected ? (
                                                       <span className='absolute inset-y-0 left-0 flex items-center pl-3 text-darkGrey'>
-                                                          <HiCheck className='h-5 w-5' aria-hidden='true' />
+                                                          <HiCheck className='h-5 w-5' aria-hidden={true} />
                                                       </span>
                                                   ) : null}
                                               </>

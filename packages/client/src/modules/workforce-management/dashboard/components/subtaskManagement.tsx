@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from 'react';
 import Subtask_recent from './DashboardGrid/subtask_recent';
 import Task_subtasks from './DashboardGrid/task_subtasks';
@@ -12,9 +11,9 @@ import Subtask_progress from './DashboardGrid/subtask_progress';
 import { getAllSubTask, getAllTask } from '@WORKFORCE_MODULES/task/api/get';
 import { updateDashboardConfig } from '../api/put';
 
-export const index = ({ dashboardConfigDetails, clickConfig, setClickConfig, setDashboardConfigDetails }) => {
-    const [taskList, setTaskList] = useState(null);
-    const [subtaskCount, setSubtaskCount] = useState(null);
+export const Index = ({ dashboardConfigDetails, clickConfig, setClickConfig, setDashboardConfigDetails }: Record<string, any>) => {
+    const [taskList, setTaskList] = useState<any>(null);
+    const [subtaskCount, setSubtaskCount] = useState<any>(null);
     useEffect(() => {
         handleGetAllTask(`?limit=${process.env.TOTAL_USERS}`);
         handleGetAllSubtask(`?limit=${process.env.TOTAL_USERS}`);
@@ -128,4 +127,4 @@ export const index = ({ dashboardConfigDetails, clickConfig, setClickConfig, set
     );
 };
 
-export default index;
+export default Index;

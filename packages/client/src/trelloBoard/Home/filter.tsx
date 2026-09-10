@@ -1,9 +1,8 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import { FiFilter } from '@react-icons/all-files/fi/FiFilter';
 import React, { useState, useEffect } from 'react';
 import validate from 'validate.js';
-// import { FloatingSelectfield } from '../../../../components/FloatingSelectfield';
-// import FloatingTextfield from '../../../../components/FloatingTextfield';
+import { FloatingSelectfield } from '@COMPONENTS/FloatingSelectfield';
+import FloatingTextfield from '@COMPONENTS/FloatingTextfield';
 // import MultiSelectDropDown from '../../../../components/MultiSelectDropDown';
 import NewToolTip from '@COMPONENTS/NewToolTip';
 // import { isRequiredErrorMessage, usersDummyData } from '../../../../helper/exportData';
@@ -11,9 +10,9 @@ import NewToolTip from '@COMPONENTS/NewToolTip';
 import { getAllProject } from '@WORKFORCE_MODULES/projects/api/get';
 import { RxReset } from 'react-icons/rx';
 
-export default function taskFilter({ handleGetFilterTask, users, statusDetails, handleGetAllTask, type,taskTypeDetails,categories,stages }) {
-    const [isOpen, setIsOpen] = useState(false);
-    const [projectList, setProjectList] = useState(false);
+export default function TaskFilter({ handleGetFilterTask, users, statusDetails, handleGetAllTask, type,taskTypeDetails,categories,stages }) {
+    const [isOpen, setIsOpen] = useState<any>(false);
+    const [projectList, setProjectList] = useState<any>(false);
     const initialState = {
         isValid: false,
         values: {
@@ -51,7 +50,7 @@ export default function taskFilter({ handleGetFilterTask, users, statusDetails, 
         },
     };
 
-    const [formState, setFormState] = useState({ ...initialState });
+    const [formState, setFormState] = useState<any>({ ...initialState });
     useEffect(() => {
         // document.querySelector('body').classList.add('bg-slate-50');
     }, [formState]);
@@ -68,7 +67,7 @@ export default function taskFilter({ handleGetFilterTask, users, statusDetails, 
             }
         });
     }, []);
-    const handleChange = (event, type) => {
+    const handleChange = (event, type = null) => {
         event.preventDefault();
 
         if (type) {
@@ -172,7 +171,7 @@ export default function taskFilter({ handleGetFilterTask, users, statusDetails, 
                                         Project Name
                                     </label>
                                     <div className='remove_margin'>
-                                        <input
+                                        <FloatingSelectfield
                                             label={'Select the project'}
                                             optionsGroup={projectList}
                                             name={'projectName'}
@@ -187,7 +186,7 @@ export default function taskFilter({ handleGetFilterTask, users, statusDetails, 
                                         Task
                                     </label>
                                     <div className='remove_margin'>
-                                        <input
+                                        <FloatingTextfield
                                             type='text'
                                             label={''}
                                             name='taskTitle'
@@ -219,7 +218,7 @@ export default function taskFilter({ handleGetFilterTask, users, statusDetails, 
                                     Assigned To{' '}
                                     </label>
                                     <div className='remove_margin'>
-                                        <input
+                                        <FloatingSelectfield
                                             label={'Select the User'}
                                             type='text'
                                             optionsGroup={users?.map(d => {
@@ -236,7 +235,7 @@ export default function taskFilter({ handleGetFilterTask, users, statusDetails, 
                                     Task Type{' '}
                                     </label>
                                     <div className='remove_margin'>
-                                        <input
+                                        <FloatingSelectfield
                                             label={'Select Task type'}
                                             type='text'
                                             optionsGroup={taskTypeDetails}
@@ -251,7 +250,7 @@ export default function taskFilter({ handleGetFilterTask, users, statusDetails, 
                                     Category{' '}
                                     </label>
                                     <div className='remove_margin'>
-                                        <input
+                                        <FloatingSelectfield
                                             label={'Select Category'}
                                             type='text'
                                             optionsGroup={categories}
@@ -266,7 +265,7 @@ export default function taskFilter({ handleGetFilterTask, users, statusDetails, 
                                         Status{' '}
                                     </label>
                                     <div className='remove_margin'>
-                                        <input
+                                        <FloatingSelectfield
                                             label={'Select the status'}
                                             type='text'
                                             optionsGroup={

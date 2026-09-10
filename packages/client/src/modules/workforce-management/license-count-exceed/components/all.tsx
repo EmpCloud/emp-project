@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import DynamicChart from './DynamicCharts';
 import { downgradeInfo } from '../api/get';
-const all = () => {
+const All = () => {
 
-    const [downGradeData,setDownGradeData]= useState('')
+    const [downGradeData,setDownGradeData]= useState<any>('')
 
     const handleGetDowngradeInfo = () => {
         downgradeInfo().then(response => {
@@ -236,4 +236,4 @@ let condition ="1"=='1'
     );
 };
 
-export default all;
+export default All;

@@ -4,8 +4,8 @@ import toast from '../../../../components/Toster/index';
 import { FaArrowDown, FaArrowUp } from 'react-icons/fa';
 import moment from 'moment';
 
-const configHistory = () => {
-    const [configDetails, setConfigDetails] = useState(null);
+const ConfigHistory = () => {
+    const [configDetails, setConfigDetails] = useState<any>(null);
     const handleGetConfigDetails = (condition = '') => {
         getAllConfigDetails(condition).then(response => {
             if (response.data?.body?.status === 'success') {
@@ -18,7 +18,7 @@ const configHistory = () => {
                 });
             });
     };
-    const [sorting, setSorting] = useState({
+    const [sorting, setSorting] = useState<any>({
         createdAt: 'asc',
         activity: 'asc',
       });
@@ -106,7 +106,7 @@ const configHistory = () => {
                         {configDetails &&
                             configDetails.map(function (data) {
                                 return (
-                                    <tr className='bg-white border-b dark:bg-gray-800 dark:border-gray-700'>
+                                    <tr key={data._id} className='bg-white border-b dark:bg-gray-800 dark:border-gray-700'>
                                         <td scope='row' className='px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white'>
                                             <div className='flex gap-2 items-center'>
                                                 <div>
@@ -143,4 +143,4 @@ const configHistory = () => {
         </>
     );
 };
-export default configHistory;
+export default ConfigHistory;

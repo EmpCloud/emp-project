@@ -1,9 +1,9 @@
 import { Fragment, useEffect, useState } from 'react';
 import { Listbox, Transition } from '@headlessui/react';
 import { HiCheck, HiChevronDown } from 'react-icons/hi';
-export default function index({ handle, onChangeValue, onClick, paddingForDropdown, data, width, icon, roundedSelect, value, type, id, selectedData, className,heightSet="max-h-60" }) {
-  const [selected, setSelected] = useState(null);
-  const [roundedSelectBox, setRoundedSelectBox] = useState(false);
+export default function Index({ handle, onChangeValue, onClick, paddingForDropdown, data, width, icon, roundedSelect, value, type, id, selectedData, className,heightSet="max-h-60" }: Record<string, any>) {
+  const [selected, setSelected] = useState<any>(null);
+  const [roundedSelectBox, setRoundedSelectBox] = useState<any>(false);
   useEffect(() => {
     setRoundedSelectBox(roundedSelect);
   }, [roundedSelect]);
@@ -27,7 +27,7 @@ export default function index({ handle, onChangeValue, onClick, paddingForDropdo
                 {value ? value : selected}
               </span>
               <span className='pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2'>
-                <HiChevronDown className='h-5 w-5 text-gray-400' aria-hidden='true' />
+                <HiChevronDown className='h-5 w-5 text-gray-400' aria-hidden={true} />
               </span>
 
               <Transition as={Fragment} leave='transition ease-in duration-100' leaveFrom='opacity-100' leaveTo='opacity-0'>
@@ -39,7 +39,7 @@ export default function index({ handle, onChangeValue, onClick, paddingForDropdo
                           <span className={`block truncate ${selected ? 'font-medium' : 'font-normal'}`}>{value.name}</span>
                           {selected ? (
                             <span className='absolute inset-y-0 left-0 flex items-center pl-3 text-darkGrey'>
-                              <HiCheck className='h-5 w-5' aria-hidden='true' />
+                              <HiCheck className='h-5 w-5' aria-hidden={true} />
                             </span>
                           ) : null}
                         </>
@@ -55,7 +55,7 @@ export default function index({ handle, onChangeValue, onClick, paddingForDropdo
     );
   }
 }
-index.defaultProps = {
+Index.defaultProps = {
   width: 'w-full',
   icon: '',
   roundedSelect: '',

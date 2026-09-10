@@ -1,6 +1,5 @@
 import { BiChevronDown } from "react-icons/bi";
 /* eslint-disable @next/next/no-img-element */
-/* eslint-disable react-hooks/rules-of-hooks */
 import { stripHtml } from 'string-strip-html';
 import React, { useEffect, useState,Fragment } from 'react';
 import Image from 'next/image';
@@ -50,45 +49,45 @@ import { AiFillCloseCircle } from 'react-icons/ai';
 import * as XlsxPopulate from "xlsx-populate/browser/xlsx-populate";
 import { Popover, Transition } from '@headlessui/react';
 import { IoChevronDownCircleOutline } from 'react-icons/io5';
-import { Tooltip } from '@material-tailwind/react';
+import { Tooltip } from '@COMPONENTS/MaterialTailwind';
 // height import removed — was unused and caused build errors with amcharts4 ESM
 import { handleUserClick } from "../../../../helper/function";
 import { FloatingOnlySelectfield } from "@COMPONENTS/FloatingOnlySelectfield";
 import { ChevronDown } from 'react-feather';
 
-const index = ({ stopLoading, startLoading }) => {
-    const [projectTableList, setProjectTableList] = useState(null);
-    const [sortTable, setSortTable] = useState({
+const Index = ({ stopLoading, startLoading }: Record<string, any>) => {
+    const [projectTableList, setProjectTableList] = useState<any>(null);
+    const [sortTable, setSortTable] = useState<any>({
         skip: 0,
         limit: 10,
         pageNo: 1,
     });
-    const [checkBoxData, setCheckBoxData] = useState([]);
-    const [dropHeight, setDropHeight] = useState(false)
+    const [checkBoxData, setCheckBoxData] = useState<any>([]);
+    const [dropHeight, setDropHeight] = useState<any>(false)
 
-    const [selectedCheckboxes, setSelectedCheckboxes] = useState({});
-    const [selectedProjectCheckboxes, setSelectedProjectCheckboxes] = useState({});
-    const [projectDetailsDownload, setProjectDetailsDownload] = useState(null);
-    const [projectDetails, setProjectDetails] = useState(null);
-    const [projectCount, setProjectCount] = useState(0);
-    const [openDeleteModel, setOpenDeleteModel] = useState(false);
-    const [openDeleteAllModel, setOpenDeleteAllModel] = useState(false);
-    const [deleteMessage, setDeleteMessage] = useState('');
-    const [deleteProjectId, setDeleteProjectId] = useState('');
-    const [users, setUsers] = useState([]);
-    const [groupList, setGroupList] = useState(null);
-    const [permission, setPermission] = useState(null);
-    const [statusList, setStatusList] = useState(null);
-    const [clientDownload, setClientDownlaod] = useState(null);
-    const [clientDetails, setClientDetails] = useState(null)
-    const [clientDetailsOne, setclientDetailsOne] = useState(null)
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [type, setType] = useState(null)
-    const [searchKeyword, setSearchKeyword] = useState(null);
-    const [roleList, setRoleList] = useState(null);
+    const [selectedCheckboxes, setSelectedCheckboxes] = useState<any>({});
+    const [selectedProjectCheckboxes, setSelectedProjectCheckboxes] = useState<any>({});
+    const [projectDetailsDownload, setProjectDetailsDownload] = useState<any>(null);
+    const [projectDetails, setProjectDetails] = useState<any>(null);
+    const [projectCount, setProjectCount] = useState<any>(0);
+    const [openDeleteModel, setOpenDeleteModel] = useState<any>(false);
+    const [openDeleteAllModel, setOpenDeleteAllModel] = useState<any>(false);
+    const [deleteMessage, setDeleteMessage] = useState<any>('');
+    const [deleteProjectId, setDeleteProjectId] = useState<any>('');
+    const [users, setUsers] = useState<any>([]);
+    const [groupList, setGroupList] = useState<any>(null);
+    const [permission, setPermission] = useState<any>(null);
+    const [statusList, setStatusList] = useState<any>(null);
+    const [clientDownload, setClientDownlaod] = useState<any>(null);
+    const [clientDetails, setClientDetails] = useState<any>(null)
+    const [clientDetailsOne, setclientDetailsOne] = useState<any>(null)
+    const [isModalOpen, setIsModalOpen] = useState<any>(false);
+    const [type, setType] = useState<any>(null)
+    const [searchKeyword, setSearchKeyword] = useState<any>(null);
+    const [roleList, setRoleList] = useState<any>(null);
 
-    const [projectCode, setProjectCode] = useState(false);
-    const [projectName, setProjectName] = useState(false);
+    const [projectCode, setProjectCode] = useState<any>(false);
+    const [projectName, setProjectName] = useState<any>(false);
 
     // const handleOpenModal = () => {
     //     setIsModalOpen(true);
@@ -99,8 +98,8 @@ const index = ({ stopLoading, startLoading }) => {
     // };
 
     // Date Picker
-    const [isModalOpenDate, setIsModalOpenDate] = useState(false);
-    const [selectedRange, setSelectedRange] = useState([
+    const [isModalOpenDate, setIsModalOpenDate] = useState<any>(false);
+    const [selectedRange, setSelectedRange] = useState<any>([
         {
             startDate: new Date(),
             endDate: new Date(),
@@ -389,8 +388,8 @@ const index = ({ stopLoading, startLoading }) => {
             });
         setOpenDeleteModel(false);
     };
-    const [colValue,setcolValue]=useState('');
-    const [sortType,setsortType] = useState('asc');
+    const [colValue,setcolValue]=useState<any>('');
+    const [sortType,setsortType] = useState<any>('asc');
     const handleShorting = (sortType: string, colName: any, colValue: string) => {
         setProjectTableList((current: any[]) =>
             current.map(obj => {
@@ -627,7 +626,7 @@ const index = ({ stopLoading, startLoading }) => {
             });
         setOpenDeleteAllModel(false);
     };
-    const [filterData, setFilterData] = useState(null);
+    const [filterData, setFilterData] = useState<any>(null);
 
     const handleFiterData = (data) => {
         setFilterData(data);
@@ -789,7 +788,7 @@ const index = ({ stopLoading, startLoading }) => {
         return convertedDescription;
     }
 
-    const [customisedProjectList , setCustomisedProjectList]=useState(null)
+    const [customisedProjectList , setCustomisedProjectList]=useState<any>(null)
     const handleGetAllProjectDownload = (condition = '?limit=' + process.env.TOTAL_USERS) => {
         getAllProject(condition).then(response => {
             if (response.data?.body.status === 'success') {
@@ -809,12 +808,12 @@ const index = ({ stopLoading, startLoading }) => {
         handleGetAllProjectDownload('?limit=' + process.env.TOTAL_USERS);
     }, []);
 
-    const [companyDetails ,setCompanyDetails] =useState(null);
+    const [companyDetails ,setCompanyDetails] =useState<any>(null);
 
-    const [companyListOne ,setCompanyList]=useState(null);
-    const [selectedCompnay ,setSelectedCompnay]=useState(null);
-    const [compnayName ,setCompnayName]=useState(null);
-    const [companyId ,setCompanyId]=useState(null);
+    const [companyListOne ,setCompanyList]=useState<any>(null);
+    const [selectedCompnay ,setSelectedCompnay]=useState<any>(null);
+    const [compnayName ,setCompnayName]=useState<any>(null);
+    const [companyId ,setCompanyId]=useState<any>(null);
     const handleGetAllComapny = (condition = '') =>{
         getClientDetails(condition).then(response =>{
             if(response.data.body.status === "success"){
@@ -974,11 +973,10 @@ const index = ({ stopLoading, startLoading }) => {
     const workbook2blob = (workbook) => {
         const wopts = {
             bookType: "xlsx",
-            bookSST: false,
             type: "binary",
         };
 
-        const wbout = XLSX.write(workbook, wopts);
+        const wbout = XLSX.write(workbook, (wopts as any));
 
         const blob = new Blob([s2ab(wbout)], {
             type: "application/octet-stream",
@@ -1002,7 +1000,7 @@ const index = ({ stopLoading, startLoading }) => {
     const handleExport = () => {
         const title = [{ A: "Company wise download" +'  from  '+startDate +'  to   ' + endDate }, {}];
       
-        let table1 = [
+        let table1: any[] = [
           {
             A: "Sl.No",
             B: "Compnay Names",
@@ -1177,7 +1175,6 @@ const index = ({ stopLoading, startLoading }) => {
 
                 if (dataInfo.tbodyRange) {
                     sheet.range(dataInfo.tbodyRange).style({
-                        horizontalAlignment: "center",
                         horizontalAlignment: "left",
                     });
                 }
@@ -1478,7 +1475,7 @@ const index = ({ stopLoading, startLoading }) => {
                                             <ChevronDown
                                                 className={`${open ? '' : 'text-opacity-70'}
                   h-4 w-4 text-orange-300 text-white transition dark:text-[#fff] duration-150 ease-in-out group-hover:text-opacity-80`}
-                                                aria-hidden="true"
+                                                aria-hidden={true}
                                             />
                                         </Popover.Button>
                                         <Transition
@@ -2212,4 +2209,4 @@ const index = ({ stopLoading, startLoading }) => {
         </>
     );
 };
-export default index;
+export default Index;

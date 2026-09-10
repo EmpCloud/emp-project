@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import { FiFilter } from '@react-icons/all-files/fi/FiFilter';
 import React, { useState, useEffect } from 'react';
 import validate from 'validate.js';
@@ -12,9 +11,9 @@ import { getAllProject } from '@WORKFORCE_MODULES/projects/api/get';
 import { RxReset } from 'react-icons/rx';
 // DataParser import removed — was unused and caused build errors with amcharts4 ESM
 
-export default function taskFilter({ handleFiterData, users, statusDetails,setSelectedProject, handleGetAllTask, type,taskTypeDetails,categoryList,stages,handleGetFilterTask ,setType}) {
-    const [isOpen, setIsOpen] = useState(false);
-    const [projectList, setProjectList] = useState(false);
+export default function TaskFilter({ handleFiterData, users, statusDetails,setSelectedProject, handleGetAllTask, type,taskTypeDetails,categoryList,stages,handleGetFilterTask ,setType}: Record<string, any>) {
+    const [isOpen, setIsOpen] = useState<any>(false);
+    const [projectList, setProjectList] = useState<any>(false);
     const initialState = {
         isValid: false,
         values: {
@@ -52,7 +51,7 @@ export default function taskFilter({ handleFiterData, users, statusDetails,setSe
         },
     };
 
-    const [formState, setFormState] = useState({ ...initialState });
+    const [formState, setFormState] = useState<any>({ ...initialState });
     useEffect(() => {
         // document.querySelector('body').classList.add('bg-slate-50');
     }, [formState]);

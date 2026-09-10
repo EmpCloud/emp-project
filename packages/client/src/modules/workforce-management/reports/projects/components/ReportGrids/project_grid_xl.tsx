@@ -12,8 +12,8 @@ am4core.useTheme(am4themes_animated);
 
 
 
-const project_grid_xl = ({projectSelected}) => {
-    const [taskActivity, setTaskActivity] = useState(null);
+const ProjectGridXl = ({projectSelected}: Record<string, any>) => {
+    const [taskActivity, setTaskActivity] = useState<any>(null);
     
     
     useEffect(() => {
@@ -130,7 +130,7 @@ useEffect(() => {
     series5.dataFields.valueY = "sales1";
     series5.dataFields.dateX = "date";
     series5.name = "Total Overdue Task";
-    series5.renderer
+    (series5 as any).renderer
     series5.strokeWidth = 2;
     series5.tensionX = 0.7;
     series5.yAxis = valueAxis2;
@@ -151,8 +151,8 @@ useEffect(() => {
 
     // Add scrollbar
     chart.scrollbarX = new am4charts.XYChartScrollbar();
-    chart.scrollbarX.series.push(series3);
-    chart.scrollbarX.series.push(series5);
+    (chart.scrollbarX as any).series.push(series3);
+    (chart.scrollbarX as any).series.push(series5);
     chart.scrollbarX.parent = chart.bottomAxesContainer;
     return () => {
         chart.dispose();
@@ -175,4 +175,4 @@ useEffect(() => {
   );
 };
 
-export default project_grid_xl;
+export default ProjectGridXl;

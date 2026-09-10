@@ -22,14 +22,14 @@ import {
   Button,
   Input,
   Typography,
-} from "@material-tailwind/react";
+} from "@COMPONENTS/MaterialTailwind";
 
-const taskTypeConfig = ({ startLoading, stopLoading }) => {
-  const [open, setOpen] = useState(false);
-  const [custom, setCustomData] = useState("");
-  const [id, setId] = useState();
-  const [keys, setKeys] = useState();
-  const [catagoryValues, setcatagoryValues] = useState("");
+const TaskTypeConfig = ({ startLoading, stopLoading }: Record<string, any>) => {
+  const [open, setOpen] = useState<any>(false);
+  const [custom, setCustomData] = useState<any>("");
+  const [id, setId] = useState<any>();
+  const [keys, setKeys] = useState<any>();
+  const [catagoryValues, setcatagoryValues] = useState<any>("");
 
   const handleClickOpen = (data, key, id) => {
     setOpen(true);
@@ -44,13 +44,13 @@ const taskTypeConfig = ({ startLoading, stopLoading }) => {
     }
   };
 
-  const [taskTypeDetails, setTaskTypeDetails] = useState(null);
-  const [addTaskType, setAddTaskType] = useState(false);
-  const [addValue, setAddValue] = useState(null);
-  const [deleteMessage, setDeleteMessage] = useState("");
-  const [deleteTaskId, setDeleteTaskId] = useState("");
-  const [openDeleteModel, setOpenDeleteModel] = useState(false);
-  const [openDeleteAllModel, setOpenDeleteAllModel] = useState(false);
+  const [taskTypeDetails, setTaskTypeDetails] = useState<any>(null);
+  const [addTaskType, setAddTaskType] = useState<any>(false);
+  const [addValue, setAddValue] = useState<any>(null);
+  const [deleteMessage, setDeleteMessage] = useState<any>("");
+  const [deleteTaskId, setDeleteTaskId] = useState<any>("");
+  const [openDeleteModel, setOpenDeleteModel] = useState<any>(false);
+  const [openDeleteAllModel, setOpenDeleteAllModel] = useState<any>(false);
 
   const handleUpdateTaskType = (id, data) => {
     if (!data) {
@@ -371,7 +371,7 @@ const taskTypeConfig = ({ startLoading, stopLoading }) => {
                                   className="text-lightGrey hover:text-darkTextColor absolute -right-2 -top-2 rounded-full bg-veryLightGrey  uppercase  text-sm outline-none focus:outline-none p-1 ease-linear transition-all duration-150"
                                   type="button"
                                   onClick={() => {
-                                    handleClose();
+                                    (handleClose as any)();
                                   }}
                                 >
                                   <svg
@@ -440,7 +440,7 @@ const taskTypeConfig = ({ startLoading, stopLoading }) => {
                                             "currentValue",
                                             catagoryValues
                                           );
-                                        handleClose();
+                                        (handleClose as any)();
                                         handleUpdateTaskType(
                                           id,
                                           capitalizeString(
@@ -497,4 +497,4 @@ const taskTypeConfig = ({ startLoading, stopLoading }) => {
     </>
   );
 };
-export default taskTypeConfig;
+export default TaskTypeConfig;

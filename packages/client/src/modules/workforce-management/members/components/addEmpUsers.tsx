@@ -1,5 +1,4 @@
 /* eslint-disable react/jsx-no-undef */
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from 'react';
 import toast from '../../../../components/Toster/index';
 import TinnySpinner from '@COMPONENTS/TinnySpinner';
@@ -8,15 +7,15 @@ import SearchInput from '@COMPONENTS/SearchInput';
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from 'react-icons/md';
 import { getEmpUsers } from '../api/get';
 import { HiOutlineClipboardCheck } from 'react-icons/hi';
-const addEmpUsers = ({  handleGetAllUser, type, empUserModel, setEmpUserModel }) => {
+const AddEmpUsers = ({  handleGetAllUser, type, empUserModel, setEmpUserModel }: Record<string, any>) => {
     let defaultValue = [];
-    const [sortTable, setSortTable] = useState({
+    const [sortTable, setSortTable] = useState<any>({
         skip: 10,
         limit: 10,
         pageNo: 1,
     });
-    const [empUserDetail, setEmpUserDetails] = useState(null);
-    const [empUserCount, setEmpUserCount] = useState(0);
+    const [empUserDetail, setEmpUserDetails] = useState<any>(null);
+    const [empUserCount, setEmpUserCount] = useState<any>(0);
 
     useEffect(() => {
         handleGetEmpUsers('?limit=' + sortTable.limit);
@@ -28,7 +27,7 @@ const addEmpUsers = ({  handleGetAllUser, type, empUserModel, setEmpUserModel })
             setEmpUserCount(response.data.body?.data?.total_remaining_empUser_count);
         });
     };
-    const [checkedState, setCheckedState] = useState(new Array(empUserCount).fill(false));
+    const [checkedState, setCheckedState] = useState<any>(new Array(empUserCount).fill(false));
     const handleOnChange = (data, checked) => {
         if (checked === true) {
             defaultValue.push(data);
@@ -264,4 +263,4 @@ const addEmpUsers = ({  handleGetAllUser, type, empUserModel, setEmpUserModel })
         </>
     );
 };
-export default addEmpUsers;
+export default AddEmpUsers;

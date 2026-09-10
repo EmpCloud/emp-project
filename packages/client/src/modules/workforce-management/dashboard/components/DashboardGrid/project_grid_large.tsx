@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 /* eslint-disable react/jsx-no-undef */
 import DropDown from '@COMPONENTS/DropDown';
 import SearchInput from '@COMPONENTS/SearchInput';
@@ -14,9 +13,9 @@ import { HiOutlineClipboardCheck, HiOutlineUser, HiCheck } from 'react-icons/hi'
 import { ImCross } from 'react-icons/im';
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from 'react-icons/md';
 
-const project_grid_large = ({ key, projectCount, data, clickConfig, handleRemoveGrid, dropdownData, handleSelectStatus }) => {
-    const [projectDetails, setProjectDetails] = useState(null);
-    const [sortTable, setSortTable] = useState({
+const ProjectGridLarge = ({ key, projectCount, data, clickConfig, handleRemoveGrid, dropdownData, handleSelectStatus }: Record<string, any>) => {
+    const [projectDetails, setProjectDetails] = useState<any>(null);
+    const [sortTable, setSortTable] = useState<any>({
         skip: 5,
         limit: 5,
         pageNo: 1,
@@ -283,4 +282,4 @@ const project_grid_large = ({ key, projectCount, data, clickConfig, handleRemove
     );
 };
 
-export default project_grid_large;
+export default ProjectGridLarge;

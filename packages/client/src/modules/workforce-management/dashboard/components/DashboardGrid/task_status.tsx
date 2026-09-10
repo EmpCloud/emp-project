@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { ImCross } from 'react-icons/im';
@@ -6,11 +5,11 @@ import { getStatusCount } from '@WORKFORCE_MODULES/task/api/get';
 import { FloatingSelectfield } from '@COMPONENTS/FloatingSelectfield';
 import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
 import { getAllProject } from '@WORKFORCE_MODULES/projects/api/get';
-const Chart = dynamic(() => import('react-apexcharts'), { ssr: false });
+const Chart: any = dynamic(() => import('react-apexcharts'), { ssr: false });
 
-const task_status = ({ clickConfig, handleRemoveGrid, data, key,projectList }) => {
-    const [selectedOption, setSelectedOption] = useState('');
-    const [taskStatusCount, setTaskStatusCount] = useState('');
+const TaskStatus = ({ clickConfig, handleRemoveGrid, data, key,projectList }: Record<string, any>) => {
+    const [selectedOption, setSelectedOption] = useState<any>('');
+    const [taskStatusCount, setTaskStatusCount] = useState<any>('');
 
     const handleGetStatusCount = (condition) => {
         getStatusCount(condition).then(response => {
@@ -161,4 +160,4 @@ const task_status = ({ clickConfig, handleRemoveGrid, data, key,projectList }) =
     );
 };
 
-export default task_status;
+export default TaskStatus;

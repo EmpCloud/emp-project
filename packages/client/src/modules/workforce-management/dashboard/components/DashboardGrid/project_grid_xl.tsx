@@ -1,5 +1,4 @@
 /* eslint-disable react/jsx-key */
-/* eslint-disable react-hooks/rules-of-hooks */
 import DropDown from '@COMPONENTS/DropDown';
 import SearchInput from '@COMPONENTS/SearchInput';
 import TinnySpinner from '@COMPONENTS/TinnySpinner';
@@ -15,11 +14,11 @@ import Style from '../../../../../../styles/ProjectGridXL.module.css';
 import { USER_AVTAR_URL } from '@HELPER/avtar';
 import MemberModal from '@COMPONENTS/MemberModal';
 
-const project_grid_xl = ({ key, data, clickConfig, handleRemoveGrid }) => {
-    const [projectDetails, setProjectDetails] = useState(null);
-    const [projectCount,setProjectCount] = useState(null)
-    const [searchKeyword,setSearchKeyword] = useState('')
-    const [sortTable, setSortTable] = useState({
+const ProjectGridXl = ({ key, data, clickConfig, handleRemoveGrid }: Record<string, any>) => {
+    const [projectDetails, setProjectDetails] = useState<any>(null);
+    const [projectCount,setProjectCount] = useState<any>(null)
+    const [searchKeyword,setSearchKeyword] = useState<any>('')
+    const [sortTable, setSortTable] = useState<any>({
         skip: 5,
         limit: 5,
         pageNo: 1,
@@ -397,4 +396,4 @@ const project_grid_xl = ({ key, data, clickConfig, handleRemoveGrid }) => {
     );
 };
 
-export default project_grid_xl;
+export default ProjectGridXl;

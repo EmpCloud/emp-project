@@ -35,23 +35,23 @@ import { TiTick } from 'react-icons/ti';
 import QRCode from 'qrcode.react';
 
 function Dashboard() {
-    const [showModal, setShowModal] = useState(false);
+    const [showModal, setShowModal] = useState<any>(false);
     const [boards, setBoards] = useState<IBoard[]>([]);
-    const [projects, setProjects] = useState([]);
-    const [specificProject, setSpecificProject] = useState([]);
-    const [projectNames, setProjectName] = useState(null);
-    const [projectId, setProjectId] = useState('all');
-    const [permission, setPermission] = useState(null);
-    const [membersDetail, setMemberDetails] = useState(null);
-    const [selectedMemberId, setSelectedMemberId] = useState(null);
-    const [selectedMember, setSelectedMember] = useState([]);
-    const [member, setMember] = useState([]);
-    const [projectidall, projectIdAll] = useState(null);
-    const [memberApiBody, setMemberApiBody] = useState([]);
-    const [searchedValue, setSearchedValue] = useState('');
-    const [ShowModelCard, setShowModalCard] = useState(false);
-    const [cardValue, setCardValues] = useState(null);
-    const [urlId, setUrlId] = useState(null);
+    const [projects, setProjects] = useState<any>([]);
+    const [specificProject, setSpecificProject] = useState<any>([]);
+    const [projectNames, setProjectName] = useState<any>(null);
+    const [projectId, setProjectId] = useState<any>('all');
+    const [permission, setPermission] = useState<any>(null);
+    const [membersDetail, setMemberDetails] = useState<any>(null);
+    const [selectedMemberId, setSelectedMemberId] = useState<any>(null);
+    const [selectedMember, setSelectedMember] = useState<any>([]);
+    const [member, setMember] = useState<any>([]);
+    const [projectidall, projectIdAll] = useState<any>(null);
+    const [memberApiBody, setMemberApiBody] = useState<any>([]);
+    const [searchedValue, setSearchedValue] = useState<any>('');
+    const [ShowModelCard, setShowModalCard] = useState<any>(false);
+    const [cardValue, setCardValues] = useState<any>(null);
+    const [urlId, setUrlId] = useState<any>(null);
     
     let initialState = {
         values: {
@@ -68,14 +68,14 @@ function Dashboard() {
             },
         },
     };
-    let [formState, setFormState] = useState({ ...initialState });
+    let [formState, setFormState] = useState<any>({ ...initialState });
     useEffect(() => {
         fetchData(formState?.values);
     }, [formState]);
 
     // filter colors
-    const [recentUpdatedTask, setRecentUpdatedTask] = useState(true);
-    const [recentCreatedTask, setRecentCreatedTask] = useState(true);
+    const [recentUpdatedTask, setRecentUpdatedTask] = useState<any>(true);
+    const [recentCreatedTask, setRecentCreatedTask] = useState<any>(true);
 
     useEffect(() => {
         const today = new Date();
@@ -172,7 +172,7 @@ const modifiedUrl = originalUrl.replace('/?id=', '');
 
         setBoards(updatedBoards);
     }
-    const [targetCard, setTargetCard] = useState({
+    const [targetCard, setTargetCard] = useState<any>({
         boardId: 0,
         cardId: 0,
     });
@@ -410,7 +410,7 @@ const modifiedUrl = originalUrl.replace('/?id=', '');
         let datas = JSON.stringify({
             taskStatus: data,
         });
-        updateTaskStatus(datas, id, fetchData)
+        (updateTaskStatus as any)(datas, id, fetchData)
             .then(response => {
                 if (response?.data?.body?.status === 'success') {
                     toast({
@@ -588,7 +588,7 @@ const modifiedUrl = originalUrl.replace('/?id=', '');
         setMemberDetails([...removeFilteredMember]);
         setSelectedMemberId(memberId);
     };
-    const [multipleSelectedMembers, setMultipleSelectedMember] = useState(null);
+    const [multipleSelectedMembers, setMultipleSelectedMember] = useState<any>(null);
     const handleChangeMultiSelector = (data, name) => {
         setMultipleSelectedMember(data);
         let extractedData = data.map(item => ({
@@ -639,7 +639,7 @@ const modifiedUrl = originalUrl.replace('/?id=', '');
         });
         setBoards(filterTaskByMember);
     }
-    const [componentMounted, setComponentMounted] = useState(false);
+    const [componentMounted, setComponentMounted] = useState<any>(false);
     useEffect(() => {
         if (memberApiBody?.length > 0) {
             handleGetSelectedMembersTask(memberApiBody);
@@ -698,8 +698,8 @@ const modifiedUrl = originalUrl.replace('/?id=', '');
     };
 
     
-    const [textToEncode, setTextToEncode] = useState('');
-    const [showQRCode, setShowQRCode] = useState(false);
+    const [textToEncode, setTextToEncode] = useState<any>('');
+    const [showQRCode, setShowQRCode] = useState<any>(false);
   
     const generateQR = () => {
         setShowQRCode(true);
@@ -805,7 +805,7 @@ const modifiedUrl = originalUrl.replace('/?id=', '');
                                                                                 onChange={event => memberSelected(item?._id, event.target.checked)}
                                                                             /> */}
                                                                             <span className='user-img-group mr-2'>
-                                                                                <img className='user-img-sm' src={item?.profilePic ? item?.profilePic : USER_AVTAR_URL + item?.firstName} />
+                                                                                <img alt="" className='user-img-sm' src={item?.profilePic ? item?.profilePic : USER_AVTAR_URL + item?.firstName} />
                                                                             </span>
                                                                             {item?.firstName + ' ' + item?.lastName}
                                                                         </label>
@@ -968,7 +968,7 @@ const modifiedUrl = originalUrl.replace('/?id=', '');
                                                     type='submit'
                                                     className='delete-button px-10'
                                                     onClick={() => {
-                                                        handleDeleteProjectById(projectDetail.project._id), setShowModal(false), router.push('/w-m/projects/all');
+                                                        setShowModal(false);
                                                     }}>
                                                     Delete
                                                 </button>

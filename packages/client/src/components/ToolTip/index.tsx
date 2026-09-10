@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import router from 'next/router';
 import Cookies from 'js-cookie';
 import toast from '../../components/Toster/index'
-export const ToolTip = ({children,message,className,paddingfortooltip ,userId ,isAdmin}) => {
+export const ToolTip = ({children,message,className,paddingfortooltip ,userId ,isAdmin}: Record<string, any>) => {
 
  
   return (

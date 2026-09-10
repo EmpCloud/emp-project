@@ -28,9 +28,9 @@ import * as XLSX from 'xlsx';
 import JsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import InfiniteScroller from '@COMPONENTS/InfiniteScroller';
-const client = ({ startLoading, stopLoading }) => {
-    const [isEditing, setIsEditing] = useState(false);
-    const [sortTable, setSortTable] = useState({
+const Client = ({ startLoading, stopLoading }: Record<string, any>) => {
+    const [isEditing, setIsEditing] = useState<any>(false);
+    const [sortTable, setSortTable] = useState<any>({
         skip: 10,
         limit: 10,
         pageNo: 1,
@@ -39,21 +39,21 @@ const client = ({ startLoading, stopLoading }) => {
         { name: 'Company Name', value: 'clientCompany', sort: null },
         { name: 'Client', value: 'client', sort: null },
     ];
-    const [clientDetails, setClientDetails] = useState([]);
-    const [companyDetails,setCompanyDetails] = useState([])
-    const [clientCompanyCount, setClientCompanyCount] = useState(null);
-    const [deleteClientId, setDeleteClientId] = useState(null);
-    const [deleteMessage, setDeleteMessage] = useState(null);
-    const [openDeleteModel, setOpenDeleteModel] = useState(false);
-    const [allClients ,setClients ]= useState([])
-    const [types,setType] = useState('');
-    const [totalClientCount,setTotalClientCount] = useState(0)
-    const [companyClientDownload,setCompanyClientDownload] = useState([])
+    const [clientDetails, setClientDetails] = useState<any>([]);
+    const [companyDetails,setCompanyDetails] = useState<any>([])
+    const [clientCompanyCount, setClientCompanyCount] = useState<any>(null);
+    const [deleteClientId, setDeleteClientId] = useState<any>(null);
+    const [deleteMessage, setDeleteMessage] = useState<any>(null);
+    const [openDeleteModel, setOpenDeleteModel] = useState<any>(false);
+    const [allClients ,setClients ]= useState<any>([])
+    const [types,setType] = useState<any>('');
+    const [totalClientCount,setTotalClientCount] = useState<any>(0)
+    const [companyClientDownload,setCompanyClientDownload] = useState<any>([])
 
     
 
     useEffect(() => {
-        handleGetAllComapnyClient('?limit=' + 10);
+        (handleGetAllComapnyClient as any)('?limit=' + 10);
         handleGetAllComapnyClients('?limit=' + sortTable.limit)
     }, [sortTable.limit]);
 
@@ -115,7 +115,7 @@ const client = ({ startLoading, stopLoading }) => {
                 stopLoading();
                 if (result.data.body.status == 'success') {
                     setClientDetails([]);
-                    handleGetAllComapnyClient('?limit=' + 10);
+                    (handleGetAllComapnyClient as any)('?limit=' + 10);
                     handleGetAllComapnyClients()
                     toast({
                         type: 'success',
@@ -179,7 +179,7 @@ const client = ({ startLoading, stopLoading }) => {
             'Client': (data.clientName) && data.clientName.length > 0 ? data.clientName.map(company => company.clientName).join(', '): 'Not Assigned',
         };
     });
-    const [open, setOpen] = useState(false);
+    const [open, setOpen] = useState<any>(false);
     const openMOdule = () => {
         setOpen(true);
     };
@@ -210,7 +210,7 @@ const client = ({ startLoading, stopLoading }) => {
             });
     };
 
-    let [inputValue, setInputValue] = useState(null);
+    let [inputValue, setInputValue] = useState<any>(null);
     const handleInputChange = event => {
         setInputValue(event.target.value);
     };
@@ -302,7 +302,7 @@ const client = ({ startLoading, stopLoading }) => {
                 body: tableData,
                 margin: { horizontal: 5 },
                 bodyStyles: { valign: 'middle' },
-                styles: { fontSize: 7, overflow: 'linebreak', columnWidth: columnWidths },
+                styles: { fontSize: 7, overflow: 'linebreak' },
                 theme: 'grid',
             });
             doc.save(fileName);
@@ -566,7 +566,7 @@ const client = ({ startLoading, stopLoading }) => {
                                                                 ) : (
                                                                     data.clientName.map(d => {
                                                                         return (
-                                                                            <ToolTip
+                                                                            <ToolTip key={d.id ?? d._id}
                                                                                 className='relative w-[30px] h-[30px] shadow-md rounded-full  flex flex-col items-center group'
                                                                                 message={d?.clientName}
                                                                                 userId={d?.id}>
@@ -668,4 +668,4 @@ const client = ({ startLoading, stopLoading }) => {
     );
 };
 
-export default client;
+export default Client;

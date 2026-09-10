@@ -11,7 +11,7 @@ const FileUploadComponent = () => {
         allFiles.forEach(f => f.remove());
     };
     const getFilesFromEvent = e => {
-        return new Promise(resolve => {
+        return new Promise<File[]>(resolve => {
             getDroppedOrSelectedFiles(e).then(chosenFiles => {
                 resolve(chosenFiles.map(f => f.fileObject));
             });

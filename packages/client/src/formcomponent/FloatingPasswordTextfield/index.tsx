@@ -14,7 +14,7 @@ export const FloatingPasswordTextfield = ({
   margin,
   placeholder,
   topPosition,
-}) => {
+}: Record<string, any>) => {
   return (
     <>
       <FloatingTextfield

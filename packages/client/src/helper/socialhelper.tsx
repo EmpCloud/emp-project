@@ -136,6 +136,10 @@
 // export { handleTwitterCallBack, handleFacebookCallBack, getAndRedirectGoogle, handleGoogleCallBack, getAndRedirectTwitter, getAndRedirectFacebook };
 import React from 'react'
 
+export const handleGoogleCallBack = (_code, router) => router.replace('/w-m/admin/sign-in?socialAuth=unavailable');
+export const handleFacebookCallBack = (_code, router) => router.replace('/w-m/admin/sign-in?socialAuth=unavailable');
+export const handleTwitterCallBack = (_verifier, router) => router.replace('/w-m/admin/sign-in?socialAuth=unavailable');
+
 const socialhelper = () => {
   return (
     <div>socialhelper</div>

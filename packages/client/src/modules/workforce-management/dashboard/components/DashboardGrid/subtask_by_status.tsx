@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import { ImCross } from 'react-icons/im';
 
 import React, { useEffect, useState } from 'react';
@@ -10,11 +9,11 @@ import { filterMembers, formatedDate, handleUserClick } from '@HELPER/function';
 import { USER_AVTAR_URL } from '@HELPER/avtar';
 import MemberModal from '@COMPONENTS/MemberModal';
 
-const subtask_by_status = ({ clickConfig, handleRemoveGrid, data, key, taskList }) => {
-    const [selectedOption, setSelectedOption] = useState('');
-    const [statusList, setStatusList] = useState(null);
-    const [statusData, setStatusData] = useState(null);
-    const [subtaskDetails, setSubtaskDetails] = useState(null);
+const SubtaskByStatus = ({ clickConfig, handleRemoveGrid, data, key, taskList }: Record<string, any>) => {
+    const [selectedOption, setSelectedOption] = useState<any>('');
+    const [statusList, setStatusList] = useState<any>(null);
+    const [statusData, setStatusData] = useState<any>(null);
+    const [subtaskDetails, setSubtaskDetails] = useState<any>(null);
 
     const handleGetAllStatus = () => {
         getAllStatus().then(response => {
@@ -155,7 +154,7 @@ const subtask_by_status = ({ clickConfig, handleRemoveGrid, data, key, taskList 
                                                         {filterMembers(item.subTaskAssignedTo)?.length <= 1 ? (
                                                             filterMembers(item.subTaskAssignedTo).map(function (d1) {
                                                                 return (
-                                                                    <ToolTip className='relative w-[30px] h-[30px] shadow-md rounded-full' message={d1.firstName + ' ' + d1.lastName} userId={d1._id}>
+                                                                    <ToolTip key={d1._id} className='relative w-[30px] h-[30px] shadow-md rounded-full' message={d1.firstName + ' ' + d1.lastName} userId={d1._id}>
                                                                          <img onClick={()=>handleUserClick(d1?.isAdmin ,d1._id,d1.isSuspended)} style={{ cursor: 'pointer' }}
                                                                             src={d1.profilePic}
                                                                             className='bg-white absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full p-1 w-10 h-10 rounded-full'
@@ -198,4 +197,4 @@ const subtask_by_status = ({ clickConfig, handleRemoveGrid, data, key, taskList 
     );
 };
 
-export default subtask_by_status;
+export default SubtaskByStatus;

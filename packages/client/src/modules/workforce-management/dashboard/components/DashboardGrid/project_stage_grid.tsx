@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
 import ToolTip from '@COMPONENTS/ToolTip';
 import { USER_AVTAR_URL } from '@HELPER/avtar';
@@ -8,11 +7,11 @@ import { getAllProject } from '@WORKFORCE_MODULES/projects/api/get';
 import React, { useEffect, useState } from 'react';
 import { ImCross } from 'react-icons/im';
 
-const project_stage_grid = ({ clickConfig, handleRemoveGrid, data, key }) => {
-    const [stageList, setStageList] = useState(null);
-    const [projectDetails, setProjectDetails] = useState(null);
-    const [projectByStage, setProjectByStage] = useState(null);
-    const [selectedOption, setSelectedOption] = useState('');
+const ProjectStageGrid = ({ clickConfig, handleRemoveGrid, data, key }: Record<string, any>) => {
+    const [stageList, setStageList] = useState<any>(null);
+    const [projectDetails, setProjectDetails] = useState<any>(null);
+    const [projectByStage, setProjectByStage] = useState<any>(null);
+    const [selectedOption, setSelectedOption] = useState<any>('');
 
     const handleGetAllStage = () => {
         getAllStages().then(response => {
@@ -169,4 +168,4 @@ const project_stage_grid = ({ clickConfig, handleRemoveGrid, data, key }) => {
     );
 };
 
-export default project_stage_grid;
+export default ProjectStageGrid;

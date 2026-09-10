@@ -3,11 +3,7 @@ import { GrClose } from 'react-icons/gr';
 import toast from '../../../src/components/Toster';
 import clipboardCopy from 'clipboard-copy'; // Import a clipboard library
 
-const ShareModal = ({ isOpen, onClose, positionShare, Title, marginT, CloseBtn, CloseIcon, ShareLink, setCopyLink, shareLinks }) => {
-  if (!isOpen) {
-    return null;
-  }
-
+const ShareModal = ({ isOpen, onClose, positionShare, Title, marginT, CloseBtn, CloseIcon, ShareLink, setCopyLink, shareLinks }: Record<string, any>) => {
   const inputRef = useRef(null);
 
   useEffect(() => {
@@ -15,7 +11,11 @@ const ShareModal = ({ isOpen, onClose, positionShare, Title, marginT, CloseBtn, 
       inputRef.current.focus();
       inputRef.current.select();
     }
-  }, []);
+  }, [isOpen]);
+
+  if (!isOpen) {
+    return null;
+  }
 
 
   const copyLinkToClipboard = async () => {

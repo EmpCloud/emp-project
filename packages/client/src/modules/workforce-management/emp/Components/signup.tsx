@@ -1,5 +1,4 @@
 /* eslint-disable react/jsx-no-target-blank */
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from 'react';
 import validate from 'validate.js';
 import {  useRouter } from 'next/router';
@@ -50,7 +49,7 @@ const companyInitialState = {
 };
 
 
-export const index = ({data}) => {
+export const Index = ({data}: Record<string, any>) => {
 
     const basicInitialState = {
         isValid: false,
@@ -106,7 +105,7 @@ export const index = ({data}) => {
     // const jsonObject = JSON.parse(jsonString);
 
 // console.log(jsonObject); // Output: { name: 'John', age: 30 }
-    const [signupDetails, setSignupDetails] = useState({
+    const [signupDetails, setSignupDetails] = useState<any>({
         userRegisterFor: null,
         termsAndCondition: true,
         basic: {
@@ -124,12 +123,12 @@ export const index = ({data}) => {
             select: false,
         },
     });
-    const [visibility, setVisibility] = useState({
+    const [visibility, setVisibility] = useState<any>({
         password: false,
         confirmPassword: false,
     });
-    const [basicState, setBasicState] = useState({ ...basicInitialState });
-    const [companyState, setCompanyState] = useState({ ...companyInitialState });
+    const [basicState, setBasicState] = useState<any>({ ...basicInitialState });
+    const [companyState, setCompanyState] = useState<any>({ ...companyInitialState });
     const handleClickShowPassword = () => {
         setVisibility({ ...visibility, password: !visibility.password });
     };
@@ -372,11 +371,11 @@ export const index = ({data}) => {
     const hasErrorInBasic = field => !!(basicState.touched[field] && basicState.errors[field]);
     const hasErrorInCompany = field => !!(companyState.touched[field] && companyState.errors[field]);
 
-    const [selectedCountry, setSelectedCountry] = useState(null);
-    const [selectedState, setSelectedState] = useState(null);
-    const [countryList, setCountryList] = useState(null);
-    const [stateList, setStateList] = useState(null);
-    const [cityList, setCityList] = useState(null);
+    const [selectedCountry, setSelectedCountry] = useState<any>(null);
+    const [selectedState, setSelectedState] = useState<any>(null);
+    const [countryList, setCountryList] = useState<any>(null);
+    const [stateList, setStateList] = useState<any>(null);
+    const [cityList, setCityList] = useState<any>(null);
 
     useEffect(() => {
         getCountry();
@@ -736,23 +735,23 @@ export const index = ({data}) => {
                                 </div>
                                 <div className='info-text'>
                                     <div className='waviy'>
-                                        <span style={{ '--i': '1' }}>W</span>
-                                        <span style={{ '--i': '2' }}>e</span>
-                                        <span style={{ '--i': '3' }}>l</span>
-                                        <span style={{ '--i': '4' }}>c</span>
-                                        <span style={{ '--i': '5' }}>o</span>
-                                        <span style={{ '--i': '6' }}>m</span>
-                                        <span style={{ '--i': '7' }}>e</span>
-                                        <span className='color-yellow ml-2' style={{ '--i': '8' }}>
+                                        <span style={{ '--i': '1' } as any}>W</span>
+                                        <span style={{ '--i': '2' } as any}>e</span>
+                                        <span style={{ '--i': '3' } as any}>l</span>
+                                        <span style={{ '--i': '4' } as any}>c</span>
+                                        <span style={{ '--i': '5' } as any}>o</span>
+                                        <span style={{ '--i': '6' } as any}>m</span>
+                                        <span style={{ '--i': '7' } as any}>e</span>
+                                        <span className='color-yellow ml-2' style={{ '--i': '8' } as any}>
                                             t
                                         </span>
-                                        <span className='color-yellow mr-2' style={{ '--i': '9' }}>
+                                        <span className='color-yellow mr-2' style={{ '--i': '9' } as any}>
                                             o
                                         </span>
-                                        <span style={{ '--i': '10' }}></span>
-                                        <span style={{ '--i': '11' }}>E</span>
-                                        <span style={{ '--i': '12' }}>M</span>
-                                        <span style={{ '--i': '13' }}>P</span>
+                                        <span style={{ '--i': '10' } as any}></span>
+                                        <span style={{ '--i': '11' } as any}>E</span>
+                                        <span style={{ '--i': '12' } as any}>M</span>
+                                        <span style={{ '--i': '13' } as any}>P</span>
                                     </div>
                                     <h3 className=' font-black text-2xl text-white'>Elevate Your Workflow, Master Your Projects</h3>
                                     <p>
@@ -800,4 +799,4 @@ export const index = ({data}) => {
         </>
     );
 };
-export default index;
+export default Index;

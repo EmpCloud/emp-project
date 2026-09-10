@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import FloatingDateTextfield from '@COMPONENTS/FloatingDateTextfield';
 import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
 import { FloatingSelectfield } from '@COMPONENTS/FloatingSelectfield';
@@ -8,11 +7,11 @@ import { USER_AVTAR_URL } from '@HELPER/avtar';
 import { filterMembers, formatedDate, handleUserClick } from '@HELPER/function';
 import { getAllStatus } from '@WORKFORCE_MODULES/config/api/get';
 import { getAllProject } from '@WORKFORCE_MODULES/projects/api/get';
-import { Tooltip } from '@material-tailwind/react';
+import { Tooltip } from '@COMPONENTS/MaterialTailwind';
 import React, { useEffect, useState } from 'react';
 import { ImCross } from 'react-icons/im';
 
-const project_by_status = ({ clickConfig, handleRemoveGrid, data, key }) => {
+const ProjectByStatus = ({ clickConfig, handleRemoveGrid, data, key }: Record<string, any>) => {
     const statusDetails = [
         { text: 'Todo', value: 'Todo' },
         { text: 'Done', value: 'Done' },
@@ -20,9 +19,9 @@ const project_by_status = ({ clickConfig, handleRemoveGrid, data, key }) => {
         { text: 'Onhold', value: 'Onhold' },
         { text: 'Inreview', value: 'Inreview' },
     ];
-    const [projectDetails, setProjectDetails] = useState(null);
-    const [projectByStatus, setProjectByStatus] = useState(null);
-    const [selectedOption, setSelectedOption] = useState('');
+    const [projectDetails, setProjectDetails] = useState<any>(null);
+    const [projectByStatus, setProjectByStatus] = useState<any>(null);
+    const [selectedOption, setSelectedOption] = useState<any>('');
 
     useEffect(() => {
         getAllProject(`?limit=${process.env.TOTAL_USERS}`).then(response => {
@@ -205,4 +204,4 @@ const project_by_status = ({ clickConfig, handleRemoveGrid, data, key }) => {
     );
 };
 
-export default project_by_status;
+export default ProjectByStatus;

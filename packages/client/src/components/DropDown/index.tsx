@@ -4,7 +4,7 @@ import { Menu, Transition } from '@headlessui/react';
 function classNames(...classes) {
     return classes.filter(Boolean).join(' ');
 }
-const index = ({ data, defaultValue, icon, downloadData, name, getData, className, editedClass = '' }) => {
+const index = ({ data, defaultValue, icon, downloadData, name, getData, className, editedClass = '' }: Record<string, any>) => {
    
     return (
         <>

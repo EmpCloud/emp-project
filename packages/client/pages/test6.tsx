@@ -1,7 +1,7 @@
 // import React, { useEffect, useState } from 'react';
 // import { BiMicrophone } from 'react-icons/bi';
 // import Cookies from 'js-cookie';
-// import InputEmoji from 'react-input-emoji';
+// import InputEmoji from '@COMPONENTS/InputEmoji';
 // const test6 = () => {
 //     const [activeConversations, setActiveConversations] = useState([{ name: 'neetu' }, { name: 'neetu' }]);
 //     const [userDetails, setUserDetails] = useState(null);

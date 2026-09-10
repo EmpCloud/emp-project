@@ -1,8 +1,8 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
-const Chart = dynamic(() => import('react-apexcharts'), { ssr: false });
+const Chart: any = dynamic(() => import('react-apexcharts'), { ssr: false });
 
-const TaskProgressChart = ({ labels, progress_in_percent }) => {
+const TaskProgressChart = ({ labels, progress_in_percent }: Record<string, any>) => {
     const options = {
         chart: {
             type: 'bar',
@@ -74,7 +74,7 @@ const TaskProgressChart = ({ labels, progress_in_percent }) => {
     const chartHeight = Math.max(290, 50 * labels.length); // Assuming 40px per bar
 
     // Add a vertical scrollbar if there are more than 7 bars
-    const chartContainerStyle = {
+    const chartContainerStyle: any = {
         height: labels.length > 7 ? '290px' : 'auto',
         overflowY: labels.length > 7 ? 'scroll' : 'hidden',
     };

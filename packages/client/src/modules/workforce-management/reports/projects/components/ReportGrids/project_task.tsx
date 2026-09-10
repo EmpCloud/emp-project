@@ -7,8 +7,8 @@ import toast from '../../../../../../components/Toster/index'
 
 am4core.useTheme(am4themes_animated);
 
-const task_status = ({projectSelected}) => {
-    const [taskStatusDetails, setTaskStatusDetails] = useState(null);
+const TaskStatus = ({projectSelected}: Record<string, any>) => {
+    const [taskStatusDetails, setTaskStatusDetails] = useState<any>(null);
 
     useEffect(() => {
       const projectId = projectSelected?.item?._id;
@@ -83,8 +83,8 @@ const task_status = ({projectSelected}) => {
 
     chart.numberFormatter.numberFormat = "#.#'%'";
     
-    let categoryAxis = chart.yAxes.push(new am4charts.CategoryAxis());
-    categoryAxis.dataFields.category = "category";
+    let categoryAxis = chart.yAxes.push((new am4charts.CategoryAxis() as any));
+    (categoryAxis.dataFields as any).category = "category";
     categoryAxis.renderer.grid.template.location = 0;
     categoryAxis.renderer.grid.template.strokeOpacity = 0;
     categoryAxis.renderer.labels.template.horizontalCenter = "right";
@@ -95,13 +95,13 @@ const task_status = ({projectSelected}) => {
     });
     categoryAxis.renderer.minGridDistance = 10;
 
-    let valueAxis = chart.xAxes.push(new am4charts.ValueAxis());
+    let valueAxis = chart.xAxes.push((new am4charts.ValueAxis() as any));
     valueAxis.renderer.grid.template.strokeOpacity = 0;
     
     valueAxis.renderer.labels.template.fontSize = 12;
-    valueAxis.min = 0;
-    valueAxis.max = 100;
-    valueAxis.strictMinMax = true;
+    (valueAxis as any).min = 0;
+    (valueAxis as any).max = 100;
+    (valueAxis as any).strictMinMax = true;
 
     let series1 = chart.series.push(new am4charts.RadarColumnSeries());
     series1.dataFields.valueX = "full";
@@ -109,7 +109,7 @@ const task_status = ({projectSelected}) => {
     series1.clustered = false;
     series1.columns.template.fill = new am4core.InterfaceColorSet().getFor("alternativeBackground");
     series1.columns.template.fillOpacity = 0.08;
-    series1.columns.template.cornerRadiusTopLeft = 20;
+    (series1.columns.template as any).cornerRadiusTopLeft = 20;
     series1.columns.template.strokeWidth = 0;
     series1.columns.template.radarColumn.cornerRadius = 20;
 
@@ -141,4 +141,4 @@ const task_status = ({projectSelected}) => {
   );
 };
 
-export default task_status;
+export default TaskStatus;

@@ -10,7 +10,7 @@ export const PasswordTextfield = ({
   error,
   errorMsg,
   state,
-}) => {
+}: Record<string, any>) => {
   return (
     <>
       <Textfield

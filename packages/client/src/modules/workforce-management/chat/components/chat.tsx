@@ -1,7 +1,6 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from 'react';
 import Cookies from 'js-cookie';
-import InputEmoji from 'react-input-emoji';
+import InputEmoji from '@COMPONENTS/InputEmoji';
 import { FiRefreshCcw } from 'react-icons/fi';
 import AudioRecording from './audioRecording';
 import io from 'socket.io-client';
@@ -10,8 +9,8 @@ import toast from '@COMPONENTS/Toster/index';
 import { fetchProfile } from '@WORKFORCE_MODULES/admin/api/get';
 const ENDPOINT = 'https://empsockets.globusdemos.com';
 
-const index = () => {
-    const [userDetails, setUserDetails] = useState(null);
+const Index = () => {
+    const [userDetails, setUserDetails] = useState<any>(null);
     // useEffect(() => {
     //   socket.on("receive-message", (receivedData)=> {
     // },
@@ -29,10 +28,10 @@ const index = () => {
             // });
         }
     }, []);
-    const [activeConversations, setActiveConversations] = useState(null);
-    const [currentSelectChatWindow, setCurrentSelectChatWindow] = useState(false);
-    const [receiveId, setReceiveId] = useState(null);
-    const [text, setText] = useState('');
+    const [activeConversations, setActiveConversations] = useState<any>(null);
+    const [currentSelectChatWindow, setCurrentSelectChatWindow] = useState<any>(false);
+    const [receiveId, setReceiveId] = useState<any>(null);
+    const [text, setText] = useState<any>('');
     const handleFileUpload = event => {
         document.getElementById('file_upload').click();
     };
@@ -152,7 +151,7 @@ const index = () => {
                                                 <div className='flex items-center justify-start flex-row-reverse'>
                                                     <div className='flex items-center justify-center h-10 w-10 rounded-full bg-indigo-500 flex-shrink-0'>A</div>
                                                     <div className='relative mr-3 text-sm bg-indigo-100 py-2 px-4 shadow rounded-xl'>
-                                                        <div>I'm ok what about you?</div>
+                                                        <div>I&apos;m ok what about you?</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -372,4 +371,4 @@ const index = () => {
         );
     }
 };
-export default index;
+export default Index;

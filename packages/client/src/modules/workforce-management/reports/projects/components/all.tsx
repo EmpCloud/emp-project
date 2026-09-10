@@ -17,14 +17,14 @@ import { FaHourglass } from 'react-icons/fa';
 import domtoimage from 'dom-to-image';
 import jsPDF from 'jspdf';
 import { TbReportAnalytics } from 'react-icons/tb';
-export const index = ({ startLoading, stopLoading }) => {
-    const [projectDetail, setProjectDetails] = useState([]);
-    const [projectList, setProjectList] = useState([]);
-    const [projectName, setProjectName] = useState(null);
-    const [projectActivity, setProjectActivity] = useState([]);
-    const [projectSelected, setSelectedProject] = useState(null);
+export const Index = ({ startLoading, stopLoading }: Record<string, any>) => {
+    const [projectDetail, setProjectDetails] = useState<any>([]);
+    const [projectList, setProjectList] = useState<any>([]);
+    const [projectName, setProjectName] = useState<any>(null);
+    const [projectActivity, setProjectActivity] = useState<any>([]);
+    const [projectSelected, setSelectedProject] = useState<any>(null);
     //handle Sidebar
-    const [sidebar, setSidebar] = useState(false);
+    const [sidebar, setSidebar] = useState<any>(false);
 
     const container = React.useRef(null);
     const handleGetAllProject = (condition) => {
@@ -295,4 +295,4 @@ export const index = ({ startLoading, stopLoading }) => {
         </>
     );
 };
-export default index;
+export default Index;

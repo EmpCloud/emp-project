@@ -7,7 +7,7 @@ import { HiOutlineBriefcase, HiOutlineLocationMarker, HiOutlineMail } from 'reac
 import { IoMdRemoveCircle } from 'react-icons/io';
 import { VscListSelection, VscGraphLine } from 'react-icons/vsc';
 import NewToolTip from '../../../../components/NewToolTip';
-const UserDetailsWithProjects = ({ open, close, onClick, data }) => {
+const UserDetailsWithProjects = ({ open, close, onClick, data }: Record<string, any>) => {
 
     return (
         <>

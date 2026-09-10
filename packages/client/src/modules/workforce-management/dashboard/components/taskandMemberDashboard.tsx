@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from 'react';
 import { getAllProject, searchProject } from '../../projects/api/get';
 import { getAllSubTask, getAllTask, searchTask } from '../../task/api/get';
@@ -12,12 +11,12 @@ import Task_status from './DashboardGrid/task_status';
 import Project_task from './DashboardGrid/project_task';
 import { updateDashboardConfig } from '../api/put';
 
-export const index = ({ dashboardConfigDetails, clickConfig, setClickConfig, setDashboardConfigDetails }) => {
-    const [projectDetails, setProjectDetails] = useState(null);
-    const [taskList, setTaskList] = useState(null);
-    const [projectList, setProjectList] = useState(null);
-    const [subtaskCount, setSubtaskCount] = useState(null);
-    const [taskCount, setTaskCount] = useState(0);
+export const Index = ({ dashboardConfigDetails, clickConfig, setClickConfig, setDashboardConfigDetails }: Record<string, any>) => {
+    const [projectDetails, setProjectDetails] = useState<any>(null);
+    const [taskList, setTaskList] = useState<any>(null);
+    const [projectList, setProjectList] = useState<any>(null);
+    const [subtaskCount, setSubtaskCount] = useState<any>(null);
+    const [taskCount, setTaskCount] = useState<any>(0);
 
     const handleGetAllProject = (condition) => {
         getAllProject(condition).then(response => {
@@ -150,4 +149,4 @@ export const index = ({ dashboardConfigDetails, clickConfig, setClickConfig, set
     );
 };
 
-export default index;
+export default Index;

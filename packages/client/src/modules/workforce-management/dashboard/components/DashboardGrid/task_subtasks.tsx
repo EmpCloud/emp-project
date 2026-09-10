@@ -1,5 +1,4 @@
 /* eslint-disable @next/next/no-img-element */
-/* eslint-disable react-hooks/rules-of-hooks */
 import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
 import ToolTip from '@COMPONENTS/ToolTip';
 import { formatedDate, handleUserClick } from '@HELPER/function';
@@ -9,10 +8,10 @@ import React, { useEffect, useState } from 'react';
 import { ImCross } from 'react-icons/im';
 import { data } from '../graph/PolarAreaCharts';
 
-const task_subtasks = ({ clickConfig, handleRemoveGrid, data, key }) => {
-    const [subtaskDetails, setSubtaskDetails] = useState(null);
-    const [taskList, setTaskList] = useState(null);
-    const [selectedOption, setSelectedOption] = useState('');
+const TaskSubtasks = ({ clickConfig, handleRemoveGrid, data, key }: Record<string, any>) => {
+    const [subtaskDetails, setSubtaskDetails] = useState<any>(null);
+    const [taskList, setTaskList] = useState<any>(null);
+    const [selectedOption, setSelectedOption] = useState<any>('');
 
     useEffect(() => {
         getAllTask(`?limit=${process.env.TOTAL_USERS}`).then(response => {
@@ -172,4 +171,4 @@ const task_subtasks = ({ clickConfig, handleRemoveGrid, data, key }) => {
     );
 };
 
-export default task_subtasks;
+export default TaskSubtasks;

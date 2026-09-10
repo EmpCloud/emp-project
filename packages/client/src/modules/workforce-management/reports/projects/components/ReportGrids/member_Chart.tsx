@@ -6,10 +6,10 @@ import toast from '@COMPONENTS/Toster/index';
 import { getProjectDetails } from '../../api/get';
 import { USER_AVTAR_URL } from '@HELPER/avtar';
 
-const project_by_status = ({ projectSelected }) => {
+const ProjectByStatus = ({ projectSelected }: Record<string, any>) => {
     const Id=projectSelected?.item?._id;
-    const [projectDetails, setProjectDetails] = useState([]);
-    const [chartHeight, setChartHeight] = useState(400);
+    const [projectDetails, setProjectDetails] = useState<any>([]);
+    const [chartHeight, setChartHeight] = useState<any>(400);
 
         const isCorsSafe = (url: string) =>
         url.includes('dicebear.com') || url.includes('storage.googleapis.com');
@@ -152,7 +152,7 @@ const project_by_status = ({ projectSelected }) => {
             let outlineCircle = bullet.createChild(am4core.Circle);
             outlineCircle.adapter.add('radius', function (radius, target) {
                 let circleBullet = target.parent;
-                return circleBullet.circle.pixelRadius + 10;
+                return (circleBullet as any).circle.pixelRadius + 10;
             });
 
             let image = bullet.createChild(am4core.Image);
@@ -164,7 +164,7 @@ const project_by_status = ({ projectSelected }) => {
 
             image.adapter.add('mask', function (mask, target) {
                 let circleBullet = target.parent;
-                return circleBullet.circle;
+                return (circleBullet as any).circle;
             });
 
   
@@ -173,7 +173,7 @@ const project_by_status = ({ projectSelected }) => {
                 let dataItem = series.tooltipDataItem;
 
                 if (dataItem) {
-                    let bullet = dataItem?.column?.children?.getIndex(1);
+                    let bullet = (dataItem as any)?.column?.children?.getIndex(1);
 
                     if (previousBullet && previousBullet != bullet) {
                         previousBullet.isHover = false;
@@ -181,7 +181,7 @@ const project_by_status = ({ projectSelected }) => {
 
                     if (previousBullet != bullet) {
                         let hs = bullet.states.getKey('hover');
-                        hs.properties.dx = dataItem.column.pixelWidth;
+                        hs.properties.dx = (dataItem as any).column.pixelWidth;
                         bullet.isHover = true;
 
                         previousBullet = bullet;
@@ -220,4 +220,4 @@ const project_by_status = ({ projectSelected }) => {
     );
 };
 
-export default project_by_status;
+export default ProjectByStatus;

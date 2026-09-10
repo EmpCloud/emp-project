@@ -9,9 +9,9 @@ import { getAllRoles } from '../api/get';
 import { RxReset } from 'react-icons/rx';
 import Cookies from 'js-cookie';
 import { getAllUsers } from '@WORKFORCE_MODULES/reports/projects/api/get';
-export default function RoleFilter({ userObject, handleGetFilterRole, handleGetAllRoles ,type,permission,setFilterData,setType}) {
-    const [isOpen, setIsOpen] = useState(false);
-    const [roleName, setRoleNames] = useState([]);
+export default function RoleFilter({ userObject, handleGetFilterRole, handleGetAllRoles ,type,permission,setFilterData,setType}: Record<string, any>) {
+    const [isOpen, setIsOpen] = useState<any>(false);
+    const [roleName, setRoleNames] = useState<any>([]);
 
     const initialState = {
         isValid: false,
@@ -30,7 +30,7 @@ export default function RoleFilter({ userObject, handleGetFilterRole, handleGetA
         touched: {},
         errors: {},
     };
-    const [formState, setFormState] = useState({ ...initialState });
+    const [formState, setFormState] = useState<any>({ ...initialState });
     useEffect(() => {}, [formState.values, formState.isValid]);
     useEffect(() => {
         // document.querySelector('body').classList.add('bg-slate-50');
@@ -41,13 +41,6 @@ export default function RoleFilter({ userObject, handleGetFilterRole, handleGetA
             }
         });
     }, [permission,isOpen]);
-    const handleGetAllUser = (condition = '') => {
-        getAllUsers(condition).then(response => {
-            if (response.data.body.status === 'success') {
-                setUserObject(response.data?.body.data.users);
-            }
-        });
-    };
     const handleChange = (event, type = null) => {
         event.preventDefault();
         if (type) {

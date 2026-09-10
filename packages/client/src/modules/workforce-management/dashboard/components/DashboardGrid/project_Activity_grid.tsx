@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import DropDown from '@COMPONENTS/DropDown';
 import SearchInput from '@COMPONENTS/SearchInput';
 import TinnySpinner from '@COMPONENTS/TinnySpinner';
@@ -11,10 +10,10 @@ import { HiOutlineClipboardCheck } from 'react-icons/hi';
 import { ImCross } from 'react-icons/im';
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from 'react-icons/md';
 
-const project_Activity_grid = ({ clickConfig, handleRemoveGrid, data, key }) => {
-    const [projectActivity, setProjectActivity] = useState(null);
-    const [projectActivityCount, setProjectActivityCount] = useState(0);
-    const [sortTable, setSortTable] = useState({
+const ProjectActivityGrid = ({ clickConfig, handleRemoveGrid, data, key }: Record<string, any>) => {
+    const [projectActivity, setProjectActivity] = useState<any>(null);
+    const [projectActivityCount, setProjectActivityCount] = useState<any>(0);
+    const [sortTable, setSortTable] = useState<any>({
         skip: 5,
         limit: 5,
         pageNo: 1,
@@ -195,4 +194,4 @@ const project_Activity_grid = ({ clickConfig, handleRemoveGrid, data, key }) => 
     );
 };
 
-export default project_Activity_grid;
+export default ProjectActivityGrid;

@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
 import { FloatingSelectfield } from '@COMPONENTS/FloatingSelectfield';
 import MemberModal from '@COMPONENTS/MemberModal';
@@ -10,9 +9,9 @@ import { getAllProject } from '@WORKFORCE_MODULES/projects/api/get';
 import React, { useEffect, useState } from 'react';
 import { ImCross } from 'react-icons/im';
 
-const project_task = ({ clickConfig, handleRemoveGrid, data, key }) => {
-    const [taskDetails, setTaskDetails] = useState(null);
-    const [projectList, setProjectList] = useState(null);
+const ProjectTask = ({ clickConfig, handleRemoveGrid, data, key }: Record<string, any>) => {
+    const [taskDetails, setTaskDetails] = useState<any>(null);
+    const [projectList, setProjectList] = useState<any>(null);
     const taskList = [
         { name: 'Task Title', key: 1 },
         { name: 'Created By', key: 2 },
@@ -22,7 +21,7 @@ const project_task = ({ clickConfig, handleRemoveGrid, data, key }) => {
         { name: 'Status', key: 6 },
         { name: 'Priority', key: 7 },
     ];
-    const [selectedOption, setSelectedOption] = useState('');
+    const [selectedOption, setSelectedOption] = useState<any>('');
 
     useEffect(() => {
         getAllProject(`?limit=${process.env.TOTAL_USERS}`).then(response => {
@@ -140,7 +139,7 @@ const project_task = ({ clickConfig, handleRemoveGrid, data, key }) => {
                                                                 <td scope='row' className='!py-2 px-6 font-medium text-gray-900 whitespace-nowrap dark:text-white'>
                                                                     <div className=' flex justify-center'>
 
-                                                                    <ToolTip className='relative w-[30px] h-[30px] bg-white shadow-md rounded-full' message={data.taskCreator.firstName} userId={data.taskCreator.id}>
+                                                                    <ToolTip key={data.taskCreator.id} className='relative w-[30px] h-[30px] bg-white shadow-md rounded-full' message={data.taskCreator.firstName} userId={data.taskCreator.id}>
                                                                     <img onClick={()=>handleUserClick(data.taskCreator?.isAdmin ,data.taskCreator.id,data.taskCreator.isSuspended)} style={{ cursor: 'pointer' }}
                                                                             src={data.taskCreator.profilePic ?? USER_AVTAR_URL+ data.taskCreator.firstName+".svg"}
                                                                             className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full p-1 w-10 h-10 cursor-pointer rounded-full'
@@ -158,7 +157,7 @@ const project_task = ({ clickConfig, handleRemoveGrid, data, key }) => {
                                                                     {filterMembers(data.assignedTo)?.length <= 1 ? (
                                                                         filterMembers(data.assignedTo).map(function (d1) {
                                                                             return (
-                                                                                <ToolTip className='relative w-[30px] h-[30px] shadow-md rounded-full' message={d1.firstName + ' ' + d1.lastName} userId={d1._id}>
+                                                                                <ToolTip key={d1._id} className='relative w-[30px] h-[30px] shadow-md rounded-full' message={d1.firstName + ' ' + d1.lastName} userId={d1._id}>
                                                                                     <img onClick={()=>handleUserClick(d1.isAdmin ,d1._id,d1.isSuspended)} style={{ cursor: 'pointer' }}
                                                                                         src={d1.profilePic}
                                                                                         className='bg-white absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full p-1 w-10 h-10 rounded-full'
@@ -240,4 +239,4 @@ const project_task = ({ clickConfig, handleRemoveGrid, data, key }) => {
     );
 };
 
-export default project_task;
+export default ProjectTask;

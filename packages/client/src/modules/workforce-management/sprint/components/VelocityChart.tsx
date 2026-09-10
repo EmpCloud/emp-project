@@ -16,7 +16,7 @@ type Props = {
     data: VelocityData;
 };
 
-const VelocityChart: React.FC<Props> = ({ data }) => {
+const VelocityChart: React.FC<Props> = ({ data }: Record<string, any>) => {
     const maxPoints = Math.max(
         ...data.sprints.map(s => Math.max(s.velocity, s.plannedPoints)),
         1

@@ -7,7 +7,7 @@ import toast from '../../../../components/Toster/index';
 import { passwordSchema, confirmPasswordSchema, requiredSchema } from '../../../../helper/schema';
 import FloatingTextfield from '../../../../components/FloatingTextfield';
 import { resetPasswordMember } from '../api/put';
-export const Index = ({ startLoading, stopLoading }) => {
+export const Index = ({ startLoading, stopLoading }: Record<string, any>) => {
     const router = useRouter();
     const { query } = useRouter();
     const initialState = {
@@ -21,7 +21,7 @@ export const Index = ({ startLoading, stopLoading }) => {
         confirmPassword: confirmPasswordSchema,
         // orgId: requiredSchema,
     };
-    const [formState, setFormState] = useState({ ...initialState });
+    const [formState, setFormState] = useState<any>({ ...initialState });
     useEffect(() => {}, [query]);
     useEffect(() => {
         const errors = validate(formState.values, schema);
@@ -86,7 +86,7 @@ export const Index = ({ startLoading, stopLoading }) => {
         });
         stopLoading();
     };
-    const [visibility, setVisibility] = useState({
+    const [visibility, setVisibility] = useState<any>({
         password: false,
         confirmPassword: false,
     });

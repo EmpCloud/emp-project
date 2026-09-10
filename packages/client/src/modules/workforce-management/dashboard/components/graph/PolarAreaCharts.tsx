@@ -34,7 +34,7 @@ export function App() {
 }
 
 
-function PolarAreaChart({ data }) {
+function PolarAreaChart({ data }: Record<string, any>) {
   /* @ts-ignore  */
   return (
     <PolarArea data={data} />

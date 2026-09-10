@@ -1,6 +1,6 @@
 import React from "react";
 import propTypes from "prop-types";
-export const TextArea = ({ label, value, onChange, name, error, errorMsg,type,disabled,backgroundColor}) => {
+export const TextArea = ({ label, value, onChange, name, error, errorMsg,type,disabled,backgroundColor}: Record<string, any>) => {
   return (
     <>
       <div
@@ -12,7 +12,6 @@ export const TextArea = ({ label, value, onChange, name, error, errorMsg,type,di
       >
         <textarea
         rows={2}
-        type = {type}
           name={name}
           className={
             error

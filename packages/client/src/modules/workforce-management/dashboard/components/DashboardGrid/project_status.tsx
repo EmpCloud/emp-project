@@ -7,11 +7,11 @@ import { getAllStatus } from '@WORKFORCE_MODULES/config/api/get';
 import { getStatusStat } from '@WORKFORCE_MODULES/projects/api/get';
 import TinnySpinner from '@COMPONENTS/TinnySpinner';
 
-const project_status = ({ clickConfig, handleRemoveGrid, data, key, projectCount }) => {
+const ProjectStatus = ({ clickConfig, handleRemoveGrid, data, key, projectCount }: Record<string, any>) => {
   
-  const [statusData,setStatusData] = useState(null)
+  const [statusData,setStatusData] = useState<any>(null)
 
-  const [shouldRender, setShouldRender] = useState(true);
+  const [shouldRender, setShouldRender] = useState<any>(true);
   const handleGetStatusDetails = () => {
     getStatusStat().then(response => {
       if (response?.data?.body?.status === 'success') {
@@ -100,4 +100,4 @@ const project_status = ({ clickConfig, handleRemoveGrid, data, key, projectCount
   )
 }
 
-export default project_status
+export default ProjectStatus

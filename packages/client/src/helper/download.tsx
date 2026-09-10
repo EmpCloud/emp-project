@@ -72,7 +72,7 @@ if (type === 'pdf') {
         body: modifiedTableData,
         margin: { horizontal: 5 },
         bodyStyles: { valign: 'middle' },
-        styles: { fontSize: 7, overflow: 'linebreak', columnWidth: columnWidths },
+        styles: { fontSize: 7, overflow: 'linebreak' },
         theme: 'grid',
     });
 

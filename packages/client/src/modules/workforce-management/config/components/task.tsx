@@ -8,8 +8,8 @@ import NoAccessCard from '@COMPONENTS/NoAccessCard';
 import { fetchProfile } from '@WORKFORCE_MODULES/admin/api/get';
 import NoSsr from '@COMPONENTS/NoSsr';
 
-function Task({ startLoading, stopLoading }) {
-    const [permission ,setPermission] = useState(null)
+function Task({ startLoading, stopLoading }: Record<string, any>) {
+    const [permission ,setPermission] = useState<any>(null)
     const admin = Cookies.get('isAdmin');
     const handleProfileData = () => {
         fetchProfile().then(response => {

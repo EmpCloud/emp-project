@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 'use client'
 import React, { useEffect, useState } from 'react';
 import ToolTip from '../components/ToolTip';
@@ -33,11 +32,11 @@ const Header = () => {
     // Check if localStorage is available
     const storedTheme = typeof localStorage !== 'undefined' ? localStorage.getItem("theme") : null;
 
-    const [theme, setTheme] = useState(storedTheme ? storedTheme : "light");
+    const [theme, setTheme] = useState<any>(storedTheme ? storedTheme : "light");
     const { setIsOpen } = useTour();
-    const [notification, setNotification] = useState([]);
-    const [initials, setInitials] = useState();
-    const [isFullScreen, setIsFullScreen] = useState(false);
+    const [notification, setNotification] = useState<any>([]);
+    const [initials, setInitials] = useState<any>();
+    const [isFullScreen, setIsFullScreen] = useState<any>(false);
 
     const toggleFullScreen = () => {
         if (!isFullScreen) {
@@ -45,23 +44,23 @@ const Header = () => {
             const element = document.documentElement;
             if (element.requestFullscreen) {
                 element.requestFullscreen();
-            } else if (element.mozRequestFullScreen) {
-                element.mozRequestFullScreen();
-            } else if (element.webkitRequestFullscreen) {
-                element.webkitRequestFullscreen();
-            } else if (element.msRequestFullscreen) {
-                element.msRequestFullscreen();
+            } else if ((element as any).mozRequestFullScreen) {
+                (element as any).mozRequestFullScreen();
+            } else if ((element as any).webkitRequestFullscreen) {
+                (element as any).webkitRequestFullscreen();
+            } else if ((element as any).msRequestFullscreen) {
+                (element as any).msRequestFullscreen();
             }
         } else {
             // Exit full-screen mode for different browsers
             if (document.exitFullscreen) {
                 document.exitFullscreen();
-            } else if (document.mozCancelFullScreen) {
-                document.mozCancelFullScreen();
-            } else if (document.webkitExitFullscreen) {
-                document.webkitExitFullscreen();
-            } else if (document.msExitFullscreen) {
-                document.msExitFullscreen();
+            } else if ((document as any).mozCancelFullScreen) {
+                (document as any).mozCancelFullScreen();
+            } else if ((document as any).webkitExitFullscreen) {
+                (document as any).webkitExitFullscreen();
+            } else if ((document as any).msExitFullscreen) {
+                (document as any).msExitFullscreen();
             }
         }
     };
@@ -192,7 +191,6 @@ const Header = () => {
                                     <a
                                         onClick={() => setIsOpen(true)}
                                         className='flex rounded-full items-center justify-center text-sm p-2 h-12 overflow-hidden text-gray-700 text-ellipsis whitespace-nowrap transition duration-300 ease-in-out'
-                                        href='#!'
                                         data-mdb-ripple='true'
                                         data-mdb-ripple-color='primary'>
                                         <span className='small-button p-2 rounded-md flag flash'>
@@ -212,7 +210,6 @@ const Header = () => {
                                     Router.push('/w-m/chat');
                                 }}
                                 className='flex items-center justify-center text-sm p-2 h-12 overflow-hidden text-gray-700 text-ellipsis whitespace-nowrap transition duration-300 ease-in-out'
-                                href='#!'
                                 data-mdb-ripple='true'
                                 data-mdb-ripple-color='primary'>
                                 <HiOutlineChatAlt2 size={30} color={'grey'} />
@@ -226,7 +223,7 @@ const Header = () => {
                               type="checkbox"
                               checked={theme === "dark"}
                               onClick={(e) => {
-                                if (e.target.checked) {
+                                if ((e.target as any).checked) {
                                   setTheme("dark");
                                 } else {
                                   document.querySelector("html").classList.remove("dark");
@@ -306,7 +303,6 @@ const Header = () => {
                             icon={
                                 <span
                                         className=''
-                                        href='#!'
                                         data-mdb-ripple='true'
                                         data-mdb-ripple-color='primary'>
                                         <img src={`https://api.dicebear.com/7.x/initials/svg?seed=${initials}`} className='flex bg-mediumBlue text-white rounded-full items-center justify-center text-sm w-6 h-6 hover:bg-lightBlue transition duration-300 ease-in-out'alt='user' />
@@ -321,7 +317,6 @@ const Header = () => {
                         icon={
                             <span
                                 className='flex bg-mediumBlue text-white rounded-full items-center justify-center text-sm w-6 h-6 hover:bg-lightBlue transition duration-300 ease-in-out'
-                                href='#!'
                                 data-mdb-ripple='true'
                                 data-mdb-ripple-color='primary'>
                                 <span className='font-bold text-base'>{initials}</span>

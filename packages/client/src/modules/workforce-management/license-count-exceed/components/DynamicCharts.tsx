@@ -3,9 +3,9 @@ import React from "react";
 import PropTypes from "prop-types";
 import { useRouter } from "next/router";
 
-const Chart = dynamic(() => import('react-apexcharts'), { ssr: false });
+const Chart: any = dynamic(() => import('react-apexcharts'), { ssr: false });
 
-const DynamicChart = ({ title, data, chartType, colors, redirectPath }) => {
+const DynamicChart = ({ title, data, chartType, colors, redirectPath }: Record<string, any>) => {
     const router= useRouter()
     const isDataAvailable = data && data.length > 0;
 

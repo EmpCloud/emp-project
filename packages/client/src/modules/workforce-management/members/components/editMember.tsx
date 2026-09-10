@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from 'react';
 import validate from 'validate.js';
 import { FloatingSelectfield } from '../../../../components/FloatingSelectfield';
@@ -15,7 +14,7 @@ import { BsCamera } from 'react-icons/bs';
 import { MdModeEditOutline } from 'react-icons/md';
 import { generateDicebearUrl } from '@HELPER/avtar';
 import { sendDataToApi } from '@WORKFORCE_MODULES/admin/api/post';
-const editMember = ({ permissionsDetails ,handleGetAllUser, roleDetail, editModel, setEditModel,handleGetFilterMember,handleSearchMember, editUserData, inviteStatus,handleGetData, sortTable ,types,searchKeyword}) => {
+const EditMember = ({ permissionsDetails ,handleGetAllUser, roleDetail, editModel, setEditModel,handleGetFilterMember,handleSearchMember, editUserData, inviteStatus,handleGetData, sortTable ,types,searchKeyword}: Record<string, any>) => {
     // const upload_data = [
     //     { text: <InputFile />, value: 1 },
     //     { text: 'Remove profile photo', cssClass: 'text-[#F5997B]', value: 2 },
@@ -66,7 +65,7 @@ const editMember = ({ permissionsDetails ,handleGetAllUser, roleDetail, editMode
             presence: { allowEmpty: false, message: isRequiredErrorMessage },
         },
     };
-    const [formState, setFormState] = useState({ ...initialState });
+    const [formState, setFormState] = useState<any>({ ...initialState });
     useEffect(() => {
         const errors = validate(formState.values, schema);
         setFormState(prevFormState => ({
@@ -127,13 +126,13 @@ const editMember = ({ permissionsDetails ,handleGetAllUser, roleDetail, editMode
             });
         setEditModel(false);
     };
-    const [file, setFile] = useState(null);
+    const [file, setFile] = useState<any>(null);
     const handleUploadProfilePhoto = () => {
         const fileInput = document.createElement('input');
         fileInput.type = 'file';
         fileInput.accept = 'image/*';
         fileInput.onchange = async event => {
-            const updatedDataUrl = await sendDataToApi(event.currentTarget.files[0], editUserData?.email);
+            const updatedDataUrl = await sendDataToApi((event.currentTarget as any).files[0], editUserData?.email);
             setFile(updatedDataUrl);
         };
         fileInput.click();
@@ -190,7 +189,7 @@ const editMember = ({ permissionsDetails ,handleGetAllUser, roleDetail, editMode
                                                     <div className='relative flex lg:basis-1/3 lg:flex items-center gap-4 justify-between'>
                                                         <div className='image-upload relative'>
                                                             <label htmlFor='file-input'>
-                                                                <img src={formState.values.profilePic} className='h-50 relative  rounded-2xl w-40 cursor-pointer ' />
+                                                                <img alt="" src={formState.values.profilePic} className='h-50 relative  rounded-2xl w-40 cursor-pointer ' />
                                                                 {/* <div className=' bg-white h-6 w-6 rounded float-right shadow absolute bottom-0 left-0 cursor-pointer flex justify-center items-center'>
                                                                 <MdModeEditOutline/>
                                                                 </div> */}
@@ -278,4 +277,4 @@ const editMember = ({ permissionsDetails ,handleGetAllUser, roleDetail, editMode
         </>
     );
 };
-export default editMember;
+export default EditMember;

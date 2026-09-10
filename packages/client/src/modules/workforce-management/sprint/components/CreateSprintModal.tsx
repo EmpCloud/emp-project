@@ -43,7 +43,7 @@ const customModalStyles = {
     },
 };
 
-const CreateSprintModal: React.FC<Props> = ({ sprint, onClose, onSubmit }) => {
+const CreateSprintModal: React.FC<Props> = ({ sprint, onClose, onSubmit }: Record<string, any>) => {
     const [formData, setFormData] = useState<SprintData>({
         name: '',
         goal: '',

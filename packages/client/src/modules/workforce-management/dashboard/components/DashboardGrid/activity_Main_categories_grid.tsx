@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import {FloatingOnlySelectfield} from '@COMPONENTS/FloatingOnlySelectfield';
 import ToolTip from '@COMPONENTS/ToolTip';
 import {formatedDate} from '@HELPER/function';
@@ -10,15 +9,15 @@ import {MdKeyboardArrowLeft, MdKeyboardArrowRight} from 'react-icons/md';
 import TinnySpinner from '@COMPONENTS/TinnySpinner';
 import { USER_AVTAR_URL } from '@HELPER/avtar';
 
-const activity_Main_categories_grid = ({clickConfig, handleRemoveGrid, data, key}) => {
-  const [activity, setActivity] = useState(null);
-  const [activityCount, setActivityCount] = useState(0);
-  const [sortTable, setSortTable] = useState({
+const ActivityMainCategoriesGrid = ({clickConfig, handleRemoveGrid, data, key}: Record<string, any>) => {
+  const [activity, setActivity] = useState<any>(null);
+  const [activityCount, setActivityCount] = useState<any>(0);
+  const [sortTable, setSortTable] = useState<any>({
     skip: 5,
     limit: 5,
     pageNo: 1,
   });
-  const [selectedOption, setSelectedOption] = useState('');
+  const [selectedOption, setSelectedOption] = useState<any>('');
   const activityList = [
     {text: 'Updated', value: 'Updated'},
     {text: 'Created', value: 'Created'},
@@ -332,4 +331,4 @@ const activity_Main_categories_grid = ({clickConfig, handleRemoveGrid, data, key
   );
 };
 
-export default activity_Main_categories_grid;
+export default ActivityMainCategoriesGrid;

@@ -12,8 +12,8 @@ import Loader from '../../../../../public/img/loding.json';
 import Lottie from 'react-lottie-player';
 import UserInfo from '@COMPONENTS/UserInfoModal/UserInfo';
 
-const login = ({ startLoading, stopLoading }) => {
-    const [showSignUp, setShowSignUp] = useState(false);
+const Login = ({ startLoading, stopLoading }: Record<string, any>) => {
+    const [showSignUp, setShowSignUp] = useState<any>(false);
 
     const { query} =useRouter()
     const allConfig = ['projectFeature', 'taskFeature', 'subTaskFeature', 'invitationFeature'];
@@ -33,7 +33,7 @@ const login = ({ startLoading, stopLoading }) => {
             });
     };
 
-    const [adminDetails,setAdminDetails]=useState(null)
+    const [adminDetails,setAdminDetails]=useState<any>(null)
 
     const handleSumbmit = () => {
        const empToken = {"token":query?.token}
@@ -115,4 +115,4 @@ const login = ({ startLoading, stopLoading }) => {
   </div>;
 };
 
-export default login;
+export default Login;

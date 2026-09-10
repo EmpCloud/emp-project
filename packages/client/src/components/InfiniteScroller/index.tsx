@@ -2,7 +2,7 @@
 import { useEffect ,useState} from 'react';
 
 const InfiniteScroller = (fetchMoreData, responseData, totalCount, containerRef) => {
-  const[count,setCount] = useState(10)
+  const[count,setCount] = useState<any>(10)
   useEffect(()=>{
     if(responseData?.length===10)
     setCount(10);

@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { memberEmailVerification, setPasswordMember } from '../api/post';
@@ -10,12 +9,12 @@ import { confirmPasswordSchema, emailSchema, passwordSchema, requiredSchema } fr
 import validate from 'validate.js';
 import _ from 'lodash';
 
-export function index({ startLoading, stopLoading }) {
+export function Index({ startLoading, stopLoading }: Record<string, any>) {
     const router = useRouter();
-    const [status, setStatus] = useState(true);
-    const [email, setEmail] = useState(null);
+    const [status, setStatus] = useState<any>(true);
+    const [email, setEmail] = useState<any>(null);
     const { query } = useRouter();
-    const [emailVerify , setEmailVerify] = useState('')
+    const [emailVerify , setEmailVerify] = useState<any>('')
 
     useEffect(() => {
         if (query.userMail && query.activationLink && query.orgId && query.invitation) {
@@ -73,7 +72,7 @@ export function index({ startLoading, stopLoading }) {
                 });
         }
     }, [query]);
-    const [showIcon, setShowIcon] = useState(false);
+    const [showIcon, setShowIcon] = useState<any>(false);
     const initialState = {
         isValid: false,
         values: { userMail: null, password: null, orgId: null },
@@ -87,7 +86,7 @@ export function index({ startLoading, stopLoading }) {
 
         confirmPassword: confirmPasswordSchema,
     };
-    const [formState, setFormState] = useState({ ...initialState });
+    const [formState, setFormState] = useState<any>({ ...initialState });
     useEffect(() => {
         const errors = validate(formState.values, schema);
         setFormState(prevFormState => ({
@@ -115,7 +114,7 @@ export function index({ startLoading, stopLoading }) {
         }));
     };
     const hasError = field => !!(formState.touched[field] && formState.errors[field]);
-    const [visibility, setVisibility] = useState({
+    const [visibility, setVisibility] = useState<any>({
         password: false,
         confirmPassword: false,
     });
@@ -283,4 +282,4 @@ export function index({ startLoading, stopLoading }) {
         </>
     );
 }
-export default index;
+export default Index;

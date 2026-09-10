@@ -3,7 +3,7 @@ import { BiCalendar, BiInfoCircle, BiSearch } from "react-icons/bi";
 import { MdEmail, MdMessage } from "react-icons/md";
 import Modal from "react-modal";
 
-const AutoEmailReportModal = ({modalIsOpen, closeModal}) => {
+const AutoEmailReportModal = ({ modalIsOpen, closeModal }) => {
   
 
   return (

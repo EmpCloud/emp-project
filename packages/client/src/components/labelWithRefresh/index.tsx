@@ -1,7 +1,7 @@
 import React from 'react';
 import { FiRefreshCcw } from 'react-icons/fi';
 
-const index = ({ label, onClick }) => {
+const index = ({ label, onClick }: Record<string, any>) => {
     return (
         <div className='flex justify-between flex-row'>
             <label className='text-sm py-2 text-darkTextColor' htmlFor=''>

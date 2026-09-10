@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
 import { ToolTip } from '@COMPONENTS/ToolTip';
 import { priorityList } from '@HELPER/exportData';
@@ -10,11 +9,11 @@ import { data } from '../graph/PolarAreaCharts';
 import { USER_AVTAR_URL } from '@HELPER/avtar';
 import { getAllUsers } from '@WORKFORCE_MODULES/members/api/get';
 import { getAllProject } from '@WORKFORCE_MODULES/projects/api/get';
-const project_members_grid = ({ clickConfig, handleRemoveGrid, data, key, cardStyle,selectDashboardType }) => {
+const ProjectMembersGrid = ({ clickConfig, handleRemoveGrid, data, key, cardStyle,selectDashboardType }: Record<string, any>) => {
 
-    const [membersDetail, setMemberDetails] = useState(null);
-    const [selectedOption, setSelectedOption] = useState('');
-    const [projectList, setProjectList] = useState(null);
+    const [membersDetail, setMemberDetails] = useState<any>(null);
+    const [selectedOption, setSelectedOption] = useState<any>('');
+    const [projectList, setProjectList] = useState<any>(null);
     useEffect(() => {
         getAllProject(`?limit=${process.env.TOTAL_USERS}`).then(response => {
             if (response.data?.body.status === 'success') {
@@ -133,4 +132,4 @@ const project_members_grid = ({ clickConfig, handleRemoveGrid, data, key, cardSt
     );
 };
 
-export default project_members_grid;
+export default ProjectMembersGrid;

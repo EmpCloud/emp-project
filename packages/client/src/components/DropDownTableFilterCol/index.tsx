@@ -4,7 +4,7 @@ import CheckBox from "../CheckBox";
 function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
 }
-const index = ({ data, defaultValue, onClick, icon }) => {
+const index = ({ data, defaultValue, onClick, icon }: Record<string, any>) => {
   return (
     <>
       <Menu as="div" className="relative inline-block text-left">
@@ -26,8 +26,7 @@ const index = ({ data, defaultValue, onClick, icon }) => {
               {data &&
                 data.map(function ({ key, name }) {
                   return (
-                    <Menu.Item key={key} onClick={()=>{
-                    }}>
+                    <Menu.Item key={key}>
                       {({ active }) => (
                         <a
                           onClick={(event) => onClick(event, key)}

@@ -13,8 +13,8 @@ const FloatingDateTextfield = ({
   dateRange,
   setDateRange,
   errorMsg,
-}) => {
-  const [showModal, setShowModal] = useState(false);
+}: Record<string, any>) => {
+  const [showModal, setShowModal] = useState<any>(false);
   useEffect(() => {
     dateRange && setShowModal(false);
   }, [dateRange]);

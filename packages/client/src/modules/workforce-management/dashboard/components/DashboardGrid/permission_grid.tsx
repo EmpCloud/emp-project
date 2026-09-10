@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import DeleteConformation from '@COMPONENTS/DeleteConformation';
 import DropDown from '@COMPONENTS/DropDown';
 import EditTableCol from '@COMPONENTS/EditTableCol';
@@ -20,15 +19,15 @@ import { HiOutlineClipboardCheck } from 'react-icons/hi';
 import { ImCross } from 'react-icons/im';
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from 'react-icons/md';
 
-const permission_grid = ({ clickConfig, handleRemoveGrid, data, key }) => {
-    const [permissionsDetails, setPermissionsDetails] = useState(null);
-    const [permissionsCount, setPermissionsCount] = useState(0);
-    const [sortTable, setSortTable] = useState({
+const PermissionGrid = ({ clickConfig, handleRemoveGrid, data, key }: Record<string, any>) => {
+    const [permissionsDetails, setPermissionsDetails] = useState<any>(null);
+    const [permissionsCount, setPermissionsCount] = useState<any>(0);
+    const [sortTable, setSortTable] = useState<any>({
         skip: 5,
         limit: 5,
         pageNo: 1,
     });
-    const [groupTableList, setGroupTableList] = useState([
+    const [groupTableList, setGroupTableList] = useState<any>([
         { name: 'Group Name', value: 'groupName ' },
         { name: 'Is Default', value: 'isDefault'},
         { name: 'Created At', value: 'createdAt'},
@@ -210,4 +209,4 @@ const permission_grid = ({ clickConfig, handleRemoveGrid, data, key }) => {
     );
 };
 
-export default permission_grid;
+export default PermissionGrid;

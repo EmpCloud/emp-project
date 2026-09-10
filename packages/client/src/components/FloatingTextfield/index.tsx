@@ -18,7 +18,7 @@ const FloatingTextfield = ({
   titleStyle,
   placeholder,
   errorStyles
-}) => {
+}: Record<string, any>) => {
   return (
     <>
       <div
@@ -31,7 +31,6 @@ const FloatingTextfield = ({
         <input
           disabled={disabled}
           defaultValue={defaultValue}
-          formate={formate}
           min={min}
           type={type}
           name={name}

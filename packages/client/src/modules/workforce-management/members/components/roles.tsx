@@ -26,29 +26,29 @@ import Cookies from 'js-cookie';
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from 'react-icons/md';
 import MemberModal from '@COMPONENTS/MemberModal';
 import NoSsr from '@COMPONENTS/NoSsr';
-import { Tooltip } from '@material-tailwind/react';
+import { Tooltip } from '@COMPONENTS/MaterialTailwind';
 import { handleUserClick } from '@HELPER/function';
 
 function AllRoles() {
-    const [roleDetails, setRoleDetails] = useState(null);
-    const [deleteTaskId, setDeleteTaskId] = useState(null);
-    const [deleteMessage, setDeleteMessage] = useState(null);
-    const [openDeleteModel, setOpenDeleteModel] = useState(false);
-    const [showModal, setShowModal] = useState(false);
-    const [showEditModal, setEditShowModal] = useState(false);
-    const [role, setRole] = useState(null);
-    const [roleId, setRoleId] = useState(null);
-    const [rolesTableList, setRolesTableList] = useState([]);
-    const [addRemoveUserModel, setAddRemoveUserModel] = useState(false);
-    const [openDeleteAllModel, setOpenDeleteAllModel] = useState(false);
-    const [permission, setPermission] = useState(null);
-    const [roleCount, setRoleCount] = useState(0);
-    const [searchKeyword,setSearchKeyword] = useState('')
-    const [types, setType] = useState(null)
-    const [filterData, setFilterData] = useState(null);
+    const [roleDetails, setRoleDetails] = useState<any>(null);
+    const [deleteTaskId, setDeleteTaskId] = useState<any>(null);
+    const [deleteMessage, setDeleteMessage] = useState<any>(null);
+    const [openDeleteModel, setOpenDeleteModel] = useState<any>(false);
+    const [showModal, setShowModal] = useState<any>(false);
+    const [showEditModal, setEditShowModal] = useState<any>(false);
+    const [role, setRole] = useState<any>(null);
+    const [roleId, setRoleId] = useState<any>(null);
+    const [rolesTableList, setRolesTableList] = useState<any>([]);
+    const [addRemoveUserModel, setAddRemoveUserModel] = useState<any>(false);
+    const [openDeleteAllModel, setOpenDeleteAllModel] = useState<any>(false);
+    const [permission, setPermission] = useState<any>(null);
+    const [roleCount, setRoleCount] = useState<any>(0);
+    const [searchKeyword,setSearchKeyword] = useState<any>('')
+    const [types, setType] = useState<any>(null)
+    const [filterData, setFilterData] = useState<any>(null);
 
 
-    const [sortTable, setSortTable] = useState({
+    const [sortTable, setSortTable] = useState<any>({
         skip: 10,
         limit: 10,
         pageNo: 1,
@@ -101,7 +101,7 @@ function AllRoles() {
     const handleCloseDeleteModel = () => {
         setOpenDeleteModel(!openDeleteModel);
     };
-    const [userObject, setUserObject] = useState([]);
+    const [userObject, setUserObject] = useState<any>([]);
     const handleGetAllUser = (condition = '') => {
         getAllUsers(condition).then(response => {
             if (response.data.body.status === 'success') {
@@ -155,7 +155,7 @@ function AllRoles() {
     };
 
     const handleAssignRole = (e, id, selectedData) => {
-        updateMember(selectedData._id, e.value).then(response => {
+        (updateMember as any)(selectedData._id, e.value).then(response => {
             if (response.data.body.status === 'success') {
                 handleGetAllRoles('limit=' + sortTable.limit);
                 toast({
@@ -175,7 +175,7 @@ function AllRoles() {
         roleFilterApi(ApiData,filterData)
             .then(response => {
                 if (response.data.body.status === 'success') {
-                    function removeDuplicatesByRole(dataArray) {
+                    const removeDuplicatesByRole = (dataArray) => {
                     const uniqueRoles = {}; 
                     const uniqueDataArray = [];
 
@@ -185,7 +185,7 @@ function AllRoles() {
                         uniqueRoles[role] = true; 
                         uniqueDataArray.push(item);
                         }
-                    }
+                    };
 
                     setRoleDetails(uniqueDataArray);
                 }
@@ -243,8 +243,8 @@ function AllRoles() {
                                     type: 'success',
                                     message: response ? response?.data?.body?.message : 'Something went wrong, Try again !',
                                 });
-                                setSortTable({skip:10, limit:10, pageNo: 1})
-                                handleGetAllRoles();
+                                setSortTable({skip:10, limit:10, pageNo: 1});
+                                (handleGetAllRoles as any)();
                             } else {
                                 toast({
                                     type: 'error',
@@ -537,7 +537,7 @@ function AllRoles() {
                                                                 {data.AssignedUserRole?.length <= 1 ? (
                                                                     data.AssignedUserRole.map(function (d1) {
                                                                         return (
-                                                                            <ToolTip 
+                                                                            <ToolTip key={d1._id}
                                                                             className='relative w-[30px] h-[30px] shadow-md rounded-full'
                                                                             message={d1.firstName + ' ' + d1.lastName}
                                                                             userId={d1._id} // Pass d1._id as a prop named d1Id

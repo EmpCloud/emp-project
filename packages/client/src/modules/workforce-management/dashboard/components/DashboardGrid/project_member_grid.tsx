@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
 import { getAllProject } from '@WORKFORCE_MODULES/projects/api/get';
 import dynamic from 'next/dynamic';
@@ -7,16 +6,16 @@ import { ImCross } from 'react-icons/im';
 
 const ChartComponent = dynamic(() => import('../graph/projectMemberChart'), { ssr: false });
 
-const project_member_grid = ({ clickConfig, handleRemoveGrid, data, key }) => {
-    const [projectDetails, setProjectDetails] = useState({
+const ProjectMemberGrid = ({ clickConfig, handleRemoveGrid, data, key }: Record<string, any>) => {
+    const [projectDetails, setProjectDetails] = useState<any>({
         short: null,
         name: null,
         y: null,
         x: null,
         value: null,
     });
-    const [projectList, setProjectList] = useState(null);
-    const [selectedOption, setSelectedOption] = useState('');
+    const [projectList, setProjectList] = useState<any>(null);
+    const [selectedOption, setSelectedOption] = useState<any>('');
 
     useEffect(() => {
         getAllProject().then(response => {
@@ -98,4 +97,4 @@ const project_member_grid = ({ clickConfig, handleRemoveGrid, data, key }) => {
     );
 };
 
-export default project_member_grid;
+export default ProjectMemberGrid;

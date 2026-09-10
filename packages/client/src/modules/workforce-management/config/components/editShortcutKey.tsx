@@ -5,16 +5,16 @@ import _ from 'lodash';
 import { updateShortcuts } from "../api/put";
 import toast from "../../../../components/Toster/index";
 import { getAllShortcutKeys } from "../api/get";
-const editShortcutKey = ({
+const EditShortcutKey = ({
   type,
   data,
   stopLoading,
   startLoading,
   shortcutType,
   handleGetAllShortcutkeys,
-}) => {
-  const [showModal, setShowModal] = useState(false);
-  const [keyBindingValue, setKeyBindingValue] = useState(data.keystroke);
+}: Record<string, any>) => {
+  const [showModal, setShowModal] = useState<any>(false);
+  const [keyBindingValue, setKeyBindingValue] = useState<any>(data.keystroke);
   const handleCloseModel = () => {
     setShowModal(false);
   };
@@ -182,4 +182,4 @@ const editShortcutKey = ({
     </>
   );
 };
-export default editShortcutKey;
+export default EditShortcutKey;

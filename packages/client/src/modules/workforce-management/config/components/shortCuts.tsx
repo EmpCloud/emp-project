@@ -3,9 +3,9 @@ import ActivityStyle from '../../../../../styles/Activity.module.css';
 import SearchInput from '../../../../components/SearchInput';
 import { getAllShortcutKeys } from '../api/get';
 import EditShortcutKey from './editShortcutKey';
-function index({ startLoading, stopLoading, color }) {
-    const [shortCutType, setShortCutType] = useState('global');
-    const [shortcutKeys, setShortcutKeys] = useState();
+function Index({ startLoading, stopLoading, color }: Record<string, any>) {
+    const [shortCutType, setShortCutType] = useState<any>('global');
+    const [shortcutKeys, setShortcutKeys] = useState<any>();
     const handleGetAllShortcutkeys = () => {
         getAllShortcutKeys().then(response => {
             if (response.data.body.status === 'success') {
@@ -104,7 +104,7 @@ function index({ startLoading, stopLoading, color }) {
                                                                         .filter(item => item.shortCutType === shortCutType)
                                                                         .map(function (data, key) {
                                                                             return (
-                                                                                <tr className='bg-white border-b'>
+                                                                                <tr key={data._id ?? data.feature} className='bg-white border-b'>
                                                                                     <td className='px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900'>
                                                                                         <span>{data.feature}</span>
                                                                                     </td>
@@ -140,4 +140,4 @@ function index({ startLoading, stopLoading, color }) {
         </>
     );
 }
-export default index;
+export default Index;

@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import DropDown from '@COMPONENTS/DropDown';
 import SearchInput from '@COMPONENTS/SearchInput';
 import TinnySpinner from '@COMPONENTS/TinnySpinner';
@@ -15,20 +14,20 @@ import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from 'react-icons/md';
 import toast from '../../../../../../components/Toster/index';
 import { getAllStatus, getAllUsers } from '../../api/get';
 import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
-import { Tooltip } from '@material-tailwind/react';
+import { Tooltip } from '@COMPONENTS/MaterialTailwind';
 
-const subtask_grid_XL = ({ clickConfig, subtaskCount, projectList, Id }) => {
-    const [subtaskDetails, setSubtaskDetails] = useState(null);
-    const [users, setUsers] = useState([]);
-    const [memberId,setMemberId] = useState(null)
-    const [memberName,setMemberName] = useState(null)
-    const [statusDetails, setStatusDetails] = useState([]);
-    const [apiData,setApiData]= useState(null);
-    const [subTaskCount, setSubTaskCount] = useState(null)
-    const [status,setStatus] = useState(null);
-    const [tinyLoader,setTinyLoader] = useState(false);
+const SubtaskGridXL = ({ clickConfig, subtaskCount, projectList, Id, handleRemoveGrid, data, key }: Record<string, any>) => {
+    const [subtaskDetails, setSubtaskDetails] = useState<any>(null);
+    const [users, setUsers] = useState<any>([]);
+    const [memberId,setMemberId] = useState<any>(null)
+    const [memberName,setMemberName] = useState<any>(null)
+    const [statusDetails, setStatusDetails] = useState<any>([]);
+    const [apiData,setApiData]= useState<any>(null);
+    const [subTaskCount, setSubTaskCount] = useState<any>(null)
+    const [status,setStatus] = useState<any>(null);
+    const [tinyLoader,setTinyLoader] = useState<any>(false);
 
-    const [sortTable, setSortTable] = useState({
+    const [sortTable, setSortTable] = useState<any>({
         skip: 5,
         limit: 5,
         pageNo: 1,
@@ -461,4 +460,4 @@ const subtask_grid_XL = ({ clickConfig, subtaskCount, projectList, Id }) => {
     );
 };
 
-export default subtask_grid_XL;
+export default SubtaskGridXL;

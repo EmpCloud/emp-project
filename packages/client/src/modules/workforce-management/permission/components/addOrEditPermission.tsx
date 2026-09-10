@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import FloatingTextfield from '@COMPONENTS/FloatingTextfield';
 import { displayErrorMessage, openUpgradePlan } from '@HELPER/function';
 import { permissionSchema } from '@HELPER/schema';
@@ -14,9 +13,9 @@ import { transformForDisplay ,transformForUpdate} from '@HELPER/permissions';
 
 
 
-const userDetails = ({ data, type, handleGetAllPermission }) => {
-    const [open, setOpen] = useState(false);
-    const [permission, setPermission] = useState(
+const UserDetails = ({ data, type, handleGetAllPermission }: Record<string, any>) => {
+    const [open, setOpen] = useState<any>(false);
+    const [permission, setPermission] = useState<any>(
         data.permissionConfig
             ? data.permissionConfig
             : {
@@ -91,13 +90,13 @@ const userDetails = ({ data, type, handleGetAllPermission }) => {
                 temp['create'] = false;
                 temp['edit'] = false;
                 temp['delete'] = false;
-                checkbox.indeterminate = false;
+                (checkbox as any).indeterminate = false;
             } else {
                 temp['view'] = true;
                 temp['create'] = true;
                 temp['edit'] = true;
                 temp['delete'] = true;
-                checkbox.indeterminate = true;
+                (checkbox as any).indeterminate = true;
             }
         }else if(k === "Organization Activity" ){
             if (event.target.checked === false) {
@@ -105,13 +104,13 @@ const userDetails = ({ data, type, handleGetAllPermission }) => {
                 temp['create'] = false;
                 temp['edit'] = false;
                 temp['delete'] = false;
-                checkbox.indeterminate = false;
+                (checkbox as any).indeterminate = false;
             } else {
                 temp['view'] = true;
                 temp['create'] = false;
                 temp['edit'] = false;
                 temp['delete'] = false;
-                checkbox.indeterminate = true;
+                (checkbox as any).indeterminate = true;
             }
         }
         else{
@@ -120,13 +119,13 @@ const userDetails = ({ data, type, handleGetAllPermission }) => {
                 temp['create'] = false;
                 temp['edit'] = false;
                 temp['delete'] = false;
-                checkbox.indeterminate = false;
+                (checkbox as any).indeterminate = false;
             } else {
                 temp['view'] = true;
                 temp['create'] = true;
                 temp['edit'] = true;
                 temp['delete'] = true;
-                checkbox.indeterminate = true;
+                (checkbox as any).indeterminate = true;
             }
         }
         const updatedPermission = { ...permission, [k]: temp };
@@ -166,16 +165,16 @@ const userDetails = ({ data, type, handleGetAllPermission }) => {
                     temp['edit'] = false;
                     temp['delete'] = false;
                     setPermission({ ...permission, ...{ [t[0]]: temp } });
-                    checkbox.indeterminate = false;
-                    checkboxAllpermission.indeterminate = false;
+                    (checkbox as any).indeterminate = false;
+                    (checkboxAllpermission as any).indeterminate = false;
                 } else {
                     temp['view'] = true;
                     temp['create'] = true;
                     temp['edit'] = true;
                     temp['delete'] = true;
                     setPermission({ ...permission, ...{ [t[0]]: temp } });
-                    checkbox.indeterminate = true;
-                    checkboxAllpermission.indeterminate = true;
+                    (checkbox as any).indeterminate = true;
+                    (checkboxAllpermission as any).indeterminate = true;
                 }
             }else  if(t[0] === "Organization Activity"){
                 if (event.target.checked === false) {
@@ -184,16 +183,16 @@ const userDetails = ({ data, type, handleGetAllPermission }) => {
                     temp['edit'] = false;
                     temp['delete'] = false;
                     setPermission({ ...permission, ...{ [t[0]]: temp } });
-                    checkbox.indeterminate = false;
-                    checkboxAllpermission.indeterminate = false;
+                    (checkbox as any).indeterminate = false;
+                    (checkboxAllpermission as any).indeterminate = false;
                 } else {
                     temp['view'] = true;
                     temp['create'] = false;
                     temp['edit'] = false;
                     temp['delete'] = false;
                     setPermission({ ...permission, ...{ [t[0]]: temp } });
-                    checkbox.indeterminate = true;
-                    checkboxAllpermission.indeterminate = true;
+                    (checkbox as any).indeterminate = true;
+                    (checkboxAllpermission as any).indeterminate = true;
                 }
             }
             else{
@@ -203,16 +202,16 @@ const userDetails = ({ data, type, handleGetAllPermission }) => {
                     temp['edit'] = false;
                     temp['delete'] = false;
                     setPermission({ ...permission, ...{ [t[0]]: temp } });
-                    checkbox.indeterminate = false;
-                    checkboxAllpermission.indeterminate = false;
+                    (checkbox as any).indeterminate = false;
+                    (checkboxAllpermission as any).indeterminate = false;
                 } else {
                     temp['view'] = true;
                     temp['create'] = true;
                     temp['edit'] = true;
                     temp['delete'] = true;
                     setPermission({ ...permission, ...{ [t[0]]: temp } });
-                    checkbox.indeterminate = true;
-                    checkboxAllpermission.indeterminate = true;
+                    (checkbox as any).indeterminate = true;
+                    (checkboxAllpermission as any).indeterminate = true;
                 }
             }
         });
@@ -225,7 +224,7 @@ const userDetails = ({ data, type, handleGetAllPermission }) => {
         touched: {},
         errors: {},
     };
-    const [formState, setFormState] = useState({ ...initialState });
+    const [formState, setFormState] = useState<any>({ ...initialState });
     const hasError = field => !!(formState.touched[field] && formState.errors[field]);
     const handleChange = event => {
         
@@ -421,7 +420,7 @@ const userDetails = ({ data, type, handleGetAllPermission }) => {
                                                                             before:absolute before:top-[100%] before:left-1/2 before:transform 
                                                                             before:-translate-x-1/2 before:border-4 before:border-t-gray-100 
                                                                             before:border-transparent before:dark:border-t-gray-700">
-                                                                            You can't perform Create, Edit or Delete
+                                                                            You can&apos;t perform Create, Edit or Delete
                                                                         </div>
                                                                     </div>
                                                                     )}
@@ -459,7 +458,7 @@ const userDetails = ({ data, type, handleGetAllPermission }) => {
                                                                                 onChange={event => {
                                                                                     handleSetValue(event, t[0], 'view');
                                                                                 }}
-                                                                                checked={t[1]?.view}
+                                                                                checked={(t[1] as any)?.view}
                                                                                 type='checkbox'
                                                                                 className='w-4 h-4 text-blue-600 bg-gray-100  rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500'
                                                                             />
@@ -475,7 +474,7 @@ const userDetails = ({ data, type, handleGetAllPermission }) => {
                                                                                 onChange={event => {
                                                                                     handleSetValue(event, t[0], 'create');
                                                                                 }}
-                                                                                checked={t[1]?.create}
+                                                                                checked={(t[1] as any)?.create}
                                                                                 disabled={t[0] === "Organization Activity"}
                                                                                 type='checkbox'
                                                                                 value=''
@@ -490,7 +489,7 @@ const userDetails = ({ data, type, handleGetAllPermission }) => {
                                                                         <div className='flex items-center pl-3'>
                                                                             <input
                                                                                 id='edit'
-                                                                                checked={t[1]?.edit}
+                                                                                checked={(t[1] as any)?.edit}
                                                                                 onChange={event => {
                                                                                     handleSetValue(event, t[0], 'edit');
                                                                                 }}
@@ -508,7 +507,7 @@ const userDetails = ({ data, type, handleGetAllPermission }) => {
                                                                         <div className='flex items-center pl-3'>
                                                                             <input
                                                                                 id='delete'
-                                                                                checked={t[1]?.delete}
+                                                                                checked={(t[1] as any)?.delete}
                                                                                 onChange={event => {
                                                                                     handleSetValue(event, t[0], 'delete');
                                                                                 }}
@@ -546,4 +545,4 @@ const userDetails = ({ data, type, handleGetAllPermission }) => {
         </>
     );
 };
-export default userDetails;
+export default UserDetails;

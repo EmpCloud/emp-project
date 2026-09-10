@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import DropDownWithTick from '@COMPONENTS/DropDownWithTick';
 import NewToolTip from '@COMPONENTS/NewToolTip';
 import TinnySpinner from '@COMPONENTS/TinnySpinner';
@@ -12,8 +11,8 @@ import { AiOutlineFileText } from 'react-icons/ai';
 import { ImCross } from 'react-icons/im';
 import { TfiAlarmClock } from 'react-icons/tfi';
 
-const task_recent = ({ clickConfig, handleRemoveGrid, data, key }) => {
-    const [recentTask, setRecentTask] = useState(null);
+const TaskRecent = ({ clickConfig, handleRemoveGrid, data, key }: Record<string, any>) => {
+    const [recentTask, setRecentTask] = useState<any>(null);
 
     const handleGetAllTask = (condition = `?sort=desc&order=createdAt&limit=${process.env.TOTAL_USERS}`) => {
         getAllTask(condition).then(response => {
@@ -125,4 +124,4 @@ const task_recent = ({ clickConfig, handleRemoveGrid, data, key }) => {
     );
 };
 
-export default task_recent;
+export default TaskRecent;

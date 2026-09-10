@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { FcRotateToPortrait } from 'react-icons/fc';
- const UnblockConfirmation = ({open,close,message,onClick}) => {
+ const UnblockConfirmation = ({open,close,message,onClick}: Record<string, any>) => {
   return (
     <>
     {

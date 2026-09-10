@@ -1,8 +1,8 @@
-import { handleGoogleCallBack ,handleFacebookCallBack,handleTwitterCallBack } from '@HELPER/socialhealper';
+import { handleGoogleCallBack ,handleFacebookCallBack,handleTwitterCallBack } from '@HELPER/socialhelper';
 import React from 'react'
 import { useRouter} from 'next/router';
 import { useEffect, useState } from 'react';
-function index() {
+function Index() {
   const router = useRouter();
   const { code } = router.query;
   useEffect(() => {
@@ -18,4 +18,4 @@ function index() {
   )
 }
 
-export default index
+export default Index

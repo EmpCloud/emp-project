@@ -1,5 +1,4 @@
 import { AiOutlineCloudUpload } from "react-icons/ai"; 
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState ,useMemo} from 'react'
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight, MdOutlineKeyboardArrowRight } from "react-icons/md";
 import { HiArrowNarrowLeft } from "react-icons/hi";
@@ -32,7 +31,7 @@ import { BiEditAlt } from 'react-icons/bi';
 import { capitalizeString, displayErrorMessage, handleUserClick } from '../../../../helper/function';
 import DeleteConformation from '../../../../components/DeleteConformation';
 import { getAllStatus } from '../../config/api/get';
-import InputEmoji from 'react-input-emoji'
+import InputEmoji from '@COMPONENTS/InputEmoji'
 import { commentSchema } from '@HELPER/schema';
 import ToolTip from '../../../../components/ToolTip';
 import { USER_AVTAR_URL } from '../../../../helper/avtar';
@@ -53,23 +52,23 @@ import MemberModal from '@COMPONENTS/MemberModal';
 import dynamic from 'next/dynamic';
 import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
 
-export const index = ({ stopLoading, startLoading, id }) => {
+export const Index = ({ stopLoading, startLoading, id }: Record<string, any>) => {
   const router = useRouter();
-  const [taskDetail, setTaskDetail] = useState(null);
-  const [showModal, setShowModal] = useState(false);
-  const [isOpen, setIsOpen] = useState(false)
-  const [permission, setPermission] = useState(null);
-  const [taskTableList, setTaskTableList] = useState(null);
-  const [selectedImage, setSelectedImage] = useState(false);
-  const [showAttachement, setshowAttachement] = useState(null);
-  const [showActivity, setshowActivity] = useState(true);
-  const [showComments, setshowComments] = useState(true);
-  const [commentsFilter, setcommentsFilter] = useState(false)
-  const [hideAttachement, sethideAttachement] = useState(false)
+  const [taskDetail, setTaskDetail] = useState<any>(null);
+  const [showModal, setShowModal] = useState<any>(false);
+  const [isOpen, setIsOpen] = useState<any>(false)
+  const [permission, setPermission] = useState<any>(null);
+  const [taskTableList, setTaskTableList] = useState<any>(null);
+  const [selectedImage, setSelectedImage] = useState<any>(false);
+  const [showAttachement, setshowAttachement] = useState<any>(null);
+  const [showActivity, setshowActivity] = useState<any>(true);
+  const [showComments, setshowComments] = useState<any>(true);
+  const [commentsFilter, setcommentsFilter] = useState<any>(false)
+  const [hideAttachement, sethideAttachement] = useState<any>(false)
   useEffect(() => {
     document.body.classList.toggle('modal-open', showModal);
   }, [showModal]);
-  const [userName, setuserName] = useState([])
+  const [userName, setuserName] = useState<any>([])
   const handleGetTaskById = (condition = " ") => {
     getTaskById(condition).then((response) => {
       if (response.data.body.status === 'success') {
@@ -90,7 +89,7 @@ export const index = ({ stopLoading, startLoading, id }) => {
   }, [id]);
   
 
-  const [showModal2, setShowModal2] = useState(false);
+  const [showModal2, setShowModal2] = useState<any>(false);
   useEffect(() => {
     document.body.classList.toggle('modal-open', showModal2);
   }, [showModal2]);
@@ -124,7 +123,7 @@ export const index = ({ stopLoading, startLoading, id }) => {
       projectSponsor: null,
     },
   };
-  const [formState, setFormState] = useState({ ...initialState });
+  const [formState, setFormState] = useState<any>({ ...initialState });
   useEffect(() => {
   }, [formState.values, formState.isValid]);
   useEffect(() => {
@@ -149,10 +148,10 @@ export const index = ({ stopLoading, startLoading, id }) => {
   const hasError = (field) =>
     !!(formState.touched[field] && formState.errors[field]);
   // STATE FOR OPEN AND CLOSE SUBTASK CONTENT
-  const [subtask, setSubtask] = useState(false);
+  const [subtask, setSubtask] = useState<any>(false);
   const toggle = () => { setSubtask(!subtask) }
-  const [extrasubtask, extrasetSubtask] = useState(false);
-  const [users, setUsers] = useState([]);
+  const [extrasubtask, extrasetSubtask] = useState<any>(false);
+  const [users, setUsers] = useState<any>([]);
   const togglesub = () => {
     extrasetSubtask(!extrasubtask)
   }
@@ -167,7 +166,7 @@ export const index = ({ stopLoading, startLoading, id }) => {
     { name: 'Mac' },
     { name: 'Dabshis' }
   ]
-  const [labelDetails, setlabelDetails] = useState([]);
+  const [labelDetails, setlabelDetails] = useState<any>([]);
   const handleLables = () => {
     getTaskLables().then((response) => {
       if (response.data.body.status == 'success') {
@@ -229,7 +228,7 @@ export const index = ({ stopLoading, startLoading, id }) => {
         });
       });
   }
-  const [showIcon, setShowIcon] = useState(false);
+  const [showIcon, setShowIcon] = useState<any>(false);
   useEffect(() => {
     // document.querySelector("body").classList.add("bodyBg");
   }, [showIcon]);
@@ -237,12 +236,12 @@ export const index = ({ stopLoading, startLoading, id }) => {
     return classes.filter(Boolean).join(' ')
   }
   // Sidebar expand/colla
-  const [openSideBar, setOpenSideBar] = useState(true)
+  const [openSideBar, setOpenSideBar] = useState<any>(true)
   useEffect(() => {
     document.body.classList.toggle('open-sidebar', openSideBar);
   }, [openSideBar]);
-  const [searchLabel, setSearchLabel] = useState(false)
-  const [createLabel, setCreateLabel] = useState(false)
+  const [searchLabel, setSearchLabel] = useState<any>(false)
+  const [createLabel, setCreateLabel] = useState<any>(false)
   const handleOpenCreateLabel = (e) => {
     e.preventDefault();
     setSearchLabel(false);
@@ -254,9 +253,9 @@ export const index = ({ stopLoading, startLoading, id }) => {
     setCreateLabel(false)
   }
   const colors = ['#F6CE3D', '#52D15F', '#EA663D', '#52A4D1', '#915BC7', '#6D72DF', '#963374', '#EE70C3', '#4E4E4E']
-  const [membersCount, setMembersCount] = useState(false)
-  const [addMembers, setAddMembers] = useState(false)
-  const [profileData, setprofileData] = useState([]);
+  const [membersCount, setMembersCount] = useState<any>(false)
+  const [addMembers, setAddMembers] = useState<any>(false)
+  const [profileData, setprofileData] = useState<any>([]);
   const handleOpenMemberCount = (e) => {
     e.preventDefault();
     setMembersCount(false);
@@ -266,9 +265,9 @@ export const index = ({ stopLoading, startLoading, id }) => {
     setMembersCount(false);
     setAddMembers(false)
   }
-  const [userObject, setUserObject] = useState([]);
+  const [userObject, setUserObject] = useState<any>([]);
 
-  const [statusDetails, setStatusDetails] = useState([]);
+  const [statusDetails, setStatusDetails] = useState<any>([]);
   const handleGetAllStatus = () => {
     getAllStatus().then(response => {
       if (response.data.body.status === 'success') {
@@ -280,16 +279,16 @@ export const index = ({ stopLoading, startLoading, id }) => {
     handleGetAllStatus()
     handleGetAllRoles()
   }, [])
-  const [sortTable, setSortTable] = useState({
+  const [sortTable, setSortTable] = useState<any>({
     skip: 10,
     limit: 10,
     pageNo: 1,
   });
-  const [activityData, setActivityData] = useState([]);
-  const [activityCount, setActivityCount] = useState(0);
-  const [searchKeyword,setKeyword] = useState('');
-  const [type, setType] = useState(null);
-  const [filterData, setFilterData] = useState({});
+  const [activityData, setActivityData] = useState<any>([]);
+  const [activityCount, setActivityCount] = useState<any>(0);
+  const [searchKeyword,setKeyword] = useState<any>('');
+  const [type, setType] = useState<any>(null);
+  const [filterData, setFilterData] = useState<any>({});
 
 
   useEffect(() => {
@@ -378,7 +377,7 @@ const handleFiterData = (data) =>{
       });
   }
 
-  const [sortTables, setSortTables] = useState({
+  const [sortTables, setSortTables] = useState<any>({
     skip: 10,
     limit: 10,
     pageNo: 1,
@@ -399,12 +398,12 @@ const handleFiterData = (data) =>{
     comment: commentSchema,
     reply:commentSchema
   }
-  const [commentData, setcommentData] = useState({ ...initialValues })
-  const [fetchComments, setfetchComments] = useState([])
+  const [commentData, setcommentData] = useState<any>({ ...initialValues })
+  const [fetchComments, setfetchComments] = useState<any>([])
   useEffect(() => {
     // document.querySelector('body').classList.add('bg-slate-50');
   });
-  const [searchSuggestions, setsearchSuggestions] = useState([])
+  const [searchSuggestions, setsearchSuggestions] = useState<any>([])
   const hasErrors = field => !!(commentData.touched[field] && commentData.errors[field]);
   const handleGetAllUser = (condition) => {
     getAllUsers(condition).then((response) => {
@@ -504,7 +503,7 @@ const handleFiterData = (data) =>{
         });
       });
   }
-  const [isReplying, setIsReplying] = useState(new Array(fetchComments?.length).fill(false));
+  const [isReplying, setIsReplying] = useState<any>(new Array(fetchComments?.length).fill(false));
   useEffect(() => {
     if(commentsFilter===false){
       handleGetallComments('?task_id=' + id + '&limit=' + sortTable.limit+'&orderBy=createdAt&sort=desc');
@@ -617,12 +616,12 @@ const handleFiterData = (data) =>{
         });
       });
   }
-  const [deleteMessage, setDeleteMessage] = useState('');
-  const [deleteTaskId, setDeleteTaskId] = useState('');
-  const [openDeleteModel, setOpenDeleteModel] = useState(false);
-  const [stageList, setStageList] = useState(null);
-  const [categoryList, setCategoryList] = useState(null);
-  const [replyDeleteComment,setDeleteReplyComment]=useState(false)
+  const [deleteMessage, setDeleteMessage] = useState<any>('');
+  const [deleteTaskId, setDeleteTaskId] = useState<any>('');
+  const [openDeleteModel, setOpenDeleteModel] = useState<any>(false);
+  const [stageList, setStageList] = useState<any>(null);
+  const [categoryList, setCategoryList] = useState<any>(null);
+  const [replyDeleteComment,setDeleteReplyComment]=useState<any>(false)
   const handleDeleteComment = () => {
     if(replyDeleteComment===false){
     deleteCommentApi(deleteTaskId).then(function (response) {
@@ -679,7 +678,7 @@ const handleFiterData = (data) =>{
     setcommentData({ ...initialValues });
     setIsOpen(false);
   }
-  const [assigned, setassigned] = useState([]);
+  const [assigned, setassigned] = useState<any>([]);
   const handleChangeMultiSelector = (data, name) => {
     let Ids = data.map(Id => {
       return { id: Id.id }
@@ -846,7 +845,7 @@ const handleFiterData = (data) =>{
       }
     });
   };
-  const [taskTypeDetails, setTaskTypeDetails] = useState(null);
+  const [taskTypeDetails, setTaskTypeDetails] = useState<any>(null);
   const handleGetAllTaskType = () => {
     getAllTaskType().then((response) => {
       if (response.data?.body.status === "success") {
@@ -873,7 +872,7 @@ const handleFiterData = (data) =>{
       }
     });
   };
-  const [taskDetails, settaskDetails] = useState([])
+  const [taskDetails, settaskDetails] = useState<any>([])
   const handleGetAllTask = (condition = "?limit=" + sortTable.limit) => {
     getAllTask(condition).then((response) => {
       if (response.data?.body.status === "success") {
@@ -882,8 +881,8 @@ const handleFiterData = (data) =>{
       }
     });
   };
-  const [projectList, setProjectList] = useState(null)
-  const [groupList, setGroupList] = useState(null)
+  const [projectList, setProjectList] = useState<any>(null)
+  const [groupList, setGroupList] = useState<any>(null)
   useEffect(() => {
     handleGetAllStatus();
     getAllProject().then((response) => {
@@ -931,8 +930,8 @@ const handleFiterData = (data) =>{
     }
     setTaskTableList(JSON.parse(Cookies.get("taskTableListCookies")));
   }, [router.query]);
-  const [tinySpinner, setTinySpinner] = useState(false);
-  const [uploadedData, setUploadedData] = useState(null);
+  const [tinySpinner, setTinySpinner] = useState<any>(false);
+  const [uploadedData, setUploadedData] = useState<any>(null);
  
   const handleFileUploadInPublic = event => {
     setTinySpinner(true);
@@ -1037,13 +1036,13 @@ const handleFiterData = (data) =>{
     });
   }
 
-  const [selectedOption, setSelectedOption] = useState('');
+  const [selectedOption, setSelectedOption] = useState<any>('');
   useEffect(()=>{
     if(taskDetail?.length>0){
       setSelectedOption(taskDetail[0].category)
     }
   },[taskDetail])
-  const [isEditing, setIsEditing] = useState(false);
+  const [isEditing, setIsEditing] = useState<any>(false);
   const handleEditClick = () => {
     setIsEditing(true);
   };
@@ -1124,7 +1123,7 @@ const displayValue = () => {
   const parsedHtml = parser.parseFromString(taskDetail[0].taskDetails, 'text/html');
   return parsedHtml.body.textContent || "";
 };
-const [description,setDescription]=useState('');
+const [description,setDescription]=useState<any>('');
 useEffect(()=>{
   if(taskDetail)
   setDescription(taskDetail[0].taskDetails)
@@ -1156,14 +1155,14 @@ const handlePaginationGroupActivity = (condition) => {
   
 }
 }
-const [showDynamicInput, setShowDynamicInput] = useState(false);
+const [showDynamicInput, setShowDynamicInput] = useState<any>(false);
 
   const handleTextAreaClick = () => {
     // Toggle the state to switch between TextArea and DynamicCustomInput
     setShowDynamicInput(!showDynamicInput);
   };
 
-  const [roleList, setRoleList] = useState(null);
+  const [roleList, setRoleList] = useState<any>(null);
 
 const handleGetAllRoles = () => {
   getAllRoles().then(response => {
@@ -1357,7 +1356,7 @@ const priorityList = [{name:'Low',value:'Low'},{name:'Medium',value:'Medium'},{n
                         {taskDetail[0].assignedTo.length <= 2 ? (
                                                                         taskDetail[0].assignedTo.slice(0, 3).map(function (d1) {
                                                                             return (
-                                                                                <NewToolTip className='relative w-[30px] h-[30px] shadow-md rounded-full' message={d1.firstName + ' ' + d1.lastName}  >
+                                                                                <NewToolTip key={d1._id ?? d1.id} className='relative w-[30px] h-[30px] shadow-md rounded-full' message={d1.firstName + ' ' + d1.lastName}  >
                                                                                       <img onClick={()=>handleUserClick(d1.isAdmin ,d1.id,d1.isSuspended)} style={{ cursor: 'pointer' }}
                                                                                         src={d1.profilePic}
                                                                                         className='bg-white absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full p-1 w-10 h-10 rounded-full'
@@ -1393,7 +1392,7 @@ const priorityList = [{name:'Low',value:'Low'},{name:'Medium',value:'Medium'},{n
                     </div>
                     <div className='flex items-center text-lightTextColor flex-row font-bold my-3'>Created by :
                       <div className="user-img-group">
-                        <NewToolTip className='ml-2 relative w-[30px] h-[30px] shadow-md rounded-full' message={taskDetail[0].taskCreator.firstName + ' ' + taskDetail[0].taskCreator.lastName} userId={taskDetail[0].taskCreator.id} >
+                        <NewToolTip key={taskDetail[0].taskCreator.id} className='ml-2 relative w-[30px] h-[30px] shadow-md rounded-full' message={taskDetail[0].taskCreator.firstName + ' ' + taskDetail[0].taskCreator.lastName} userId={taskDetail[0].taskCreator.id} >
                         <img onClick={()=>handleUserClick(taskDetail[0].taskCreator.isAdmin ,taskDetail[0].taskCreator.id,taskDetail[0].taskCreator.isSuspended)} style={{ cursor: 'pointer' }}
                         src={taskDetail[0].taskCreator.profilePic} className="user-img-sm w-8 h-8 cursor-pointer" alt="user" />
                         </NewToolTip>
@@ -1645,11 +1644,6 @@ const priorityList = [{name:'Low',value:'Low'},{name:'Medium',value:'Medium'},{n
                       </a>
                       <span className='u-block quiet attachment-thumbnail-details-title-options'>
                         <span>
-                          <a className='attachment-thumbnail-details-title-options-item dark-hover js-confirm-delete' href='#'>
-                            <span className='attachment-thumbnail-details-options-item-text' onClick={() => handleDeleteTaskAttachment(data)}>
-                              Delete
-                            </span>
-                          </a>
                         </span>
                       </span>
                     </p>
@@ -1678,21 +1672,21 @@ const priorityList = [{name:'Low',value:'Low'},{name:'Medium',value:'Medium'},{n
 
                         <div className='relative'>
                           {profileData.length > 0 ? profileData?.map((ele) => (
-                            <a>
+                            <a key={ele._id ?? ele.email}>
                               <span className="flex items-center border-b-2">
                                 <span className="member js-member">
                                   <img src={ele.profile ?? USER_AVTAR_URL + ele.firstName + ".svg"} className="member-avatar user-img-sm h=30 w=30 cursor-pointer flex" alt={ele.firstName + ' ' + ele.lastName} />
                                 </span>
-                                <div className="full-name" name={ele.firstName + ' ' + ele.lastName} aria-hidden="aria-hidden">{ele.firstName + ' ' + ele.lastName} <span className="username">({ele.email})</span></div>
+                                <div className="full-name" aria-hidden={true}>{ele.firstName + ' ' + ele.lastName} <span className="username">({ele.email})</span></div>
                               </span>
                             </a>
                           )) : taskDetail[0].assignedTo.map((ele) => (
-                            <a>
+                            <a key={ele._id ?? ele.email}>
                               <span className="flex items-center border-b-2">
                                 <span className="member js-member">
                                   <img src={ele.profilePic ?? USER_AVTAR_URL + ele.firstName + ".svg"} className="member-avatar user-img-sm h=30 w=30 cursor-pointer flex" alt={ele.firstName + ' ' + ele.lastName} />
                                 </span>
-                                <div className="full-name" name={ele.firstName + ' ' + ele.lastName} aria-hidden="aria-hidden">{ele.firstName + ' ' + ele.lastName} <span className="username">({ele.email})</span></div>
+                                <div className="full-name" aria-hidden={true}>{ele.firstName + ' ' + ele.lastName} <span className="username">({ele.email})</span></div>
                               </span>
                             </a>
                           ))
@@ -2378,7 +2372,7 @@ const priorityList = [{name:'Low',value:'Low'},{name:'Medium',value:'Medium'},{n
                           <h2 className="font-bold text-darkTextColor text-3xl mt-5">Delete tasks?</h2>
                           <p className="text-base sm:my-3 text-lightTextColor">You will not be able to recover it</p>
                           <div className="flex justify-center mt-12">
-                            <button type="cancel" className="nostyle-button mr-4" onClick={() => { setShowModal(false) }}>Cancel</button>
+                            <button type="button" className="nostyle-button mr-4" onClick={() => { setShowModal(false) }}>Cancel</button>
                             <button type="submit" className="delete-button px-10"
                               onClick={() => { 
                                 if(permission?.task?.delete === true || Cookies.get('isAdmin') === 'true'){
@@ -2405,4 +2399,4 @@ const priorityList = [{name:'Low',value:'Low'},{name:'Medium',value:'Medium'},{n
     )
   }
 }
-export default index;
+export default Index;

@@ -1,5 +1,4 @@
 /* eslint-disable react/jsx-no-undef */
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { getAllTask } from '@WORKFORCE_MODULES/task/api/get';
@@ -7,10 +6,10 @@ import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
 import { ImCross } from 'react-icons/im';
 
 const ChartComponent = dynamic(() => import('../graph/MembersChart'), { ssr: false });
-const task_member_grid = ({ clickConfig, handleRemoveGrid, data, key }) => {
-    const [memberDetails, setMemberDetails] = useState(null);
-    const [taskList, setTaskList] = useState(null);
-    const [selectedOption, setSelectedOption] = useState('');
+const TaskMemberGrid = ({ clickConfig, handleRemoveGrid, data, key }: Record<string, any>) => {
+    const [memberDetails, setMemberDetails] = useState<any>(null);
+    const [taskList, setTaskList] = useState<any>(null);
+    const [selectedOption, setSelectedOption] = useState<any>('');
 
     useEffect(() => {
         getAllTask().then(response => {
@@ -88,4 +87,4 @@ const task_member_grid = ({ clickConfig, handleRemoveGrid, data, key }) => {
     );
 };
 
-export default task_member_grid;
+export default TaskMemberGrid;

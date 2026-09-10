@@ -11,7 +11,7 @@ type Props = {
     data: BurndownData;
 };
 
-const BurndownChart: React.FC<Props> = ({ data }) => {
+const BurndownChart: React.FC<Props> = ({ data }: Record<string, any>) => {
     const maxPoints = data.totalPoints || 1;
     const chartWidth = 800;
     const chartHeight = 300;

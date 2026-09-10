@@ -22,14 +22,14 @@ import {
   Button,
   Input,
   Typography,
-} from "@material-tailwind/react";
+} from "@COMPONENTS/MaterialTailwind";
 
-const Status = ({ startLoading, stopLoading }) => {
+const Status = ({ startLoading, stopLoading }: Record<string, any>) => {
   const [open, setOpen] = React.useState(false);
   const [custom, setCustomData] = React.useState("");
-  const [id, setId] = useState();
-  const [keys, setKeys] = useState();
-  const [catagoryValues, setcatagoryValues] = useState(""); // State to store the manually entered option
+  const [id, setId] = useState<any>();
+  const [keys, setKeys] = useState<any>();
+  const [catagoryValues, setcatagoryValues] = useState<any>(""); // State to store the manually entered option
 
   const handleClickOpen = (data, key, id) => {
     setOpen(true);
@@ -88,12 +88,12 @@ const Status = ({ startLoading, stopLoading }) => {
       },
     },
   ];
-  const [statusDetails, setStatusDetails] = useState(null);
-  const [addStatus, setAddStatus] = useState(false);
-  const [addValue, setAddValue] = useState(null);
-  const [deleteMessage, setDeleteMessage] = useState("");
-  const [deleteStatusId, setDeleteStatusId] = useState("");
-  const [openDeleteModel, setOpenDeleteModel] = useState(false);
+  const [statusDetails, setStatusDetails] = useState<any>(null);
+  const [addStatus, setAddStatus] = useState<any>(false);
+  const [addValue, setAddValue] = useState<any>(null);
+  const [deleteMessage, setDeleteMessage] = useState<any>("");
+  const [deleteStatusId, setDeleteStatusId] = useState<any>("");
+  const [openDeleteModel, setOpenDeleteModel] = useState<any>(false);
   const handleDeleteAllStatus = () => {
     deleteAllStatus()
       .then(function (result) {
@@ -146,7 +146,7 @@ const Status = ({ startLoading, stopLoading }) => {
       });
     setOpenDeleteModel(false);
   };
-  const [openDeleteAllModel, setOpenDeleteAllModel] = useState(false);
+  const [openDeleteAllModel, setOpenDeleteAllModel] = useState<any>(false);
   const handleGetAllStatus = () => {
     getAllStatus().then((response) => {
       if (response.data.body.status === "success") {
@@ -371,7 +371,7 @@ const Status = ({ startLoading, stopLoading }) => {
                                   className="text-lightGrey hover:text-darkTextColor absolute -right-2 -top-2 rounded-full bg-veryLightGrey  uppercase  text-sm outline-none focus:outline-none p-1 ease-linear transition-all duration-150"
                                   type="button"
                                   onClick={() => {
-                                    handleClose();
+                                    (handleClose as any)();
                                   }}
                                 >
                                   <svg
@@ -439,7 +439,7 @@ const Status = ({ startLoading, stopLoading }) => {
                                             "currentValue",
                                             catagoryValues
                                           );
-                                        handleClose();
+                                        (handleClose as any)();
                                         handleUpdateTaskStatus(
                                           id,
                                           capitalizeString(

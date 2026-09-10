@@ -1,14 +1,13 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import { getAllSubTask } from '@WORKFORCE_MODULES/task/api/get';
 import dynamic from 'next/dynamic';
 import React, { useEffect, useState } from 'react';
 import { GiConsoleController } from 'react-icons/gi';
 import { ImCross } from 'react-icons/im';
 import { FloatingOnlySelectfield } from '@COMPONENTS/FloatingOnlySelectfield';
-const SubtaskProgress = dynamic(() => import('../graph/SubtaskProgressChart'), { ssr: false });
-const subtask_progress = ({ clickConfig, handleRemoveGrid, data, key, taskList }) => {
-    const [subtaskData, setSubtaskData] = useState(null);
-    const [selectedOption, setSelectedOption] = useState('');
+const SubtaskProgressChart = dynamic(() => import('../graph/SubtaskProgressChart'), { ssr: false });
+const SubtaskProgress = ({ clickConfig, handleRemoveGrid, data, key, taskList }: Record<string, any>) => {
+    const [subtaskData, setSubtaskData] = useState<any>(null);
+    const [selectedOption, setSelectedOption] = useState<any>('');
 
     useEffect(() => {
         if (taskList && taskList.length != 0) {
@@ -64,7 +63,7 @@ const subtask_progress = ({ clickConfig, handleRemoveGrid, data, key, taskList }
                         </div>
                     </div>
                     <div id='subTaskProgress' className='member-chart-wrapper project-progress-slid overflow-hidden text-ellipsis w-full whitespace-nowrap overflow-x-hidden max-h-[300px] overflow-y-auto'>
-                        <SubtaskProgress labels={labels} progress_in_percent={progress_in_percent} />
+                        <SubtaskProgressChart labels={labels} progress_in_percent={progress_in_percent} />
                     </div>
                 </div>
             </div>
@@ -72,4 +71,4 @@ const subtask_progress = ({ clickConfig, handleRemoveGrid, data, key, taskList }
     );
 };
 
-export default subtask_progress;
+export default SubtaskProgress;

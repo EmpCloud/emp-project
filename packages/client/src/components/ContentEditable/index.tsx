@@ -1,6 +1,6 @@
 import React from 'react';
 import propTypes from 'prop-types';
-const ContentEditable = ({ value, onChange, name, label, className, disabled, id }) => {
+const ContentEditable = ({ value, onChange, name, label, className, disabled, id }: Record<string, any>) => {
     const validation = evt => {
         var keyCode = evt.which ? evt.which : evt.keyCode;
 

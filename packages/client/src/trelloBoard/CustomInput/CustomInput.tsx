@@ -1,10 +1,11 @@
 import React, { useState ,useEffect} from 'react';
 import { X } from 'react-feather';
 import Cookies from 'js-cookie';
-import { Tooltip } from '@material-tailwind/react';
+import { Tooltip } from '@COMPONENTS/MaterialTailwind';
 
 
 interface CustomInputProps {
+    [key: string]: any;
     text: string;
     onSubmit: (value: string) => void;
     displayClass?: string;
@@ -14,14 +15,14 @@ interface CustomInputProps {
     buttonText?: string;
     validation?: string;
     widthForCard?:string;
-    rowsHeight:number;
+    rowsHeight?:number;
 }
 
 function CustomInput(props: CustomInputProps) {
     const { text, onSubmit, displayClass,rowsHeight, editClass,widthForCard, placeholder, defaultValue, buttonText, type, cardStatusCode ,validation,disable,disableCardTitle,diableDashboard} = props;
-    const [isCustomInput, setIsCustomInput] = useState(false);
-    const [inputText, setInputText] = useState(defaultValue || '');
-    const [validationMessage, setValidationMessage] = useState('');
+    const [isCustomInput, setIsCustomInput] = useState<any>(false);
+    const [inputText, setInputText] = useState<any>(defaultValue || '');
+    const [validationMessage, setValidationMessage] = useState<any>('');
     const minCharCount = 4;
     const maxCharCount = 100;
     const minCharDesc = 4;
@@ -97,7 +98,6 @@ function CustomInput(props: CustomInputProps) {
                 {isCustomInput ? (
                     <form className={`custom-input-edit ${editClass ? editClass : ''}`} onSubmit={submission}>
                         <textarea
-                            type={type ? type : 'text'}
                             value={inputText}
                             placeholder={placeholder || text}
                             onChange={handleInputChange}

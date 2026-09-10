@@ -6,7 +6,7 @@ import { AiOutlineFileText } from 'react-icons/ai';
 import { ImCross } from 'react-icons/im';
 import { TfiAlarmClock } from 'react-icons/tfi';
 
-const project_recent = ({ projectDetails, clickConfig, handleRemoveGrid, data, key }) => {
+const project_recent = ({ projectDetails, clickConfig, handleRemoveGrid, data, key }: Record<string, any>) => {
     return (
         <>
             <div className={` ${clickConfig ? 'outline mt-8 pb-2' : 'outline-0'} mt-5  `}>

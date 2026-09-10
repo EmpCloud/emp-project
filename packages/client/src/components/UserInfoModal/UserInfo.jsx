@@ -25,7 +25,7 @@ import { CiUser } from "react-icons/ci";
 import { generateDicebearUrl } from "@HELPER/avtar";
 import Cookies from "js-cookie";
 import { adminConfig } from "@WORKFORCE_MODULES/cofiguration/api/post";
-const UserInfo = ({ data,handleCloseModel }) => {
+const UserInfo = ({ data, handleCloseModel = undefined }) => {
   const basicInitialState = {
     isValid: false,
     values: {
