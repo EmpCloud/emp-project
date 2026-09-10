@@ -5,15 +5,14 @@
   "main": "task.server.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test test/*.test.js && node scripts/check-service-size.js",
     "dev": "node ./resources/views/swagger.config.js && nodemon task.server.js"
   },
   "author": "Jagadeesha Ravibabu",
   "license": "ISC",
   "dependencies": {
     "@joi/date": "^2.1.0",
-    "@sendgrid/mail": "^7.7.0",
-    "body-parser": "^1.20.1",
+    "@sendgrid/mail": "^8.1.6",
     "compression": "^1.7.4",
     "config": "^3.3.8",
     "cookie-parser": "^1.4.6",
@@ -24,7 +23,7 @@
     "file-stream-rotator": "^0.6.1",
     "helmet": "^6.0.0",
     "joi": "^17.7.0",
-    "jsonwebtoken": "^8.5.1",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "^6.7.1",
     "morgan": "^1.10.0",
     "redis": "^4.6.4",
@@ -33,5 +32,11 @@
     "swagger-ui-express": "^4.5.0",
     "winston": "^3.8.2",
     "winston-daily-rotate-file": "^4.7.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "overrides": {
+    "qs": "^6.16.0"
   }
 }

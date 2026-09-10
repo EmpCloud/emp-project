@@ -1,4 +1,4 @@
-import TwitterApi from 'node-twitter-api';
+import { TwitterApi } from 'twitter-api-v2';
 
 function Twitter(twitter_api) {
     // Assiging twitter_api (twitter config) to this.twitter_api
@@ -6,26 +6,16 @@ function Twitter(twitter_api) {
     // Making a twitter object with config to hit twitter api
 
     this.twitterLogin = new TwitterApi({
-        consumerKey: twitter_api.api_key,
-        consumerSecret: twitter_api.secret_key,
-        callback: twitter_api.redirect_url,
+        appKey: twitter_api.api_key,
+        appSecret: twitter_api.secret_key,
     });
 }
 
-Twitter.prototype.requestTokenLogin = function () {
-    return new Promise((resolve, reject) => {
-        this.twitterLogin.getRequestToken((error, requestToken, requestSecret) => {
-            if (error) {
-                reject(error);
-            } else {
-                const response = {
-                    requestToken,
-                    requestSecret,
-                };
-                resolve(response);
-            }
-        });
+Twitter.prototype.requestTokenLogin = async function () {
+    const { oauth_token: requestToken, oauth_token_secret: requestSecret } = await this.twitterLogin.generateAuthLink(this.twitter_api.redirect_url, {
+        linkMode: 'authenticate',
     });
+    return { requestToken, requestSecret };
 };
 Twitter.prototype.addTwitterProfilebyLogin = function (requestToken, requestSecret, verifier) {
     let twitterAccessToken = null;
@@ -56,34 +46,14 @@ Twitter.prototype.addTwitterProfilebyLogin = function (requestToken, requestSecr
     });
 };
 
-Twitter.prototype.accessToken = function (token, secret, verifier) {
-    return new Promise((resolve, reject) => {
-        this.twitterLogin.getAccessToken(token, secret, verifier, (error, accessToken, accessSecret) => {
-            // Checking whether it sent error in callback or not
-            if (error) reject(error);
-            else {
-                const response = {
-                    accessToken,
-                    accessSecret,
-                };
-                // Sending response
-
-                resolve(response);
-            }
-        });
-    });
+Twitter.prototype.accessToken = async function (token, secret, verifier) {
+    const temporaryClient = new TwitterApi({ appKey: this.twitter_api.api_key, appSecret: this.twitter_api.secret_key, accessToken: token, accessSecret: secret });
+    const { accessToken, accessSecret } = await temporaryClient.login(verifier);
+    return { accessToken, accessSecret };
 };
-Twitter.prototype.verifyCredentials = function (accessToken, accessSecret) {
-    return new Promise((resolve, reject) => {
-        this.twitterLogin.verifyCredentials(accessToken, accessSecret, (error, user) => {
-            // Checking whether it sent error in callback or not
-            if (error) {
-                reject(error);
-            } else {
-                resolve(user);
-            }
-        });
-    });
+Twitter.prototype.verifyCredentials = async function (accessToken, accessSecret) {
+    const authenticatedClient = new TwitterApi({ appKey: this.twitter_api.api_key, appSecret: this.twitter_api.secret_key, accessToken, accessSecret });
+    return authenticatedClient.v1.verifyCredentials({ include_email: true });
 };
 
 export default Twitter;

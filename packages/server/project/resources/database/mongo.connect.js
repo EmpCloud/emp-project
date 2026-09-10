@@ -17,30 +17,19 @@ class MongoConnects {
         });
     }
 
-    initialize() {
-        return new Promise((resolve, reject) => {
-            set('strictQuery', false);
-            const mongoAtlasStatus = config.get('mongo_atlas_enabled');
-            if (mongoAtlasStatus === true) {
-                connect(config.get('mongo_atlas_url'), { useNewUrlParser: true, useUnifiedTopology: true });
-                console.log('connected to mongo atlas');
-            } else if (this.mongoConfiguration.username != '' && this.mongoConfiguration.password != '') {
-                connect(`mongodb://${this.mongoConfiguration.username}:${this.mongoConfiguration.password}@${this.mongoConfiguration.host}/${this.mongoConfiguration.db_name}`, {
-                    useNewUrlParser: true,
-                    useUnifiedTopology: true,
-                });
-            } else {
-                connect(`mongodb://${this.mongoConfiguration.host}/${this.mongoConfiguration.db_name}`, { useNewUrlParser: true, useUnifiedTopology: true });
-            }
-            const db = connection;
-
-            db.on('error', error => {
-                reject(error.message);
-            });
-            db.once('open', () => {
-                resolve('Mongodb connected!');
-            });
-        });
+    async initialize() {
+        set('strictQuery', false);
+        const mongoAtlasStatus = config.get('mongo_atlas_enabled');
+        let mongoUrl;
+        if (mongoAtlasStatus === true) {
+            mongoUrl = config.get('mongo_atlas_url');
+        } else if (this.mongoConfiguration.username !== '' && this.mongoConfiguration.password !== '') {
+            mongoUrl = `mongodb://${this.mongoConfiguration.username}:${this.mongoConfiguration.password}@${this.mongoConfiguration.host}/${this.mongoConfiguration.db_name}`;
+        } else {
+            mongoUrl = `mongodb://${this.mongoConfiguration.host}/${this.mongoConfiguration.db_name}`;
+        }
+        await connect(mongoUrl, { useNewUrlParser: true, useUnifiedTopology: true });
+        return 'Mongodb connected!';
     }
 }
 

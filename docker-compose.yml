@@ -48,6 +48,7 @@ services:
       EMPCLOUD_API_KEY: ${EMPCLOUD_API_KEY:-}
       MODULE_SYNC_API_KEY: ${MODULE_SYNC_API_KEY:-}
       CLIENT_ORIGINS: ${CLIENT_ORIGINS:-http://localhost:3000}
+      REQUEST_BODY_LIMIT: ${REQUEST_BODY_LIMIT:-2mb}
       AUTH_COOKIE_DOMAIN: ${AUTH_COOKIE_DOMAIN:-}
       AUTH_COOKIE_SAME_SITE: ${AUTH_COOKIE_SAME_SITE:-lax}
       LOCAL_SEED_USERNAME: ${LOCAL_SEED_USERNAME:-}
@@ -86,6 +87,7 @@ services:
       JWT_ACCESS_TOKEN_SECRET: ${JWT_ACCESS_TOKEN_SECRET:?Set JWT_ACCESS_TOKEN_SECRET in your Docker environment file}
       CRYPTO_PASSWORD: ${CRYPTO_PASSWORD:?Set CRYPTO_PASSWORD in your Docker environment file}
       CLIENT_ORIGINS: ${CLIENT_ORIGINS:-http://localhost:3000}
+      REQUEST_BODY_LIMIT: ${REQUEST_BODY_LIMIT:-2mb}
       NODE_CONFIG: >-
         {"token_secret":"${JWT_ADMIN_SECRET:?Set JWT_ADMIN_SECRET in your Docker environment file}","user_token_secret":"${JWT_USER_SECRET:?Set JWT_USER_SECRET in your Docker environment file}","SWAGGER_AUTH":{"${SWAGGER_USERNAME:?Set SWAGGER_USERNAME in your Docker environment file}":"${SWAGGER_PASSWORD:?Set SWAGGER_PASSWORD in your Docker environment file}"}}
     volumes:

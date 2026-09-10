@@ -1,28 +1,11 @@
 import config from 'config';
+import { normalizeTenantId, tenantCollectionNames } from './tenantCollections.js';
 
 class Reuse {
     constructor(req) {
-        const organization = req?.verified?.userData?.userData?.orgId.toLowerCase();
-        this.collectionName = {
-            project: `org_${organization}_projectfeatures`,
-            action: `org_${organization}_projectactivityfeatures`,
-            user: `org_${organization}_users`,
-            group: `org_${organization}_groups`,
-            task: `org_${organization}_taskfeatures`,
-            subTask: `org_${organization}_subtaskfeatures`,
-            subTaskType: `org_${organization}_subtasktypes`,
-            subTaskStatus: `org_${organization}_subtaskstatuses`,
-            taskActivity: `org_${organization}_taskactivityfeatures`,
-            taskComment: `org_${organization}_taskcommentfeatures`,
-            subTaskActivity: `org_${organization}_subtaskactivityfeatures`,
-            subTaskStatus: `org_${organization}_subtaskstatuses`,
-            taskStage: `org_${organization}_taskstages`,
-            taskType: `org_${organization}_tasktypes`,
-            taskStatus: `org_${organization}_taskstatuses`,
-            taskCategory: `org_${organization}_taskcategories`,
-            subTaskComment: `org_${organization}_subtaskcommentfeatures`,
-            notification: `org_${organization}_notifications`,
-        };
+        const organization = normalizeTenantId(req?.verified?.userData?.userData?.orgId);
+        this.tenant = Object.freeze({ organization, filter: Object.freeze({ orgId: organization }) });
+        this.collectionName = tenantCollectionNames(organization);
         this.userObj = {
             _id: 1,
             firstName: 1,

@@ -1,30 +1,11 @@
 import config from 'config';
+import { normalizeTenantId, tenantCollectionNames } from './tenantCollections.js';
 
 class Reuse {
     constructor(req) {
-        const organization = req?.verified?.userData?.userData?.orgId.toLowerCase();
-        this.collectionName = {
-            project: `org_${organization}_projectfeatures`,
-            action: `org_${organization}_projectactivityfeatures`,
-            user: `org_${organization}_users`,
-            group: `org_${organization}_groups`,
-            task: `org_${organization}_taskfeatures`,
-            subTask: `org_${organization}_subtaskfeatures`,
-            
-            taskActivity: `org_${organization}_taskactivityfeatures`,
-            taskComment: `org_${organization}_taskcommentfeatures`,
-            subTaskActivity: `org_${organization}_subtaskactivityfeatures`,
-            subTaskComment: `org_${organization}_subtaskcommentfeatures`,
-            projectComment: `org_${organization}_projectcomments`,
-            planActivity: `org_${organization}_plan_histories`,
-            permissionActivity: `org_${organization}_permissionactivities`,
-            userActivity: `org_${organization}_useractivities`,
-            configActivity: `org_${organization}_configactivitylogs`,
-            chat: `org_${organization}_chats`,
-            message: `org_${organization}_messages`,
-            notification: `org_${organization}_notifications`,
-            chatChannel: `org_${organization}_chatchannels`,
-        };
+        const organization = normalizeTenantId(req?.verified?.userData?.userData?.orgId);
+        this.tenant = Object.freeze({ organization, filter: Object.freeze({ orgId: organization }) });
+        this.collectionName = tenantCollectionNames(organization);
         this.skip = +req?.query?.skip || config.get('skip');
         this.limit = +req?.query?.limit || config.get('limit');
         this.sort = req?.query?.sort || 'asc';

@@ -3,16 +3,22 @@ import { MongoConnects } from './mongo.connect.js';
 import logger from '../logs/logger.log.js';
 
 class MongoConnect {
-    async initialize() {
-        const mongoConnect = new MongoConnects();
+    constructor(MongoConnector = MongoConnects, mongoConfiguration = config.get('mongo')) {
+        this.MongoConnector = MongoConnector;
+        this.mongoConfiguration = mongoConfiguration;
+    }
 
-        mongoConnect.mongoConfiguration = config.get('mongo');
+    async initialize() {
+        const mongoConnect = new this.MongoConnector();
+
+        mongoConnect.mongoConfiguration = this.mongoConfiguration;
         try {
-            mongoConnect.initialize();
+            await mongoConnect.initialize();
             logger.info('Mongo Database has been connected.');
             console.log('Mongo Database has been connected.');
         } catch (error) {
             logger.error(`Mongo issues : ${error}`);
+            throw error;
         }
     }
 }

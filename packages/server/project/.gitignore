@@ -5,11 +5,6 @@
 node_modules/*
 
 
-# Package-lock.json files
-
-package-lock.json
-
-
 # Log files
 
 resources/logs/responselogs/*
@@ -21,5 +16,4 @@ resources/views/swagger-api-view.json
 config/*.json
 .env
 storageconfig.json
-
 

@@ -8,14 +8,12 @@ import config from 'config';
 import path from 'path';
 import fs from 'fs';
 import swaggerUi from 'swagger-ui-express';
-import bodyParser from 'body-parser';
 import Helmet from 'helmet';
 import Compression from 'compression';
 import cookieParser from 'cookie-parser';
 import fileStreamRotator from 'file-stream-rotator';
 import morgan from 'morgan';
 import Server from 'http';
-import cors from 'cors';
 import MongoConnect from './resources/database/mongo.database.js';
 import Routes from './resources/routes/public.routes.js';
 import Logger from './resources/logs/logger.log.js';
@@ -23,34 +21,21 @@ import SockJsClient from './utils/notification.client.js';
 import { cronJobActivity } from './cronJobs/cronSchedule.js'; 
 import {auth, swaggerAuthLogger} from './resources/views/swaggerAuth.js';
 import { secureAuthResponses } from './utils/authCookie.js';
+import { registerRequestMiddleware } from './middleware/http.middleware.js';
+import { validateRuntimeConfig } from './utils/runtime.config.js';
 
 
 const mongoConnect = new MongoConnect();
 const app = express();
 const server = Server.Server(app);
+const runtimeConfig = validateRuntimeConfig();
 
-const allowedOrigins = (process.env.CLIENT_ORIGINS || 'http://localhost:3000')
-    .split(',')
-    .map(origin => origin.trim())
-    .filter(Boolean);
-app.use(cors({
-    origin(origin, callback) {
-        if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
-        return callback(new Error('Origin is not allowed by CORS'));
-    },
-    credentials: true,
-}));
-
+registerRequestMiddleware(app, runtimeConfig);
 app.use(Helmet(), Compression());
-app.use(bodyParser.urlencoded({ extended: true }));
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json({ limit: '100mb' }));
 app.use(express.static('./resources/logs/responselogs'));
 app.use(express.static('./public'));
 app.use(cookieParser());
 app.use(secureAuthResponses);
-app.use(express.json());
-app.use(bodyParser.json({ limit: '50mb' }));
 
 if (process.env.IS_DEBUGGING) console.log(__filename);
 const swaggerFile = JSON.parse(fs.readFileSync('./resources/views/swagger-api-view.json', 'utf-8'));
@@ -78,16 +63,6 @@ if (app.get('env') !== 'local') {
         })
     );
 }
-
-// for reading req body
-app.use(
-    express.json({ limit: '50mb' }),
-    express.urlencoded({
-        limit: '50mb',
-        urlencoded: false,
-        extended: true,
-    })
-);
 
 // Set response header
 app.use((req, res, next) => {
@@ -130,28 +105,29 @@ app.use('/explorer',auth, swaggerAuthLogger, swaggerUi.serve, swaggerUi.setup(sw
 const startServer = () =>
     new Promise((resolve, reject) => {
         const port = config.get('project.port');
-
+        server.once('error', reject);
         server.listen(port, () => {
+            server.removeListener('error', reject);
             Logger.info(`service listening on ${config.get('project.host_url')} with ${process.env.NODE_ENV} Environment!`);
             console.log(`service listening on ${config.get('project.host_url')} with ${process.env.NODE_ENV} Environment!`);
+            resolve(true);
         });
-        resolve(true);
     });
 
-mongoConnect
-    .initialize()
-    .then(() => {
-        const routes = new Routes(app);
-        cronJobActivity.initializeCronJobs();
-        return routes;
-    })
-    .then(() => startServer())
-    .catch(error => {
+let SockClient;
+
+const bootstrap = async () => {
+    await mongoConnect.initialize();
+    new Routes(app);
+    cronJobActivity.initializeCronJobs();
+    await startServer();
+    SockClient = new SockJsClient(config.get('notification_server_url'));
+};
+
+bootstrap().catch(error => {
         console.log(`Error: ${error}`);
-        Logger.error(error.message);
+        Logger.error(error?.message || error);
+        process.exitCode = 1;
     });
 
-// SockJsClient connecting to SockJs Server
-const serverUrl = config.get('notification_server_url');
-const SockClient = new SockJsClient(serverUrl);
-export default SockClient;
+export { SockClient as default };
