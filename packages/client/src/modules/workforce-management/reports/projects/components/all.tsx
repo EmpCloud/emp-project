@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { MdPendingActions } from 'react-icons/md';
 import { BiTask } from 'react-icons/bi';
 import { AiOutlineFileDone, AiOutlineWarning, AiFillCheckCircle } from 'react-icons/ai';
@@ -7,16 +8,14 @@ import { GiProgression } from 'react-icons/gi';
 import { getAllProject } from '@WORKFORCE_MODULES/projects/api/get';
 import DropDownWithTick from '@COMPONENTS/DropDownWithTick';
 import { data } from '@WORKFORCE_MODULES/dashboard/components/graph/PolarAreaCharts';
-import ProjectAndTaskReport from '@WORKFORCE_MODULES/reports/projects/components/projectAndTaskReport';
 import toast from '../../../../../components/Toster/index';
 import Cookies from 'js-cookie';
-import generatePDF from 'react-to-pdf';
-import Dashboard from 'src/trelloBoard/Home/Dashboard';
 import NoSsr from '@COMPONENTS/NoSsr';
 import { FaHourglass } from 'react-icons/fa';
 import domtoimage from 'dom-to-image';
-import jsPDF from 'jspdf';
 import { TbReportAnalytics } from 'react-icons/tb';
+
+const ProjectAndTaskReport = dynamic(() => import('./projectAndTaskReport'), { ssr: false });
 export const Index = ({ startLoading, stopLoading }: Record<string, any>) => {
     const [projectDetail, setProjectDetails] = useState<any>([]);
     const [projectList, setProjectList] = useState<any>([]);
@@ -113,7 +112,7 @@ export const Index = ({ startLoading, stopLoading }: Record<string, any>) => {
         }
     }, [projectSelected]);
       
-      const captureScreenshotdomtoimagePdf = () => {
+      const captureScreenshotdomtoimagePdf = async () => {
         alert("Please Wait for few seconds to generate.");
         toast({
             type: 'info',
@@ -139,6 +138,7 @@ export const Index = ({ startLoading, stopLoading }: Record<string, any>) => {
 
         removeMarginFromElement();
     
+        const { default: jsPDF } = await import('jspdf');
         domtoimage
             .toPng(targetElement)
             .then((dataUrl) => {

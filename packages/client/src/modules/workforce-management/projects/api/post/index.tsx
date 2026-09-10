@@ -1,7 +1,7 @@
-import axios from 'axios';
+import httpClient from '@HELPER/httpClient';
 import Cookies from 'js-cookie';
 export const createProjectApi = async function (data) {
-    return await axios.post(process.env.PROJECT_API + '/project/create', data, {
+    return await httpClient.post(process.env.PROJECT_API + '/project/create', data, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -9,7 +9,7 @@ export const createProjectApi = async function (data) {
     });
 };
 export const filterProjectApi = async function (condition, data) {
-    return await axios.post(process.env.PROJECT_API + '/project/filter'+condition, data, {
+    return await httpClient.post(process.env.PROJECT_API + '/project/filter'+condition, data, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -17,7 +17,7 @@ export const filterProjectApi = async function (condition, data) {
     });
 };
 export const updateConfigFields = async function (data) {
-    return await axios.post(process.env.PROJECT_API + '/admin-config/fields/view/update', data, {
+    return await httpClient.post(process.env.PROJECT_API + '/admin-config/fields/view/update', data, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -25,7 +25,7 @@ export const updateConfigFields = async function (data) {
     });
 };
 export const filterActivityApi = async function (data = '') {
-    return await axios.post(process.env.PROJECT_API + '/activity/filter', data, {
+    return await httpClient.post(process.env.PROJECT_API + '/activity/filter', data, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -45,7 +45,7 @@ export const createCommentApi = async function (data: any, id: any) {
         data: dataValue,
     }
 
-    let response = await axios.request(config)
+    let response = await httpClient.request(config)
     return response?.data ? response?.data : null
 
 }
@@ -62,7 +62,7 @@ export const createReplyCommentApi = async function (data: any, id: any) {
         data: dataValue,
     }
 
-    let response = await axios.request(config)
+    let response = await httpClient.request(config)
     return response?.data ? response?.data : null
 
 }

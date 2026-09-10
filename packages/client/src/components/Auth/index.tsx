@@ -1,23 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { validateSession } from '@WORKFORCE_MODULES/admin/api/get';
-
-const publicRoutes = new Set([
-    '/',
-    '/404',
-    '/projects/emp-wm',
-    '/projects/emp-wm-signup',
-    '/w-m/member/login',
-    '/w-m/member/member-email-verification',
-    '/w-m/member/forgot-password',
-    '/w-m/member/reset-password',
-    '/w-m/admin/sign-in',
-    '/w-m/admin/sign-up',
-    '/w-m/admin/admin-email-verification',
-    '/w-m/admin/resendMail',
-    '/w-m/admin/forgot-password',
-    '/w-m/admin/reset-password',
-]);
+import { isPublicRoute } from '../../config/routePolicy';
 
 const Auth = ({ children }: Record<string, any>) => {
     const router = useRouter();
@@ -25,7 +9,7 @@ const Auth = ({ children }: Record<string, any>) => {
 
     useEffect(() => {
         if (!router.isReady) return;
-        if (publicRoutes.has(router.pathname)) {
+        if (isPublicRoute(router.pathname)) {
             setIsAuthenticated(true);
             return;
         }

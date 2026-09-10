@@ -2,32 +2,32 @@ import { apiAuthenticationHeader } from '@HELPER/function';
 import getFingerprint from '@HELPER/getFingerprint';
 import Cookies from 'js-cookie';
 
-import axios from 'axios';
+import httpClient from '@HELPER/httpClient';
 export const adminIsEmailExist = async function (email) {
-    return await axios.post(process.env.PROJECT_API + '/admin/is-email-exist?email=' + email);
+    return await httpClient.post(process.env.PROJECT_API + '/admin/is-email-exist?email=' + email);
 };
 export const adminEmailVerificationApi = async function (data) {
-    return await axios.post(process.env.PROJECT_API + '/admin/verify-admin', data, apiAuthenticationHeader);
+    return await httpClient.post(process.env.PROJECT_API + '/admin/verify-admin', data, apiAuthenticationHeader);
 };
 // export const loginAdmin = async function (data,uni) {
 export const loginAdmin = async function (data,uni) {
-    // return await axios.post(process.env.PROJECT_API + '/admin/signIn-signUp?uni='+uni, data);
-    return await axios.post(process.env.PROJECT_API + '/admin/fetch?uni='+uni, data, { withCredentials: true });
+    // return await httpClient.post(process.env.PROJECT_API + '/admin/signIn-signUp?uni='+uni, data);
+    return await httpClient.post(process.env.PROJECT_API + '/admin/fetch?uni='+uni, data, { withCredentials: true });
 };
 export const logout = async function () {
-    return await axios.post(process.env.PROJECT_API + '/admin/logout', {}, { withCredentials: true });
+    return await httpClient.post(process.env.PROJECT_API + '/admin/logout', {}, { withCredentials: true });
 };
 export const registerAdmin = async function (data) {
-    return await axios.post(process.env.PROJECT_API + '/admin/add', data);
+    return await httpClient.post(process.env.PROJECT_API + '/admin/add', data);
 };
 export const getResendMail = async function (data) {
-  return await axios.post(process.env.PROJECT_API + '/admin/email-verification-token-generate',data);
+  return await httpClient.post(process.env.PROJECT_API + '/admin/email-verification-token-generate',data);
 };
 export const forgotPasswordAdmin = async function (data) {
-    return await axios.post(process.env.PROJECT_API + '/admin/forgot-password-mail?email=' + data, {}, apiAuthenticationHeader);
+    return await httpClient.post(process.env.PROJECT_API + '/admin/forgot-password-mail?email=' + data, {}, apiAuthenticationHeader);
 };
 export const resetPasswordAdmin = async function (data) {
-    return await axios.post(process.env.PROJECT_API + '/admin/reset-password', data, apiAuthenticationHeader);
+    return await httpClient.post(process.env.PROJECT_API + '/admin/reset-password', data, apiAuthenticationHeader);
 };
 export const sendDataToApi = async (imageUrl,datas) => {
     
@@ -44,7 +44,7 @@ export const sendDataToApi = async (imageUrl,datas) => {
         data: data,
       };
 
-      let res = await axios.request(config);
+      let res = await httpClient.request(config);
       alert(res.data.data.filesUrls[0].message);
       const returnedUrl = res.data.data.filesUrls[0].url;
       return returnedUrl;

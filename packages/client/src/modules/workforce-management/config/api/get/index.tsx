@@ -1,9 +1,9 @@
-import axios from 'axios';
+import httpClient from '@HELPER/httpClient';
 import { apiAuthenticationHeader } from '@HELPER/function';
 import Cookies from 'js-cookie';
 
 export const getAllTaskType = async function () {
-    return await axios.get(process.env.TASK_API + `/task-type/fetch?limit=${process.env.TOTAL_USERS}`, {
+    return await httpClient.get(process.env.TASK_API + `/task-type/fetch?limit=${process.env.TOTAL_USERS}`, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -11,7 +11,7 @@ export const getAllTaskType = async function () {
     });
 };
 export const getAllStatus = async function () {
-    return await axios.get(process.env.TASK_API + `/task-status/fetch?limit=${process.env.TOTAL_USERS}`, {
+    return await httpClient.get(process.env.TASK_API + `/task-status/fetch?limit=${process.env.TOTAL_USERS}`, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -19,7 +19,7 @@ export const getAllStatus = async function () {
     });
 };
 export const getAllCategory = async function () {
-    return await axios.get(process.env.TASK_API + `/task-category/get?limit=${process.env.TOTAL_USERS}`, {
+    return await httpClient.get(process.env.TASK_API + `/task-category/get?limit=${process.env.TOTAL_USERS}`, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -27,7 +27,7 @@ export const getAllCategory = async function () {
     });
 };
 export const getAllStages = async function () {
-    return await axios.get(process.env.TASK_API + `/task-stage/get?limit=${process.env.TOTAL_USERS}`, {
+    return await httpClient.get(process.env.TASK_API + `/task-stage/get?limit=${process.env.TOTAL_USERS}`, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -35,7 +35,7 @@ export const getAllStages = async function () {
     });
 };
 export const searchTaskType = async function (condition = '') {
-    return await axios.get(process.env.TASK_API + '/task-type/search' + condition, {
+    return await httpClient.get(process.env.TASK_API + '/task-type/search' + condition, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -43,7 +43,7 @@ export const searchTaskType = async function (condition = '') {
     });
 };
 export const searchStatus = async function (condition = '') {
-    return await axios.get(process.env.TASK_API + '/task-status/search' + condition, {
+    return await httpClient.get(process.env.TASK_API + '/task-status/search' + condition, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -51,7 +51,7 @@ export const searchStatus = async function (condition = '') {
     });
 };
 export const searchCategory = async function (condition = '') {
-    return await axios.get(process.env.TASK_API + '/task-category/search' + condition, {
+    return await httpClient.get(process.env.TASK_API + '/task-category/search' + condition, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -59,7 +59,7 @@ export const searchCategory = async function (condition = '') {
     });
 };
 export const searchStages = async function (condition = '') {
-    return await axios.get(process.env.TASK_API + '/task-stage/search' + condition, {
+    return await httpClient.get(process.env.TASK_API + '/task-stage/search' + condition, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -67,7 +67,7 @@ export const searchStages = async function (condition = '') {
     });
 };
 export const getAllShortcutKeys = async function () {
-    return await axios.get(process.env.PROJECT_API + '/shortcut-key/get', {
+    return await httpClient.get(process.env.PROJECT_API + '/shortcut-key/get', {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -75,7 +75,7 @@ export const getAllShortcutKeys = async function () {
     });
 };
 export const getSearchDefault = async function (category, keyword) {
-    return await axios.get(process.env.TASK_API + '/task/search-default-values?category=' + category + '&keyword=' + keyword, {
+    return await httpClient.get(process.env.TASK_API + '/task/search-default-values?category=' + category + '&keyword=' + keyword, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),

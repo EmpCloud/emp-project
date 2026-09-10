@@ -1,9 +1,9 @@
-import axios from "axios";
+import httpClient from '@HELPER/httpClient';
 import { apiAuthenticationHeader } from "@HELPER/function";
 import Cookies from 'js-cookie';
 
 export const createTaskType = async function (data) {
-    return await axios.post(process.env.TASK_API + "/task-type/create",{
+    return await httpClient.post(process.env.TASK_API + "/task-type/create",{
         taskType: data
       }, {
         headers: {
@@ -13,7 +13,7 @@ export const createTaskType = async function (data) {
     });
 };
 export const createStatus = async function (data) {
-    return await axios.post(process.env.TASK_API + "/task-status/create",{
+    return await httpClient.post(process.env.TASK_API + "/task-status/create",{
       taskStatus: data
       }, {
         headers: {
@@ -23,7 +23,7 @@ export const createStatus = async function (data) {
     });
 };
 export const createCategory = async function (data) {
-  return await axios.post(process.env.TASK_API + "/task-category/create",{
+  return await httpClient.post(process.env.TASK_API + "/task-category/create",{
     taskCategory: data
     }, {
       headers: {
@@ -33,7 +33,7 @@ export const createCategory = async function (data) {
   });
 };
 export const createStage = async function (data) {
-  return await axios.post(process.env.TASK_API + "/task-stage/create",{
+  return await httpClient.post(process.env.TASK_API + "/task-stage/create",{
     taskStage: data
     }, {
       headers: {

@@ -1,9 +1,9 @@
-import axios from 'axios';
+import httpClient from '@HELPER/httpClient';
 import { apiAuthenticationHeader } from '@HELPER/function';
 import Cookies from 'js-cookie';
 
 export const updateMember = async function (id, key, type) {
-    return await axios.put(process.env.PROJECT_API + '/user/update?userId=' + id, 
+    return await httpClient.put(process.env.PROJECT_API + '/user/update?userId=' + id,
     type === 'role' ? { role: key } : { permission: key }, {
         headers: {
             'Content-Type': 'application/json',
@@ -12,7 +12,7 @@ export const updateMember = async function (id, key, type) {
     });
 };
 export const updateMemberApi = async function (id, data) {
-    return await axios.put(process.env.PROJECT_API + '/user/update?userId=' + id, data, {
+    return await httpClient.put(process.env.PROJECT_API + '/user/update?userId=' + id, data, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -20,7 +20,7 @@ export const updateMemberApi = async function (id, data) {
     });
 };
 export const restoreMemberById = async function (id) {
-    return await axios.put(process.env.PROJECT_API + '/user/restore-users?userId=' + id,{},
+    return await httpClient.put(process.env.PROJECT_API + '/user/restore-users?userId=' + id,{},
     {
         headers: {
             'Content-Type': 'application/json',
@@ -29,7 +29,7 @@ export const restoreMemberById = async function (id) {
     });
 };
 export const unblockMemberById = async function (id,data) {
-    return await axios.put(process.env.PROJECT_API + '/user/user-suspend?userId=' + id,data,
+    return await httpClient.put(process.env.PROJECT_API + '/user/user-suspend?userId=' + id,data,
     {
         headers: {
             'Content-Type': 'application/json',
@@ -38,7 +38,7 @@ export const unblockMemberById = async function (id,data) {
     });
 };
 export const editRoleApi = async function (id,data) {
-    return await axios.put(process.env.PROJECT_API + '/role/update?roleId=' + id,data,
+    return await httpClient.put(process.env.PROJECT_API + '/role/update?roleId=' + id,data,
     {
         headers: {
             'Content-Type': 'application/json',
@@ -47,7 +47,7 @@ export const editRoleApi = async function (id,data) {
     });
 };
 export const editClientCompany = async function (id,data) {
-    return await axios.put(process.env.PROJECT_API + '/client/update-client?clientId=' + id,data,
+    return await httpClient.put(process.env.PROJECT_API + '/client/update-client?clientId=' + id,data,
     {
         headers: {
             'Content-Type': 'application/json',
@@ -56,7 +56,7 @@ export const editClientCompany = async function (id,data) {
     });
 };
 export const editCompanyDetails = async function (id,data) {
-    return await axios.put(process.env.PROJECT_API + '/client/update-company?companyId=' + id,data,
+    return await httpClient.put(process.env.PROJECT_API + '/client/update-company?companyId=' + id,data,
     {
         headers: {
             'Content-Type': 'application/json',
@@ -65,7 +65,7 @@ export const editCompanyDetails = async function (id,data) {
     });
 };
 export const suspendedMember = async function (id, data) {
-    return await axios.put(process.env.PROJECT_API + '/user/user-suspend?userId=' + id, data, {
+    return await httpClient.put(process.env.PROJECT_API + '/user/user-suspend?userId=' + id, data, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),

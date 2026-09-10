@@ -1,9 +1,9 @@
-import axios from "axios";
+import httpClient from '@HELPER/httpClient';
 import Cookies from 'js-cookie';
 import { apiAuthenticationHeader } from '@HELPER/function';
 
 export const getProjectDetails = async function (condition="") {
-    return await axios.get(process.env.PROJECT_API +"/project/userdetails" + condition
+    return await httpClient.get(process.env.PROJECT_API +"/project/userdetails" + condition
     , {
         headers: {
             'Content-Type': 'application/json',
@@ -13,7 +13,7 @@ export const getProjectDetails = async function (condition="") {
 };
 
 export const getAllUsers = async function (condition = '') {
-    return await axios.get(process.env.PROJECT_API + '/user/fetch' + condition, {
+    return await httpClient.get(process.env.PROJECT_API + '/user/fetch' + condition, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -21,7 +21,7 @@ export const getAllUsers = async function (condition = '') {
     });
 };
 export const getAllStatus = async function () {
-    return await axios.get(process.env.TASK_API + '/task-status/fetch', {
+    return await httpClient.get(process.env.TASK_API + '/task-status/fetch', {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -31,37 +31,37 @@ export const getAllStatus = async function () {
 
 export const getTaskStatusDetails = async function (id) {
   try {
-    return await axios.get(process.env.TASK_API + "/task/status?projectId=" + id, {
+    return await httpClient.get(process.env.TASK_API + "/task/status?projectId=" + id, {
       headers: {
         'Content-Type': 'application/json',
         'x-access-token': Cookies.get('token'),
       },
     });
   } catch (error) {
-    return error;
+    throw error;
   }
 };
 export const getSubtaskDetails = async function (id) {
   try {
-    return await axios.get(process.env.TASK_API + "/task/status" + id, {
+    return await httpClient.get(process.env.TASK_API + "/task/status" + id, {
       headers: {
         'Content-Type': 'application/json',
         'x-access-token': Cookies.get('token'),
       },
     });
   } catch (error) {
-    return error;
+    throw error;
   }
 };
 export const getAllTaskAnalytics = async function (id) {
   try {
-    return await axios.get( process.env.PROJECT_API + "/project/analytics?projectId=" + id, {
+    return await httpClient.get( process.env.PROJECT_API + "/project/analytics?projectId=" + id, {
       headers: {
         'Content-Type': 'application/json',
         'x-access-token': Cookies.get('token'),
       },
     });
   } catch (error) {
-    return error;
+    throw error;
   }
 };

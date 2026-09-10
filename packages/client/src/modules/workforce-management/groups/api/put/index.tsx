@@ -1,8 +1,8 @@
-import axios from 'axios';
+import httpClient from '@HELPER/httpClient';
 import { apiAuthenticationHeader } from '@HELPER/function';
 import Cookies from 'js-cookie';
 export const updateGroupApi = async function (id, data) {
-    return await axios.put(
+    return await httpClient.put(
         process.env.PROJECT_API + '/groups/update?groupId=' + id,
         {
             groupName: data.groupName,

@@ -1,6 +1,10 @@
 import React from 'react'
-import TaskReview from '@WORKFORCE_MODULES/task/components/taskReview'
-import Dashboard from '../../../../src/trelloBoard/Home/Dashboard'
+import dynamic from 'next/dynamic'
+
+const Dashboard = dynamic(() => import('../../../../src/trelloBoard/Home/Dashboard'), {
+  ssr: false,
+  loading: () => <div className='h-64' />,
+});
 const index = ({startLoading, stopLoading }: Record<string, any>) => {
   return (
    <>

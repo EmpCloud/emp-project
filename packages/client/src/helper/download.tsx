@@ -1,9 +1,6 @@
-import FileSaver from 'file-saver';
-import * as XLSX from 'xlsx';
-import JsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
-export const downloadFiles = function (type: string, exportFileName: string, collection: any) {
+export const downloadFiles = async function (type: string, exportFileName: string, collection: any) {
     if (type === 'excel') {
+        const [{ default: FileSaver }, XLSX] = await Promise.all([import('file-saver'), import('xlsx')]);
         const fileName = exportFileName + '.csv';
         const ws = XLSX.utils.json_to_sheet(collection);
         const wb = { Sheets: { data: ws }, SheetNames: ['data'] };
@@ -38,6 +35,7 @@ export const downloadFiles = function (type: string, exportFileName: string, col
     // }
     
 if (type === 'pdf') {
+    const [{ default: JsPDF }, { default: autoTable }] = await Promise.all([import('jspdf'), import('jspdf-autotable')]);
     const headerNames = Object.keys(collection[0]);
     const tableData = collection.map(item =>
         headerNames.map(key => item[key])

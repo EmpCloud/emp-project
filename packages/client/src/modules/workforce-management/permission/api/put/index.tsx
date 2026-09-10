@@ -1,10 +1,10 @@
 import { apiAuthenticationHeader } from '@HELPER/function';
-import axios from 'axios';
+import httpClient from '@HELPER/httpClient';
 import Cookies from 'js-cookie';
 
 export const updatePermission = async function (permissionName, permissionConfig, permissionId) {
     if (permissionName) {
-        return await axios.put(
+        return await httpClient.put(
             process.env.PROJECT_API + '/permission/update?permissionId=' + permissionId,
             {
                 permissionName: permissionName,
@@ -18,7 +18,7 @@ export const updatePermission = async function (permissionName, permissionConfig
             }
         );
     } else {
-        return await axios.put(
+        return await httpClient.put(
             process.env.PROJECT_API + '/permission/update?permissionId=' + permissionId,
             {
                 permissionConfig: permissionConfig,

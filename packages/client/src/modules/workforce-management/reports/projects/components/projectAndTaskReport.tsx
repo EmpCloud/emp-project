@@ -1,17 +1,19 @@
 import React, { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { getAllProject } from '../../../projects/api/get';
 import { getAllSubTask, getAllTask } from '../../../task/api/get';
-import Task_grid_XL from './ReportGrids/task_grid_xl';
-import Activity_grid from './ReportGrids/activity_grid';
-import Subtask_grid_XL from './ReportGrids/subtask_grid_XL';
-import Member_Chart from './ReportGrids/member_Chart';
-import Project_grid_XL from './ReportGrids/project_grid_xl'
-import Project_task from './ReportGrids/project_task'
-import Project_budget_grid from './ReportGrids/project_budget_grid'
-import Project_by_status from './ReportGrids/project_by_status'
-import Budget_bubble from './ReportGrids/budget_bubble'
 import NoSsr from '@COMPONENTS/NoSsr';
 import toast from '../../../../../components/Toster/index';
+
+const Task_grid_XL = dynamic(() => import('./ReportGrids/task_grid_xl'), { ssr: false });
+const Activity_grid = dynamic(() => import('./ReportGrids/activity_grid'), { ssr: false });
+const Subtask_grid_XL = dynamic(() => import('./ReportGrids/subtask_grid_XL'), { ssr: false });
+const Member_Chart = dynamic(() => import('./ReportGrids/member_Chart'), { ssr: false });
+const Project_grid_XL = dynamic(() => import('./ReportGrids/project_grid_xl'), { ssr: false });
+const Project_task = dynamic(() => import('./ReportGrids/project_task'), { ssr: false });
+const Project_budget_grid = dynamic(() => import('./ReportGrids/project_budget_grid'), { ssr: false });
+const Project_by_status = dynamic(() => import('./ReportGrids/project_by_status'), { ssr: false });
+const Budget_bubble = dynamic(() => import('./ReportGrids/budget_bubble'), { ssr: false });
 export const Index = ({ projectSelected }: Record<string, any>) => {
     const [projectDetails, setProjectDetails] = useState<any>(null);
     const [taskList, setTaskList] = useState<any>(null);

@@ -1,4 +1,4 @@
-import axios from 'axios';
+import httpClient from '@HELPER/httpClient';
 import Cookies from 'js-cookie';
 
 const headers = () => ({
@@ -14,12 +14,12 @@ export const updateSprint = async function (sprintId: string, data: {
     plannedPoints?: number;
 }) {
     try {
-        return await axios.put(
+        return await httpClient.put(
             process.env.PROJECT_API + '/sprint/' + sprintId,
             data,
             { headers: headers() }
         );
     } catch (error) {
-        return error;
+        throw error;
     }
 };

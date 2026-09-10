@@ -55,23 +55,17 @@ export const Index = () => {
     };
     const handleGetAllProject = () => {
         getAllProject().then(response => {
-            if (response.isAxiosError) {
-                return apiIsNotWorking(response);
-            }
             if (response.data?.body.status === 'success') {
                 setProjectDetails(response.data?.body.data.projectData);
             }
-        });
+        }).catch(apiIsNotWorking);
     };
     const handleGetAllTask = () => {
         getAllTask().then(response => {
-            if (response.isAxiosError) {
-                return apiIsNotWorking(response);
-            }
             if (response.data?.body.status === 'success') {
                 setTaskDetails(response.data?.body.data.task);
             }
-        });
+        }).catch(apiIsNotWorking);
     };
     useEffect(() => {
         handleGetAllProject();
@@ -271,13 +265,10 @@ export const Index = () => {
     };
     const handleSearchProject = event => {
         searchProject('keyword=' + event.target.value).then(response => {
-            if (response.isAxiosError) {
-                return apiIsNotWorking(response);
-            }
             if (response.data.body.status === 'success') {
                 setProjectDetails(response.data.body.data.projectData);
             }
-        });
+        }).catch(apiIsNotWorking);
     };
     return (
         <>

@@ -1,7 +1,7 @@
-import axios from 'axios';
+import httpClient from '@HELPER/httpClient';
 import Cookies from 'js-cookie';
 export const editAdminConfig = async function (data) {
-    return await axios.put(
+    return await httpClient.put(
         process.env.PROJECT_API + '/admin-config/update',
         {
             projectFeature: data.includes('projectFeature'),

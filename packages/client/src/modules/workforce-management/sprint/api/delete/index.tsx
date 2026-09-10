@@ -1,4 +1,4 @@
-import axios from 'axios';
+import httpClient from '@HELPER/httpClient';
 import Cookies from 'js-cookie';
 
 const headers = () => ({
@@ -8,11 +8,11 @@ const headers = () => ({
 
 export const removeTaskFromSprint = async function (sprintId: string, taskId: string) {
     try {
-        return await axios.delete(
+        return await httpClient.delete(
             process.env.PROJECT_API + '/sprint/' + sprintId + '/tasks/' + taskId,
             { headers: headers() }
         );
     } catch (error) {
-        return error;
+        throw error;
     }
 };

@@ -1,9 +1,9 @@
-import axios from 'axios';
+import httpClient from '@HELPER/httpClient';
 import Cookies from 'js-cookie';
 import toast from '../../../../components/Toster';
 
 export const updateTask = async function (id: number, data: any) {
-    return await axios.put(process.env.TASK_API + '/task/update/' + id, data, {
+    return await httpClient.put(process.env.TASK_API + '/task/update/' + id, data, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -11,7 +11,7 @@ export const updateTask = async function (id: number, data: any) {
     });
 };
 export const updateTaskPriority = async function (priorityValue: any, taskId: string) {
-    return await axios.put(
+    return await httpClient.put(
         process.env.TASK_API + '/task/update/' + taskId,
         {
             priority: priorityValue,
@@ -38,7 +38,7 @@ export const updateTaskStatus = async function (data: any, taskId: any,performDa
             data: data,
         };
         // fetchData(projectId);
-        const response = await axios.request(config);
+        const response = await httpClient.request(config);
         return response
     } catch (error) {
         
@@ -85,7 +85,7 @@ export const UpdateSubTaskStatusById = async function (statusValue: any, taskId:
             },
             data: data,
         };
-        const response = await axios.request(config);
+        const response = await httpClient.request(config);
         return response.data; // Return the response data or whatever is relevant to your use case
     } catch (error) {
         // Handle errors here
@@ -95,7 +95,7 @@ export const UpdateSubTaskStatusById = async function (statusValue: any, taskId:
                 message: error ? error.response.data.body.status : 'Try again !',
             });
             updateCardValues();
-            return error;
+            throw error;
             // Handle specific error cases based on status codes or response data
         } else if (error.request) {
             // The request was made but no response was received
@@ -113,7 +113,7 @@ export const UpdateSubTaskStatusById = async function (statusValue: any, taskId:
 };
 
 export const updateTaskassingedTo = async function (assignedValue: any, taskId: string) {
-    return await axios.put(
+    return await httpClient.put(
         process.env.TASK_API + '/task/update/' + taskId,
         {
             assignedTo: assignedValue,
@@ -128,7 +128,7 @@ export const updateTaskassingedTo = async function (assignedValue: any, taskId: 
 };
 
 export const updateSubTask = async function (id: number, data: any) {
-    return await axios.put(process.env.TASK_API + '/subtask/update/' + id, data, {
+    return await httpClient.put(process.env.TASK_API + '/subtask/update/' + id, data, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -136,7 +136,7 @@ export const updateSubTask = async function (id: number, data: any) {
     });
 };
 export const updateSubTaskStatus = async function (statusValue: any, _id: any) {
-    return await axios.put(
+    return await httpClient.put(
         process.env.TASK_API + '/subtask/update/' + _id,
         {
             subTaskStatus: statusValue.value,
@@ -151,7 +151,7 @@ export const updateSubTaskStatus = async function (statusValue: any, _id: any) {
 };
 
 export const updateBoardName = async function (boardName, taskId) {
-    return await axios.put(
+    return await httpClient.put(
         process.env.TASK_API + '/task-status/update/' + taskId,
         {
             taskStatus: boardName,
@@ -179,6 +179,6 @@ export const updateCommentApi = async function (id: any, data: any) {
         },
         data: dataValue,
     };
-    let response = await axios.request(config);
+    let response = await httpClient.request(config);
     return response?.data ? response?.data : null;
 };

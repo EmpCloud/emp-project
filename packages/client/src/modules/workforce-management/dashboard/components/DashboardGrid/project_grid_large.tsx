@@ -34,14 +34,10 @@ const ProjectGridLarge = ({ key, projectCount, data, clickConfig, handleRemoveGr
     }, [sortTable.limit]);
     const handleSearchProject = event => {
         searchProject('keyword=' + event.target.value + '&limit=' + sortTable.limit).then(response => {
-            if (response.isAxiosError) {
-                return apiIsNotWorking(response);
-            }
             if (response.data.body.status === 'success') {
                 setProjectDetails(response.data.body.data.project);
             }
-          
-        });
+        }).catch(apiIsNotWorking);
     };
     const handlePaginationProject = condition => {
         searchProject(condition).then(response => {

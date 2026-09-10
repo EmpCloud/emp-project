@@ -1,32 +1,32 @@
-import axios from "axios";
+import httpClient from '@HELPER/httpClient';
 
 import Cookies from 'js-cookie';
 export const getProjectById = async function (condition = '') {
   try {
-    return await axios.get(process.env.PROJECT_API + "/project/fetch" + condition, {
+    return await httpClient.get(process.env.PROJECT_API + "/project/fetch" + condition, {
       headers: {
         'Content-Type': 'application/json',
         'x-access-token': Cookies.get('token'),
       },
     });
   } catch (error) {
-    return error;
+    throw error;
   }
 };
 export const getAllProject = async function (condition = "") {
   try {
-    return await axios.get(process.env.PROJECT_API + "/project/fetch" + condition, {
+    return await httpClient.get(process.env.PROJECT_API + "/project/fetch" + condition, {
       headers: {
         'Content-Type': 'application/json',
         'x-access-token': Cookies.get('token'),
       },
     });
   } catch (error) {
-    return error;
+    throw error;
   }
 };
 export const getAllCategory = async function () {
-  return await axios.get(process.env.TASK_API + `/task-category/get?limit=${process.env.TOTAL_USERS}`, {
+  return await httpClient.get(process.env.TASK_API + `/task-category/get?limit=${process.env.TOTAL_USERS}`, {
       headers: {
           'Content-Type': 'application/json',
           'x-access-token': Cookies.get('token'),
@@ -34,7 +34,7 @@ export const getAllCategory = async function () {
   });
 };
 export const getAllStages = async function () {
-  return await axios.get(process.env.TASK_API + `/task-stage/get?limit=${process.env.TOTAL_USERS}`, {
+  return await httpClient.get(process.env.TASK_API + `/task-stage/get?limit=${process.env.TOTAL_USERS}`, {
       headers: {
           'Content-Type': 'application/json',
           'x-access-token': Cookies.get('token'),
@@ -43,18 +43,18 @@ export const getAllStages = async function () {
 };
 export const searchProject = async function (data) {
   try {
-    return await axios.get(process.env.PROJECT_API + "/project/search" + data, {
+    return await httpClient.get(process.env.PROJECT_API + "/project/search" + data, {
       headers: {
         'Content-Type': 'application/json',
         'x-access-token': Cookies.get('token'),
       },
     });
   } catch (error) {
-    return error;
+    throw error;
   }
 };
 export const projectExist = async function (name) {
-  return await axios.get(process.env.PROJECT_API + "/project/exist?projectName=" + name, {
+  return await httpClient.get(process.env.PROJECT_API + "/project/exist?projectName=" + name, {
     headers: {
       'Content-Type': 'application/json',
       'x-access-token': Cookies.get('token'),
@@ -63,26 +63,26 @@ export const projectExist = async function (name) {
 };
 export const getStatusStat = async function () {
   try {
-    return await axios.get(process.env.PROJECT_API + `/project/status?limit=${process.env.TOTAL_USERS}`, {
+    return await httpClient.get(process.env.PROJECT_API + `/project/status?limit=${process.env.TOTAL_USERS}`, {
       headers: {
         'Content-Type': 'application/json',
         'x-access-token': Cookies.get('token'),
       },
     });
   } catch (error) {
-    return error;
+    throw error;
   }
 };
 export const getProjectActivity = async function (condition = "") {
   try {
-    return await axios.get(process.env.PROJECT_API + "/project/get-activity" + condition, {
+    return await httpClient.get(process.env.PROJECT_API + "/project/get-activity" + condition, {
       headers: {
         'Content-Type': 'application/json',
         'x-access-token': Cookies.get('token'),
       },
     });
   } catch (error) {
-    return error;
+    throw error;
   }
 };
 export const getCommentsApi = async function (condition = '') {
@@ -99,11 +99,11 @@ export const getCommentsApi = async function (condition = '') {
       data: dataValue,
   }
 
-  let response = await axios.request(config)
+  let response = await httpClient.request(config)
   return response?.data ? response?.data : null
 }
 export const getActivity = async function (condition = '') {
-  return await axios.get(process.env.PROJECT_API + '/activity/fetch' + condition, {
+  return await httpClient.get(process.env.PROJECT_API + '/activity/fetch' + condition, {
       headers: {
           'Content-Type': 'application/json',
           'x-access-token': Cookies.get('token'),
@@ -111,7 +111,7 @@ export const getActivity = async function (condition = '') {
   })
 }
 export const searchtActivity = async function (data = '') {
-  return await axios.get(process.env.PROJECT_API + '/activity/search' + data, {
+  return await httpClient.get(process.env.PROJECT_API + '/activity/search' + data, {
       headers: {
           'Content-Type': 'application/json',
           'x-access-token': Cookies.get('token'),
@@ -119,7 +119,7 @@ export const searchtActivity = async function (data = '') {
   })
 }
 export const getDefaultConfig = async function (data = '') {
-  return await axios.get(process.env.PROJECT_API + '/table-config/fetch-default-config' + data, {
+  return await httpClient.get(process.env.PROJECT_API + '/table-config/fetch-default-config' + data, {
       headers: {
           'Content-Type': 'application/json',
           'x-access-token': Cookies.get('token'),
@@ -128,7 +128,7 @@ export const getDefaultConfig = async function (data = '') {
 }
 
 export const ClientReport = async function (condition) {
-  return await axios.get(process.env.PROJECT_API + '/client/report' + condition ,{
+  return await httpClient.get(process.env.PROJECT_API + '/client/report' + condition ,{
       headers: {
           'Content-Type': 'application/json',
           'x-access-token': Cookies.get('token'),

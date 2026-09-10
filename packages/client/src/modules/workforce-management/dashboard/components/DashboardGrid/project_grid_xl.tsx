@@ -34,15 +34,12 @@ const ProjectGridXl = ({ key, data, clickConfig, handleRemoveGrid }: Record<stri
     };
     const handleSearchProject = (event) => {
         searchProject('?keyword=' + event.target.value + '&limit=' + sortTable.limit).then(response => {
-            if (response.isAxiosError) {
-                return apiIsNotWorking(response);
-            }
             if (response.data.body.status === 'success' ) {
                 setProjectDetails(response.data.body.data.project);
                 setProjectCount(response.data?.body?.data.projectCount)
 
             }
-        });
+        }).catch(apiIsNotWorking);
     };
     useEffect(() => {
         handleGetAllProject('?limit=' + sortTable.limit);

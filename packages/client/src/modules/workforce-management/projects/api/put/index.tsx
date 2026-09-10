@@ -1,9 +1,9 @@
-import axios from 'axios';
+import httpClient from '@HELPER/httpClient';
 import { apiAuthenticationHeader } from '@HELPER/function';
 import Cookies from 'js-cookie';
 
 export const updateProject = async function (id: number, data: any) {
-    return await axios.put(process.env.PROJECT_API + '/project/update/' + id, data, {
+    return await httpClient.put(process.env.PROJECT_API + '/project/update/' + id, data, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -12,7 +12,7 @@ export const updateProject = async function (id: number, data: any) {
 };
 export const updateProjectStatus = async function (statusValue: any, ProjectId: string) {
     try {
-        return await axios.put(process.env.PROJECT_API + '/project/update/' + ProjectId, 
+        return await httpClient.put(process.env.PROJECT_API + '/project/update/' + ProjectId,
             statusValue,
             {
                 headers: {
@@ -21,12 +21,12 @@ export const updateProjectStatus = async function (statusValue: any, ProjectId: 
                 },
             });
     } catch (error) {
-        return error;
+        throw error;
     }
 };
 export const updateDate = async function (statusValue: any, ProjectId: string) {
     try {
-        return await axios.put(process.env.PROJECT_API + '/project/update/' + ProjectId, 
+        return await httpClient.put(process.env.PROJECT_API + '/project/update/' + ProjectId,
             statusValue,
             {
                 headers: {
@@ -35,11 +35,11 @@ export const updateDate = async function (statusValue: any, ProjectId: string) {
                 },
             });
     } catch (error) {
-        return error;
+        throw error;
     }
 };
 export const updateProjectassingedTo = async function (assignedValue: any, projectId: string) {
-    return await axios.put(
+    return await httpClient.put(
         process.env.PROJECT_API + '/project/update/' + projectId,
         {
             userAssigned: assignedValue
@@ -68,11 +68,11 @@ export const updateCommentApi = async function (id: any, data: any,) {
         },
         data: dataValue,
     }
-    let response = await axios.request(config)
+    let response = await httpClient.request(config)
     return response?.data ? response?.data : null
 }
 export const updateScreenConfig = async function (data) {
-    return await axios.put(process.env.PROJECT_API + '/table-config/update-default-config',data, {
+    return await httpClient.put(process.env.PROJECT_API + '/table-config/update-default-config',data, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),

@@ -1,7 +1,7 @@
-import axios from 'axios';
+import httpClient from '@HELPER/httpClient';
 import Cookies from 'js-cookie';
 export const createTaskApi = async function (data) {
-    return await axios.post(process.env.TASK_API + '/task/create?order=createdAt', data, {
+    return await httpClient.post(process.env.TASK_API + '/task/create?order=createdAt', data, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -9,7 +9,7 @@ export const createTaskApi = async function (data) {
     });
 };
 export const uploadFilesInGCB = async function (data,category,id) {
-        return await axios.post(process.env.PROJECT_API + `/upload/upload-file?category=${category}&categoryId=${id}`, data,  {
+        return await httpClient.post(process.env.PROJECT_API + `/upload/upload-file?category=${category}&categoryId=${id}`, data,  {
             headers: {
                 'Content-Type': 'multipart/form-data',
                 'x-access-token': Cookies.get('token'),
@@ -18,7 +18,7 @@ export const uploadFilesInGCB = async function (data,category,id) {
    
 };
 export const createSubtaskApi = async function (data) {
-    return await axios.post(process.env.TASK_API + '/subtask/create?order=createdAt', data, {
+    return await httpClient.post(process.env.TASK_API + '/subtask/create?order=createdAt', data, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -26,7 +26,7 @@ export const createSubtaskApi = async function (data) {
     });
 };
 export const createStatus = async function (data) {
-    return await axios.post(process.env.TASK_API + "/task-status/create",{
+    return await httpClient.post(process.env.TASK_API + "/task-status/create",{
       taskStatus: data
       }, {
         headers: {
@@ -36,7 +36,7 @@ export const createStatus = async function (data) {
     });
 };
 export const filterTaskApi = async function (data: any) {
-    return await axios.post(process.env.TASK_API + '/task/filter', data, {
+    return await httpClient.post(process.env.TASK_API + '/task/filter', data, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -56,11 +56,11 @@ export const addTaskCategory = async function (data) {
         data: dataValue,
     }
 
-    let response = await axios.request(config)
+    let response = await httpClient.request(config)
     return response?.data ? response?.data : null
 };
 export const filterActivityApi = async function (data = '') {
-    return await axios.post(process.env.PROJECT_API + '/activity/filter', data, {
+    return await httpClient.post(process.env.PROJECT_API + '/activity/filter', data, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -80,7 +80,7 @@ export const filterActivityApi = async function (data = '') {
         data:dataValue,
     }
   
-    let response=await axios.request(config)
+    let response=await httpClient.request(config)
     return response?.data ? response?.data : null 
    
   }
@@ -100,6 +100,6 @@ export const filterActivityApi = async function (data = '') {
     data : data
   };
   
-  let response=await axios.request(config)
+  let response=await httpClient.request(config)
   return response?.data ? response?.data : null 
   }

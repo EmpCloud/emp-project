@@ -14,7 +14,6 @@ import _ from 'lodash';
 import moment from 'moment';
 import { CgAsterisk } from 'react-icons/cg';
 import LabelWithRefresh from '@COMPONENTS/labelWithRefresh';
-import { DatasetController } from 'chart.js';
 import TinnySpinner from '../../../../components/TinnySpinner';
 import Cookies from 'js-cookie';
 import { getAllCategory, getAllStages } from '@WORKFORCE_MODULES/config/api/get';
@@ -22,7 +21,6 @@ import { idText } from 'typescript';
 import { getAllRoles } from '@WORKFORCE_MODULES/members/api/get';
 import dynamic from 'next/dynamic';
 import { fetchProfile } from '@WORKFORCE_MODULES/admin/api/get';
-import ReactQuillTextEditor from '@COMPONENTS/ReactQuillTextEditor';
 const CreateTaskModel = ({ type, handleGetAllUsers, handleGetAllGroup, handleGetAllTask, projectList, taskTypeDetails, data, stopLoading, users, groupList, roleList,stageList,categoryList,projectNames,projectId,handleGetProjectById,statusDetails,handleGetUpdatedData, startLoading}: Record<string, any>) => {
     
     const initialState = {

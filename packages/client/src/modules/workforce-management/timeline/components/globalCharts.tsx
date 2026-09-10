@@ -4,7 +4,6 @@ import * as am4charts from '@amcharts/amcharts4/charts';
 import am4themes_animated from '@amcharts/amcharts4/themes/animated';
 import * as am4plugins_timeline from '@amcharts/amcharts4/plugins/timeline';
 import * as am4plugins_bullets from '@amcharts/amcharts4/plugins/bullets';
-import { apiIsNotWorking } from '../../../../helper/function';
 import { getAllProjectDetails } from '../api/get';
 import { getAllTaskDetails } from '../api/get';
 import TinnySpinner from '../../../../components/TinnySpinner';
@@ -34,9 +33,6 @@ const Global = ({ startLoading, stopLoading }: Record<string, any>) => {
 
     const handleGetAllProject = (condition='?limit=100') => {
         getAllProjectDetails(condition).then(response => {
-            if (response.isAxiosError) {
-                return apiIsNotWorking(response);
-            }
             if (response?.data?.body?.status === 'success') {
                 setProjectDetails(response?.data.body.data.project);
                 setTotalProjectCount(response?.data.body.data.projectCount);
@@ -56,9 +52,6 @@ const Global = ({ startLoading, stopLoading }: Record<string, any>) => {
     };
     const handleGetAllTask = () => {
         getAllTaskDetails().then(response => {
-            if (response.isAxiosError) {
-                return apiIsNotWorking(response);
-            }
             if (response?.data?.body?.status === 'success') {
                 setTaskStatus(response.data.body.data.data);
             }else {

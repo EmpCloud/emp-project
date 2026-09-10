@@ -1,10 +1,10 @@
 import { apiAuthenticationHeader } from "@HELPER/function";
-import axios from "axios";
+import httpClient from '@HELPER/httpClient';
 import Cookies from 'js-cookie';
 
 
 export const createPermission = async function (permissionName,permissionConfig) {
-  return await axios.post(process.env.PROJECT_API + "/permission/create",{
+  return await httpClient.post(process.env.PROJECT_API + "/permission/create",{
       permissionName:permissionName,
       permissionConfig:permissionConfig,
     }, {

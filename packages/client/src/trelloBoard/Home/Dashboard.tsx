@@ -22,7 +22,6 @@ import { RiCheckboxBlankCircleFill } from 'react-icons/ri';
 import { MdDelete } from 'react-icons/md';
 import { AiOutlineDelete } from 'react-icons/ai';
 import Cookies from 'js-cookie';
-import { array } from '@amcharts/amcharts5';
 import { USER_AVTAR_URL } from '@HELPER/avtar';
 import ToolTip from '@COMPONENTS/ToolTip';
 import { useRouter } from 'next/router';
@@ -236,7 +235,7 @@ const modifiedUrl = originalUrl.replace('/?id=', '');
                 } else {
                     toast({
                         type: 'error',
-                        message: result ? result?.response?.data?.body?.message : 'Error',
+                        message: result?.data?.body?.message || 'Error',
                     });
                     if (memberApiBody.length > 0) {
                         handleGetSelectedMembersTask(memberApiBody);

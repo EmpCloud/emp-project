@@ -1,8 +1,8 @@
-import axios from 'axios';
+import httpClient from '@HELPER/httpClient';
 import { apiAuthenticationHeader } from '@HELPER/function';
 import Cookies from 'js-cookie';
 export const adminConfig = async function (data) {
-    return await axios.post(
+    return await httpClient.post(
         process.env.PROJECT_API + '/admin-config/create',
         {
             projectFeature: data.includes('projectFeature'),

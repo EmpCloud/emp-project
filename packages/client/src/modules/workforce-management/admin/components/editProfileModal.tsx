@@ -17,7 +17,6 @@ import { editProfile, editUserProfile } from '../api/put';
 import codes from 'country-calling-code';
 import { isRequiredErrorMessage } from '@HELPER/exportData';
 import { sendDataToApi } from '@WORKFORCE_MODULES/admin/api/post';
-import { color } from '@amcharts/amcharts5';
 import { generateDicebearUrl } from '@HELPER/avtar';
 import { useSharedStateContext } from './../../../../helper/function';
 

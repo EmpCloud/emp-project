@@ -1,8 +1,8 @@
-import axios from 'axios';
+import httpClient from '@HELPER/httpClient';
 import Cookies from 'js-cookie';
 
 export const updateTask = async function (id: number, data: any) {
-    return await axios.put(process.env.TASK_API + '/task/update/' + id, data, {
+    return await httpClient.put(process.env.TASK_API + '/task/update/' + id, data, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -11,7 +11,7 @@ export const updateTask = async function (id: number, data: any) {
 };
 export const updateTaskDescription = async function (taskDetailsValue: any, taskId: string) {
     
-    return await axios.put(
+    return await httpClient.put(
         process.env.TASK_API + '/task/update/' + taskId,taskDetailsValue,
         
         {
@@ -23,7 +23,7 @@ export const updateTaskDescription = async function (taskDetailsValue: any, task
     );
 };
 export const updateTaskStatus = async function (statusValue:any, taskId: string) {
-    return await axios.put(
+    return await httpClient.put(
         process.env.TASK_API + '/task/update/' + taskId,
         {
         taskStatus: statusValue.value,
@@ -37,7 +37,7 @@ export const updateTaskStatus = async function (statusValue:any, taskId: string)
     );
 };
 export const updateTaskAttachement=async function ( attachmentValue, taskId: string) {
-    return await axios.put(
+    return await httpClient.put(
         process.env.TASK_API + '/task/update/' + taskId,
     
         attachmentValue,
@@ -51,7 +51,7 @@ export const updateTaskAttachement=async function ( attachmentValue, taskId: str
     );
 };
 export const updateSubTaskAttachement=async function ( attachmentValue, taskId: string) {
-    return await axios.put(
+    return await httpClient.put(
         process.env.TASK_API + '/subtask/update/' + taskId,
     
         attachmentValue,
@@ -65,7 +65,7 @@ export const updateSubTaskAttachement=async function ( attachmentValue, taskId: 
     );
 };
 export const updateTaskDate=async function ( attachmentValue, taskId: string) {
-    return await axios.put(
+    return await httpClient.put(
         process.env.TASK_API + '/task/update/' + taskId,
     
         attachmentValue,
@@ -79,7 +79,7 @@ export const updateTaskDate=async function ( attachmentValue, taskId: string) {
     );
 };
 export const updateTaskassingedTo = async function (assignedValue: any, taskId: string) {
-    return await axios.put(
+    return await httpClient.put(
         process.env.TASK_API + '/task/update/' + taskId,
         {
             assignedTo: assignedValue
@@ -95,7 +95,7 @@ export const updateTaskassingedTo = async function (assignedValue: any, taskId: 
 };
 
 export const updateSubTask = async function (id: number, data: any) {
-    return await axios.put(process.env.TASK_API + '/subtask/update/' + id, data, {
+    return await httpClient.put(process.env.TASK_API + '/subtask/update/' + id, data, {
         headers: {
             'Content-Type': 'application/json',
             'x-access-token': Cookies.get('token'),
@@ -103,7 +103,7 @@ export const updateSubTask = async function (id: number, data: any) {
     });
 };
 export const updateSubTaskStatus = async function (statusValue: any, _id: any) {
-    return await axios.put(
+    return await httpClient.put(
         process.env.TASK_API + '/subtask/update/' + _id,
         {
             subTaskStatus: statusValue.value,
@@ -131,6 +131,6 @@ export const updateCommentApi=async function (id: any,data: any,){
         },
         data:dataValue,
     }
-    let response=await axios.request(config)
+    let response=await httpClient.request(config)
     return response?.data ? response?.data : null 
   }

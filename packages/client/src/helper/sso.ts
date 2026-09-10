@@ -1,4 +1,4 @@
-import axios from 'axios';
+import httpClient from '@HELPER/httpClient';
 import Cookies from 'js-cookie';
 
 /**
@@ -40,7 +40,7 @@ export async function handleSsoToken(): Promise<boolean> {
 
         console.log('SSO: Exchanging token at', apiUrl + '/auth/sso');
 
-        const response = await axios.post(
+        const response = await httpClient.post(
             apiUrl + '/auth/sso',
             { token: ssoToken }
         );

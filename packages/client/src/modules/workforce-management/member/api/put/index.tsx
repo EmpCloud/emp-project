@@ -1,4 +1,4 @@
-import axios from 'axios';
+import httpClient from '@HELPER/httpClient';
 export const resetPasswordMember = async function (data) {
-    return await axios.put(process.env.PROJECT_API + '/reset-password', data);
+    return await httpClient.put(process.env.PROJECT_API + '/reset-password', data);
 };

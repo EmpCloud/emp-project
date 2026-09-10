@@ -1,22 +1,22 @@
-import axios from "axios";
+import httpClient from '@HELPER/httpClient';
 import { apiAuthenticationHeader } from "@HELPER/function";
 import Cookies from 'js-cookie';
 
 export const deleteAllTask = async function () {
   try {
-    return await axios.delete(process.env.TASK_API + "/task/delete",{
+    return await httpClient.delete(process.env.TASK_API + "/task/delete",{
       headers: {
           'Content-Type': 'application/json',
           'x-access-token': Cookies.get('token'),
       },
   });
   } catch (error) {
-    return error;
+    throw error;
   }
 };
 export const deleteTaskById = async function (id) {
   try {
-    return await axios.delete(
+    return await httpClient.delete(
       process.env.TASK_API + "/task/delete?id="+id,{
         headers: {
             'Content-Type': 'application/json',
@@ -25,13 +25,13 @@ export const deleteTaskById = async function (id) {
     }
     );
   } catch (error) {
-    return error;
+    throw error;
   }
 };
 
 export const deleteSubTaskById = async function (id,updateCardValues) {
   try {
-    return await axios.delete(
+    return await httpClient.delete(
       process.env.TASK_API + "/subtask/delete?subTaskId=" + id,{
         headers: {
             'Content-Type': 'application/json',
@@ -41,13 +41,13 @@ export const deleteSubTaskById = async function (id,updateCardValues) {
     );
   } catch (error) {
     updateCardValues();
-    return error;
+    throw error;
 
   }
 };
 export const deleteSubTask = async function (id,updateCardValues) {
   try {
-    return await axios.delete(
+    return await httpClient.delete(
       process.env.TASK_API + "/subtask/delete" +id,{
         headers: {
             'Content-Type': 'application/json',
@@ -57,14 +57,14 @@ export const deleteSubTask = async function (id,updateCardValues) {
     );
   } catch (error) {
     updateCardValues();
-    return error;
+    throw error;
 
   }
 };
 
 export const deleteTaskStatusById = async function (id) {
   try {
-    return await axios.delete(
+    return await httpClient.delete(
       process.env.TASK_API + "/task-status/delete?id="+id,{
         headers: {
             'Content-Type': 'application/json',
@@ -73,7 +73,7 @@ export const deleteTaskStatusById = async function (id) {
     }
     );
   } catch (error) {
-    return error;
+    throw error;
   }
 };
 export const deleteCommentApi=async function (id: any){ 
@@ -86,6 +86,6 @@ export const deleteCommentApi=async function (id: any){
           'x-access-token': Cookies.get('token'),
       },
   }
-  let response=await axios.request(config)
+  let response=await httpClient.request(config)
   return response?.data ? response?.data : null 
 }

@@ -6,7 +6,7 @@ import { FullScreen, useFullScreenHandle } from 'react-full-screen';
 import '../styles/globals.css';
 import type { AppProps } from 'next/app';
 import HeaderRoute from '../src/components/HeaderRoute';
-import { noAuthRequired } from '../src/helper/noAuthRoute';
+import { usesApplicationLayout } from '../src/config/routePolicy';
 import Layout from '../src/layout';
 import Cookies from 'js-cookie';
 import 'react-toastify/dist/ReactToastify.css';
@@ -15,9 +15,6 @@ import Auth from '../src/components/Auth';
 import { steps } from '../src/helper/tourSteps';
 import SharedStateProvider from '../src/helper/SharedStateProvider'
 import { handleSsoToken, hasSsoToken } from '../src/helper/sso'
-import axios from 'axios';
-
-axios.defaults.withCredentials = true;
 // import { ErrorBoundary } from 'react-error-boundary';
 function Loading({ conditon }: Record<string, any>) {
     return (
@@ -99,12 +96,12 @@ export default function App({ Component, pageProps }: AppProps) {
                     <FullScreen handle={handle}>
                         <HeaderRoute path={router.pathname} />
                         <Loading conditon={loading} />
-                        {noAuthRequired.includes(router.pathname) ? (
-                            <Component {...{ pageProps, startLoading, stopLoading }} />
-                        ) : (
+                        {usesApplicationLayout(router.pathname) ? (
                             <Layout>
                                 <Component {...{ pageProps, startLoading, stopLoading }} />
                             </Layout>
+                        ) : (
+                            <Component {...{ pageProps, startLoading, stopLoading }} />
                         )}
                         <ToastContainer position='top-right' autoClose={3000} hideProgressBar={false} newestOnTop={false} draggable={false} closeOnClick pauseOnHover />
                     </FullScreen>
